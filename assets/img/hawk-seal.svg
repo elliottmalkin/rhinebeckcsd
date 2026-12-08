@@ -1,26 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" role="img" aria-label="Rhinebeck Central School District Official Seal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rhinebeck Central School District Hawk Emblem">
   <title>Rhinebeck Central School District</title>
-  <defs>
-    <path id="rcsd-top-arc" d="M 60,256 A 196,196 0 1,1 452,256" fill="none"/>
-    <path id="rcsd-bot-arc" d="M 464,264 A 208,208 0 0,1 48,264" fill="none"/>
-  </defs>
-  <!-- Outer gold rim & deep eggplant ring -->
-  <circle cx="256" cy="256" r="248" fill="#271640" stroke="#F3D03E" stroke-width="11"/>
-  <circle cx="256" cy="256" r="232" fill="none" stroke="#F3D03E" stroke-width="2" opacity="0.6"/>
-  <!-- Inner royal purple medallion -->
-  <circle cx="256" cy="256" r="174" fill="#4C2A79" stroke="#F3D03E" stroke-width="4.5"/>
-  <!-- Circular seal typography -->
-  <text fill="#FFFFFF" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="5">
-    <textPath xlink:href="#rcsd-top-arc" href="#rcsd-top-arc" startOffset="50%" text-anchor="middle">RHINEBECK CSD</textPath>
-  </text>
-  <text fill="#F3D03E" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="4.5">
-    <textPath xlink:href="#rcsd-bot-arc" href="#rcsd-bot-arc" startOffset="50%" text-anchor="middle">CREATE • CONNECT • CONTRIBUTE</textPath>
-  </text>
-  <!-- Decorative gold dots -->
-  <circle cx="62" cy="256" r="5" fill="#F3D03E"/>
-  <circle cx="450" cy="256" r="5" fill="#F3D03E"/>
-  <!-- Vectorized Rhinebeck Hawk centered -->
-  <g transform="translate(105.00, 103.60) scale(0.30039)">
+  <circle cx="256" cy="256" r="256" fill="#4C2A79"/>
+  <g transform="translate(65.00, 63.76) scale(0.38178)">
     <g transform="translate(0.000000,1028.000000) scale(0.100000,-0.100000)" fill="#F3D03E" stroke="none">
 <path d="M3715 9844 c-22 -10 -72 -13 -193 -12 -112 1 -166 -2 -174 -10 -8 -8
 -49 -12 -109 -12 -54 0 -110 -5 -126 -11 -15 -6 -55 -11 -87 -10 -34 0 -65 -4

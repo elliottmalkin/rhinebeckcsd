@@ -1,0 +1,88 @@
+{
+  "schools": [
+    {
+      "code": "CLS",
+      "name": "Chancellor Livingston Elementary School",
+      "shortName": "Chancellor Livingston",
+      "grades": "Pre-K – Grade 5",
+      "address": "48 Knollwood Rd, Rhinebeck, NY 12572",
+      "phone": "(845) 871-5570",
+      "fax": "(845) 876-4174",
+      "principal": "Mr. Brett King",
+      "principalEmail": "bking@rhinebeckcsd.org",
+      "principalExt": "6572",
+      "photo": "assets/img/photos/cls.jpg",
+      "photoAlt": "Chancellor Livingston Elementary School front entrance on Knollwood Road",
+      "pageUrl": "schools/cls.html",
+      "tagline": "Nurturing curiosity, Responsive Classroom community, and joyful early learning from Pre-K through Grade 5.",
+      "highlights": [
+        "Full-day Universal Pre-K (180 days, up to 18 students per section) operated with Rhinebeck Community Nursery School",
+        "Responsive Classroom social-emotional learning and grade-level attendance recognition",
+        "Award-winning Physical Education & outdoor fitness gym, library media center, and arts integration",
+        "2026 Capital Project improvements: secure entry vestibule, new accessible playground, updated HVAC & electrical"
+      ],
+      "quickLinks": [
+        { "label": "Pre-K Program & Lottery", "url": "#prek" },
+        { "label": "SchoolTool Parent Portal", "url": "https://st10.schooltool.com/rhinebeck/", "external": true },
+        { "label": "Lunch Menus & MySchoolBucks", "url": "../families.html#portals" },
+        { "label": "Who Do I Contact?", "url": "../families.html#contact-router" }
+      ]
+    },
+    {
+      "code": "BMS",
+      "name": "Bulkeley Middle School",
+      "shortName": "Bulkeley Middle",
+      "grades": "Grades 6 – 8",
+      "address": "45 N. Park Rd, Rhinebeck, NY 12572",
+      "phone": "(845) 871-5500",
+      "fax": "(845) 871-5553",
+      "principal": "Mr. John Kemnitzer",
+      "principalEmail": "jkemnitzer@rhinebeckcsd.org",
+      "principalExt": "5588",
+      "photo": "assets/img/photos/bms.jpg",
+      "photoAlt": "Bulkeley Middle School entrance on North Park Road in Rhinebeck",
+      "pageUrl": "schools/bms.html",
+      "tagline": "Supporting middle-level independence, hands-on inquiry, responsible technology habits, and collaborative arts.",
+      "highlights": [
+        "6th-grade take-home laptop launch paired with responsible technology & digital citizenship guidance",
+        "Monthly Bridges family newsletter, daily announcements, and grade-level supply & reading guides",
+        "BMS Drama Club, Environmental Club & hydroponic garden, athletics, and music ensembles",
+        "2026 Capital Project improvements: secure entry vestibule, 1997-wing windows/AHUs, and new outdoor play spaces"
+      ],
+      "quickLinks": [
+        { "label": "Canvas LMS", "url": "https://rhinebeckcsd.instructure.com/login/ldap", "external": true },
+        { "label": "ClassLink LaunchPad", "url": "https://launchpad.classlink.com/rhinebeckcsd", "external": true },
+        { "label": "Rhinebeck Athletics", "url": "https://rhinebeckathletics.com/", "external": true },
+        { "label": "Who Do I Contact?", "url": "../families.html#contact-router" }
+      ]
+    },
+    {
+      "code": "RHS",
+      "name": "Rhinebeck High School",
+      "shortName": "Rhinebeck High",
+      "grades": "Grades 9 – 12",
+      "address": "45 N. Park Rd, Rhinebeck, NY 12572",
+      "phone": "(845) 871-5500",
+      "fax": "(845) 876-8755",
+      "principal": "Dr. Edwin Davenport",
+      "principalEmail": "edavenport@rhinebeckcsd.org",
+      "principalExt": "5503",
+      "photo": "assets/img/photos/rhs.jpg",
+      "photoAlt": "Rhinebeck High School front exterior on North Park Road",
+      "pageUrl": "schools/rhs.html",
+      "tagline": "Preparing Hawks to Create, Connect, and Contribute through rigorous academics, arts, athletics, and civic engagement.",
+      "highlights": [
+        "Broad academic catalog with AP coursework, CPM mathematics, college counseling, and The Junior Year Blueprint",
+        "Student-Athlete Advisory Committee (SAAC), NYSPHSAA Scholar-Athlete varsity teams, and Unified Basketball",
+        "Rhinebeck Reality student newspaper, National Honor Society, performing arts, and community service",
+        "2026 Capital Project improvements: secure entry, renovated gymnasium bleachers, 1997-wing upgrades, and backup generator"
+      ],
+      "quickLinks": [
+        { "label": "Rhinebeck Athletics", "url": "https://rhinebeckathletics.com/", "external": true },
+        { "label": "Canvas LMS", "url": "https://rhinebeckcsd.instructure.com/login/ldap", "external": true },
+        { "label": "Naviance College Planning", "url": "https://student.naviance.com/", "external": true },
+        { "label": "SchoolTool Portal", "url": "https://st10.schooltool.com/rhinebeck/", "external": true }
+      ]
+    }
+  ]
+}

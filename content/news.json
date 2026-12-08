@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "id": "bms-fall-play-2026",
+      "title": "BMS students ace school play",
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "school": "BMS",
+      "category": "Performing Arts",
+      "image": "assets/img/photos/news-bms-play.jpg",
+      "imageAlt": "Bulkeley Middle School students performing on stage in Quest!: One Play to Rule Them All",
+      "summary": "About 45 Bulkeley Middle School cast and crew members staged “Quest!: One Play to Rule Them All” on Nov. 20–21 in the BMS Drama Club’s first-ever fall production.",
+      "body": "Eighth grader Channing Veith, sixth grader Felix Schreiber (as Bowendir the Oracle), and roughly 45 Bulkeley Middle School cast and crew members brought “Quest!: One Play to Rule Them All” to life on Nov. 20 and 21. Advised by BMS teacher Dee Kaake and directed by Vera Perry, the production moved to the fall for the first time to provide cast and crew with additional rehearsal time in the auditorium.",
+      "sourceUrl": "https://rhinebeckcsd.org/news/what_s_new/b_m_s_fall_play_2026"
+    },
+    {
+      "id": "rhs-saac-2026",
+      "title": "RHS starts Student-Athlete Advisory Committee",
+      "date": "2026-11-24",
+      "displayDate": "Nov 24, 2026",
+      "school": "RHS",
+      "category": "Athletics & Leadership",
+      "image": "assets/img/photos/news-saac.jpg",
+      "imageAlt": "Members of the Rhinebeck High School Student-Athlete Advisory Committee standing together",
+      "summary": "Twelve Rhinebeck High School student-athletes launched SAAC with adviser Nicole Reuter to elevate school spirit, community service, and athletic leadership.",
+      "body": "Led by president Gwen Dampf, vice president Erin Donnelly, and adviser Coach Nicole Reuter, 12 Rhinebeck High School student-athletes formed the district’s first Student-Athlete Advisory Committee (SAAC). The club is launching a holiday toy drive alongside the National Honor Society and organizing theme nights at home basketball games to connect youth and community fans with Rhinebeck athletics.",
+      "sourceUrl": "https://rhinebeckcsd.org/news/what_s_new/s_a_a_c"
+    },
+    {
+      "id": "yarnell-nys-ahperd-2026",
+      "title": "Yarnell wins state honor for his leadership, passion, positive impact",
+      "date": "2026-11-24",
+      "displayDate": "Nov 24, 2026",
+      "school": "CLS",
+      "category": "Faculty Recognition",
+      "image": "assets/img/photos/news-yarnell.jpg",
+      "imageAlt": "CLS physical education teacher Kevin Yarnell recognized with the 2026 NYS AHPERD Elementary PE Teacher of the Year Award",
+      "summary": "CLS physical education teacher Kevin Yarnell received the 2026 Elementary Physical Education Teacher of the Year Award from NYS AHPERD.",
+      "body": "Chancellor Livingston Elementary School physical education teacher Kevin Yarnell was honored on Nov. 20 at the NYS AHPERD 88th annual conference. Since joining RCSD in 2014, Yarnell has organized CLS Field Day, helped students raise over $120,000 for the Kids Heart Challenge, and secured more than $92,000 in grants—including an outdoor above-ground fitness gym for the school and community.",
+      "sourceUrl": "https://rhinebeckcsd.org/news/what_s_new/2026_teacher_of_the_year"
+    },
+    {
+      "id": "capital-project-results-2026",
+      "title": "Voters approve both propositions in Oct. 20 Capital Project",
+      "date": "2026-10-21",
+      "displayDate": "Oct 21, 2026",
+      "school": "District",
+      "category": "Facilities & Governance",
+      "image": "assets/img/photos/bms-and-rhs.jpg",
+      "imageAlt": "Rhinebeck High School and Bulkeley Middle School monument sign on North Park Road",
+      "summary": "Rhinebeck voters approved Proposition 1 (82.34%) and Proposition 2 (76.19%) to fund secure entries, CLS infrastructure, a new CLS playground, and BMS/RHS upgrades.",
+      "body": "In the Oct. 20, 2026 Capital Improvement Project vote (594 ballots cast), Proposition 1 passed 485–104 (82.34%) and Proposition 2 passed 448–140 (76.19%). Authorized work includes secure entry vestibules at CLS and BMS/RHS, replacement of 1966 CLS electrical panels, boilers, and air handling units, a re-imagined accessible CLS playground, BMS outdoor play spaces, 1997-wing windows/AHUs, RHS gym bleachers, and a backup generator.",
+      "sourceUrl": "https://rhinebeckcsd.org/board_of_education/capital_project_landing_page"
+    },
+    {
+      "id": "district-goals-2026-2027",
+      "title": "District sets three goals for 2026–2027 school year",
+      "date": "2026-09-22",
+      "displayDate": "Sep 22, 2026",
+      "school": "District",
+      "category": "Strategic Priorities",
+      "image": "assets/img/photos/district-buses.jpg",
+      "imageAlt": "Rhinebeck Central School District school buses arriving on campus",
+      "summary": "RCSD finalized three collaborative goals for 2026–2027: improving student attendance, responsible technology & AI guidance, and planning for sustainable educational excellence.",
+      "body": "Developed with input from families, faculty, administration, and the Board of Education, the 2026–2027 District Goals prioritize: (1) improving K–12 student attendance, (2) publishing grade-level technology guidance and an AI/educational technology position statement, and (3) aligning staffing, facilities, and resources with enrollment projections to preserve broad student course offerings within the NY tax cap.",
+      "sourceUrl": "https://rhinebeckcsd.org/news/what_s_new/district_goals_for_2026-2027"
+    }
+  ]
+}

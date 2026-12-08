@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "evt-2026-12-08-halfday",
+      "title": "1/2 Day for Students — Parent-Teacher Conferences",
+      "date": "2026-12-08",
+      "startTime": "12:00",
+      "endTime": "16:00",
+      "displayTime": "12:00 PM – 4:00 PM",
+      "school": "CLS",
+      "location": "Chancellor Livingston Elementary School",
+      "notes": "Half-day dismissal for students; No Late Bus district-wide."
+    },
+    {
+      "id": "evt-2026-12-08-boe",
+      "title": "Board of Education Regular Meeting",
+      "date": "2026-12-08",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "displayTime": "7:00 PM – 8:30 PM",
+      "school": "District",
+      "location": "Bulkeley Middle School Cafeteria (45 N. Park Rd)",
+      "notes": "Agendas posted on BoardDocs the Friday prior; livestreamed via NFHS Network."
+    },
+    {
+      "id": "evt-2026-12-10-bms-concert",
+      "title": "BMS Winter Concert",
+      "date": "2026-12-10",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "displayTime": "7:00 PM – 8:30 PM",
+      "school": "BMS",
+      "location": "BMS/RHS Auditorium (45 N. Park Rd)",
+      "notes": "No Late Bus on Dec 10; CLS 1/2 Day & Parent-Teacher Conferences 12:00 PM – 4:00 PM."
+    },
+    {
+      "id": "evt-2026-12-11-late-arrival",
+      "title": "Two-Hour Late Arrival for Students",
+      "date": "2026-12-11",
+      "startTime": "09:30",
+      "endTime": "14:45",
+      "displayTime": "2-Hour Late Arrival",
+      "school": "RHS",
+      "location": "Rhinebeck High School",
+      "notes": "Scheduled staff professional development morning."
+    },
+    {
+      "id": "evt-2026-12-12-craft-fair",
+      "title": "Class of 2028 Holiday Craft Fair",
+      "date": "2026-12-12",
+      "startTime": "10:00",
+      "endTime": "15:00",
+      "displayTime": "All Day",
+      "school": "RHS",
+      "location": "Rhinebeck High School (45 N. Park Rd)",
+      "notes": "Community holiday craft fair supporting the RHS Class of 2028."
+    },
+    {
+      "id": "evt-2026-12-14-cls-concert",
+      "title": "CLS Grades 3/4 Winter Concert for Parents",
+      "date": "2026-12-14",
+      "startTime": "18:15",
+      "endTime": "19:00",
+      "displayTime": "6:15 PM – 7:00 PM",
+      "school": "CLS",
+      "location": "Chancellor Livingston Elementary School",
+      "notes": "Evening winter music performance for Grades 3 and 4 families."
+    },
+    {
+      "id": "evt-2026-12-23-winter-break",
+      "title": "Winter Break — No School",
+      "date": "2026-12-23",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "displayTime": "Dec 23 – Jan 1",
+      "school": "District",
+      "location": "All RCSD Campuses",
+      "notes": "Schools closed for Winter Recess through New Year’s Day."
+    },
+    {
+      "id": "evt-2027-01-12-boe",
+      "title": "Board of Education Regular Meeting",
+      "date": "2027-01-12",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "displayTime": "7:00 PM – 8:30 PM",
+      "school": "District",
+      "location": "Bulkeley Middle School Cafeteria",
+      "notes": "2nd Tuesday regular meeting; 2027–2028 budget development updates."
+    }
+  ]
+}

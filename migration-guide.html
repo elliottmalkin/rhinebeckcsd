@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT &amp; SchoolMessenger Presence Migration Blueprint | Rhinebeck CSD</title>
+  <meta name="description" content="Technical migration blueprint from SchoolMessenger Presence to Static-First + Sveltia Git CMS for Rhinebeck CSD Director of Technology Greg Arent." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-base="." data-page="migration">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="staff.html">Staff</a> / IT Migration Blueprint</div>
+        <h1>SchoolMessenger Presence → Static + Git CMS Blueprint</h1>
+        <p>Prepared for Director of Technology <strong>Mr. Greg Arent</strong>: complete module parity, zero-PII compliance, $0/year static hosting, and a low-friction 30-day cutover plan.</p>
+      </div>
+    </section>
+
+    <!-- Architecture Summary Stats -->
+    <section class="section" aria-labelledby="arch-heading">
+      <div class="container">
+        <span class="kicker">Executive IT Summary</span>
+        <h2 id="arch-heading" style="margin-bottom:24px;">Why Static-First Fits a Time-Constrained District IT Team</h2>
+        <div class="grid-4">
+          <div class="stat-card">
+            <div class="stat-value">0 Servers</div>
+            <div class="stat-label">Zero Patching or CVEs</div>
+            <p class="stat-detail">No PHP, ASP.NET, WordPress plugins, or SQL database to patch, monitor, or back up.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0 PII</div>
+            <div class="stat-label">Ed Law § 2-d by Design</div>
+            <p class="stat-detail">Public site stores zero student data, zero cookies, and zero third-party ad-tech beacons.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Git Version History</div>
+            <p class="stat-detail">Every edit by office staff creates an auditable Git commit with 1-click rollback.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$0 / yr</div>
+            <div class="stat-label">Open Static Hosting</div>
+            <p class="stat-detail">Deploys directly on GitHub Pages or Cloudflare Pages with automatic HTTPS &amp; global CDN.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SchoolMessenger Presence Module Parity Matrix -->
+    <section class="section section-paper" aria-labelledby="parity-heading">
+      <div class="container">
+        <span class="kicker">Functional Parity</span>
+        <h2 id="parity-heading" style="margin-bottom:18px;">SchoolMessenger Presence Module Parity Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SchoolMessenger Presence Module</th>
+                <th>Redesigned RCSD Architecture</th>
+                <th>Data Source / Editor</th>
+                <th>Staff Effort</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Emergency Alert Banner</strong></td>
+                <td>Global ARIA <code>role="alert"</code> top banner across all 11 pages with WCAG contrast locks</td>
+                <td><code>content/alert.json</code> via 1-click presets in CMS Studio or Sveltia CMS</td>
+                <td>&lt; 20 seconds</td>
+              </tr>
+              <tr>
+                <td><strong>What’s New Newsroom</strong></td>
+                <td>Filterable news cards on Home + CLS/BMS/RHS school pages with mandatory alt text</td>
+                <td><code>content/news.json</code> + local verified photography in <code>assets/img/photos/</code></td>
+                <td>2 minutes</td>
+              </tr>
+              <tr>
+                <td><strong>School &amp; District Calendars</strong></td>
+                <td>Campus-filterable event lists with built-in RFC 5545 <code>.ics</code> downloads</td>
+                <td><code>content/events.json</code> (or optional Google Calendar ICS sync)</td>
+                <td>1 minute</td>
+              </tr>
+              <tr>
+                <td><strong>Sub-Portals (CLS, BMS, RHS)</strong></td>
+                <td>Unified responsive site with dedicated <code>schools/cls.html</code> (with Pre-K), <code>bms.html</code>, and <code>rhs.html</code></td>
+                <td><code>content/schools.json</code> + shared shell (<code>assets/js/app.js</code>)</td>
+                <td>Single codebase</td>
+              </tr>
+              <tr>
+                <td><strong>Quick Links &amp; Portal Icons</strong></td>
+                <td>Structured Family &amp; Staff Portal Hubs (SchoolTool, Canvas, ClassLink, MySchoolBucks, Naviance, NWEA, BoardDocs, Peachjar)</td>
+                <td><code>content/portals.json</code></td>
+                <td>1 minute</td>
+              </tr>
+              <tr>
+                <td><strong>Staff &amp; Admin Directory</strong></td>
+                <td>Instant-search Leadership Directory + interactive “Who Do I Contact?” escalation router</td>
+                <td><code>content/directory.json</code></td>
+                <td>1 minute</td>
+              </tr>
+              <tr>
+                <td><strong>FOIL Sample Letters</strong></td>
+                <td>Interactive browser-only NY Public Officers Law Art. 6 Letter &amp; Appeal Builder</td>
+                <td><code>community.html#foil-builder</code> (zero server processing)</td>
+                <td>Zero maintenance</td>
+              </tr>
+              <tr>
+                <td><strong>BoardDocs / Peachjar / SchoolMessenger App</strong></td>
+                <td>Kept as-is! External specialized services remain linked directly; mass robocalls/SMS continue uninterrupted via SchoolMessenger Communicate</td>
+                <td>External HTTPS links (no disruption to existing workflows)</td>
+                <td>No retraining</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-Day Low-Friction Cutover Plan -->
+    <section class="section" aria-labelledby="rollout-heading">
+      <div class="container">
+        <span class="kicker">Implementation Runbook</span>
+        <h2 id="rollout-heading" style="margin-bottom:24px;">30-Day Cutover Plan &amp; DNS Architecture</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag tag-gold" style="margin-bottom:10px;">Week 1–2</span>
+            <h3>Content Audit &amp; Staging</h3>
+            <ul style="padding-left:18px;font-size:0.9rem;color:var(--ink-secondary);margin:0;">
+              <li>Host staging preview on GitHub Pages (<code>/rhinebeckcsd/</code>).</li>
+              <li>Verify BoardDocs, SchoolTool, Canvas, and ClassLink deep links with building secretaries.</li>
+              <li>Archive legacy PDFs or convert key annual notices into semantic HTML pages.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag tag-gold" style="margin-bottom:10px;">Week 3</span>
+            <h3>15-Minute Staff Walkthrough</h3>
+            <ul style="padding-left:18px;font-size:0.9rem;color:var(--ink-secondary);margin:0;">
+              <li>Walk Superintendent Cousins through 1-click Snow Day/Delay alerts in CMS Studio &amp; Sveltia CMS.</li>
+              <li>Grant GitHub collaborator accounts (with 2FA) to District Clerk Whitney Druker and building designees.</li>
+              <li>Run automated WAVE / axe-core WCAG 2.2 AA verification pass.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag tag-gold" style="margin-bottom:10px;">Week 4</span>
+            <h3>Zero-Downtime DNS Cutover</h3>
+            <ul style="padding-left:18px;font-size:0.9rem;color:var(--ink-secondary);margin:0;">
+              <li>Point <code>www.rhinebeckcsd.org</code> CNAME to static host; configure 301 redirects for <code>cls.</code>, <code>bms.</code>, and <code>rhs.rhinebeckcsd.org</code> to <code>/schools/cls.html</code>, <code>bms.html</code>, and <code>rhs.html</code>.</li>
+              <li>Retain SchoolMessenger Communicate solely for voice/SMS/email alerts if desired, eliminating web CMS licensing fees.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card card-muted" style="margin-top:28px;">
+          <h3>Production Git CMS Configuration (<code>admin/config.yml</code>)</h3>
+          <p style="font-size:0.93rem;color:var(--ink-secondary);margin-bottom:14px;">
+            This repository already includes a production-ready open-source <strong>Sveltia CMS</strong> setup at <a href="admin/index.html"><code>admin/index.html</code></a> connected to <code>elliottmalkin/rhinebeckcsd</code> (<code>main</code> branch). No build step, no Node server, and no paid SaaS proxy are required.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="cms-studio.html">Try No-Login CMS Studio →</a>
+            <a class="btn btn-outline btn-sm" href="admin/index.html">Open Production Sveltia CMS →</a>
+            <a class="btn btn-outline btn-sm" href="compliance.html">View Ed Law § 2-d &amp; ADA Audit →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+backend:
+  name: github
+  repo: elliottmalkin/rhinebeckcsd
+  branch: main
+
+site_url: https://elliottmalkin.github.io/rhinebeckcsd/
+display_url: https://elliottmalkin.github.io/rhinebeckcsd/
+logo_url: ../assets/img/hawk-seal.svg
+
+media_folder: assets/img/photos
+public_folder: assets/img/photos
+
+collections:
+  - name: district_content
+    label: District Content & Modules
+    description: Structured JSON collections powering the Rhinebeck CSD website (SchoolMessenger Presence parity).
+    files:
+      - name: alert
+        label: Emergency & Weather Alert Banner
+        file: content/alert.json
+        fields:
+          - { label: "Banner Active", name: "active", widget: "boolean", default: false }
+          - label: "Severity"
+            name: "severity"
+            widget: "select"
+            options:
+              - { label: "Emergency / School Closing", value: "emergency" }
+              - { label: "Weather Delay / Early Dismissal", value: "delay" }
+              - { label: "General District Notice", value: "info" }
+          - { label: "Headline", name: "title", widget: "string" }
+          - { label: "Message", name: "message", widget: "text" }
+          - { label: "Link Label", name: "linkText", widget: "string", required: false }
+          - { label: "Link URL (relative or https)", name: "linkUrl", widget: "string", required: false }
+          - { label: "Updated By", name: "updatedBy", widget: "string" }
+          - { label: "Updated At (ISO 8601)", name: "updatedAt", widget: "string" }
+
+      - name: news
+        label: What's New Articles
+        file: content/news.json
+        fields:
+          - label: "News Articles"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Headline", name: "title", widget: "string" }
+              - { label: "ISO Date (YYYY-MM-DD)", name: "date", widget: "string" }
+              - { label: "Display Date", name: "displayDate", widget: "string" }
+              - label: "School"
+                name: "school"
+                widget: "select"
+                options: ["District", "CLS", "BMS", "RHS"]
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Photo Path", name: "image", widget: "image" }
+              - { label: "Photo Alt Text (Required for ADA Title II)", name: "imageAlt", widget: "string" }
+              - { label: "Concise Summary", name: "summary", widget: "text" }
+              - { label: "Full Article Text", name: "body", widget: "text" }
+              - { label: "Source URL", name: "sourceUrl", widget: "string", required: false }
+
+      - name: events
+        label: District & School Calendar Events
+        file: content/events.json
+        fields:
+          - label: "Events"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Event Title", name: "title", widget: "string" }
+              - { label: "Date (YYYY-MM-DD)", name: "date", widget: "string" }
+              - { label: "Start Time (HH:MM 24h)", name: "startTime", widget: "string" }
+              - { label: "End Time (HH:MM 24h)", name: "endTime", widget: "string" }
+              - { label: "Display Time", name: "displayTime", widget: "string" }
+              - label: "School"
+                name: "school"
+                widget: "select"
+                options: ["District", "CLS", "BMS", "RHS"]
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "Notes", name: "notes", widget: "text", required: false }
+
+      - name: directory
+        label: Administration Directory & Contact Router
+        file: content/directory.json
+        fields:
+          - label: "District & Building Administrators"
+            name: "administration"
+            widget: "list"
+            fields:
+              - { label: "Full Name", name: "name", widget: "string" }
+              - { label: "Role / Title", name: "role", widget: "string" }
+              - { label: "Department / School", name: "department", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Phone", name: "phone", widget: "string" }
+              - { label: "Support / Address Note", name: "support", widget: "string", required: false }
+          - label: "Who Do I Contact? Topics"
+            name: "contactRouter"
+            widget: "list"
+            fields:
+              - { label: "Topic Slug", name: "topic", widget: "string" }
+              - { label: "Topic Label", name: "label", widget: "string" }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                field: { label: "Step", name: "step", widget: "string" }
+
+      - name: board
+        label: Board of Education, Goals & Votes
+        file: content/board.json
+        fields:
+          - { label: "Meeting Schedule", name: "meetingSchedule", widget: "text" }
+          - { label: "BoardDocs URL", name: "boardDocsUrl", widget: "string" }
+          - { label: "Livestream Note", name: "livestreamNote", widget: "text" }
+          - { label: "Group Photo Path", name: "groupPhoto", widget: "image" }
+          - { label: "Group Photo Caption", name: "groupPhotoCaption", widget: "text" }
+          - label: "Board Members"
+            name: "members"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "Term Ends", name: "termEnds", widget: "string" }
+
+      - name: schools
+        label: Schools Directory (CLS, BMS, RHS)
+        file: content/schools.json
+        fields:
+          - label: "Schools"
+            name: "schools"
+            widget: "list"
+            fields:
+              - { label: "Code", name: "code", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Short Name", name: "shortName", widget: "string" }
+              - { label: "Grades", name: "grades", widget: "string" }
+              - { label: "Address", name: "address", widget: "string" }
+              - { label: "Phone", name: "phone", widget: "string" }
+              - { label: "Fax", name: "fax", widget: "string" }
+              - { label: "Principal", name: "principal", widget: "string" }
+              - { label: "Principal Email", name: "principalEmail", widget: "string" }
+              - { label: "Principal Ext", name: "principalExt", widget: "string" }
+              - { label: "Photo Path", name: "photo", widget: "image" }
+              - { label: "Photo Alt", name: "photoAlt", widget: "string" }
+              - { label: "Page URL", name: "pageUrl", widget: "string" }
+              - { label: "Tagline", name: "tagline", widget: "text" }
+
+      - name: portals
+        label: Family & Staff Portals
+        file: content/portals.json
+        fields:
+          - label: "Family Portals"
+            name: "families"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Tag", name: "tag", widget: "string" }
+          - label: "Staff Portals"
+            name: "staff"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Tag", name: "tag", widget: "string" }

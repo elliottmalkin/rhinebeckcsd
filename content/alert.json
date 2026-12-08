@@ -1,0 +1,10 @@
+{
+  "active": false,
+  "severity": "info",
+  "title": "District Schedule Update",
+  "message": "All Rhinebeck Central School District schools are operating on a normal schedule. Regular Board of Education meetings are held on the 2nd and 4th Tuesdays at 7:00 PM in the BMS Cafeteria.",
+  "linkText": "View District Calendar",
+  "linkUrl": "families.html#calendar",
+  "updatedBy": "Office of the Superintendent",
+  "updatedAt": "2026-12-08T07:00:00-05:00"
+}

@@ -1,0 +1,67 @@
+{
+  "meetingSchedule": "Regular meetings are held on the 2nd and 4th Tuesdays of every month at 7:00 PM in the Bulkeley Middle School Cafeteria (45 N. Park Rd), unless otherwise posted.",
+  "boardDocsUrl": "https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open",
+  "livestreamNote": "Agendas are posted on BoardDocs the Friday afternoon before each meeting. Meetings are livestreamed via the NFHS Network (link included on the BoardDocs agenda).",
+  "groupPhoto": "assets/img/photos/boe-2026.jpg",
+  "groupPhotoCaption": "RCSD Board of Education (Left to Right): Benjamin Moffat, Rose Ann Serpico, Mark Fleischhauer, Stephen Jenkins, Diane Lyons, Juliet Gorman, Gabrielle Marcigliano, and Laila Orr (Student Ex-Officio Member).",
+  "members": [
+    { "name": "Diane Lyons", "title": "President", "email": "diane.lyons@rhinebeckcsd.org", "termEnds": "June 30, 2027" },
+    { "name": "Juliet Gorman", "title": "Vice-President", "email": "juliet.gorman@rhinebeckcsd.org", "termEnds": "June 30, 2028" },
+    { "name": "Mark Fleischhauer", "title": "Trustee", "email": "mark.fleischhauer@rhinebeckcsd.org", "termEnds": "June 30, 2027" },
+    { "name": "Stephen Jenkins", "title": "Trustee", "email": "stephen.jenkins@rhinebeckcsd.org", "termEnds": "June 30, 2028" },
+    { "name": "Rose Ann Serpico", "title": "Trustee", "email": "roseann.serpico@rhinebeckcsd.org", "termEnds": "June 30, 2029" },
+    { "name": "Gabrielle Marcigliano", "title": "Trustee", "email": "gabrielle.marcigliano@rhinebeckcsd.org", "termEnds": "June 30, 2028" },
+    { "name": "Benjamin Moffat", "title": "Trustee", "email": "benjamin.moffat@rhinebeckcsd.org", "termEnds": "June 30, 2029" },
+    { "name": "Laila Orr", "title": "Student Ex-Officio Member", "email": "", "termEnds": "June 30, 2027" },
+    { "name": "Whitney Druker", "title": "District Clerk", "email": "wdruker@rhinebeckcsd.org", "termEnds": "District Official (845-871-5520 ext. 5522)" }
+  ],
+  "districtGoals2026": [
+    {
+      "number": "01",
+      "title": "Improve Student Attendance",
+      "summary": "Address post-pandemic attendance across K–12 by strengthening family partnerships, high school daily engagement, and positive grade-level recognition such as the CLS entrance attendance board."
+    },
+    {
+      "number": "02",
+      "title": "Responsible Technology Use & AI Framework",
+      "summary": "Adopt and publish clear grade-level technology guidance (from K–2 at CLS through 6th-grade take-home laptops at BMS) alongside a district position statement on educational technology and AI."
+    },
+    {
+      "number": "03",
+      "title": "Plan for Sustainable Educational Excellence",
+      "summary": "Analyze enrollment trends and projections to align staffing, facilities, and resources—preserving broad, balanced student course offerings and opportunities within the New York State tax cap."
+    }
+  ],
+  "capitalProject2026": {
+    "voteDate": "October 20, 2026",
+    "totalBallots": 594,
+    "prop1": {
+      "label": "Proposition #1 — Safety & Essential Infrastructure",
+      "yes": 485,
+      "no": 104,
+      "abstain": 5,
+      "passPercent": "82.34%",
+      "absentee": "38 Yes / 21 No",
+      "paper": "447 Yes / 83 No / 5 Abstain",
+      "scope": "Secure entry renovations with visitor management software at CLS and BMS/RHS; replacement flooring, electrical panels (original to 1966), outdated boilers, and classroom air handling units at CLS."
+    },
+    "prop2": {
+      "label": "Proposition #2 — Outdoor Spaces, 1997 Wing & Athletics",
+      "yes": 448,
+      "no": 140,
+      "abstain": 6,
+      "passPercent": "76.19%",
+      "absentee": "35 Yes / 24 No",
+      "paper": "413 Yes / 116 No / 6 Abstain",
+      "scope": "New accessible playground at CLS (replacing 25+-year-old structure), air handling units and windows in the 1997 wing at BMS/RHS, outdoor play spaces at BMS, RHS gymnasium bleacher renovation/replacement, and a backup generator."
+    }
+  },
+  "budget2026": {
+    "fiscalYear": "2026–2027",
+    "yes": 379,
+    "no": 85,
+    "passPercent": "81.68% (>80%)",
+    "electedTrustees": "Incumbents Rose Ann Serpico and Benjamin Moffat were elected to three-year terms effective July 1, 2026.",
+    "feedbackEmail": "BudgetInfo@rhinebeckcsd.org"
+  }
+}

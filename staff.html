@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff &amp; Faculty Hub | Rhinebeck CSD</title>
+  <meta name="description" content="Rhinebeck CSD faculty portals (ClassLink, SchoolTool, Canvas, NWEA, My Learning Plan, My School Building), administration directory, and Staff CMS Studio." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-base="." data-page="staff">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Staff &amp; Faculty</div>
+        <h1>Staff &amp; Faculty Hub</h1>
+        <p>Single-click links to daily instructional and operational tools, the district leadership directory, and our hybrid CMS publishing workspace.</p>
+      </div>
+    </section>
+
+    <!-- Staff Portals -->
+    <section class="section" aria-labelledby="staff-portals-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Faculty &amp; Operations</span>
+            <h2 id="staff-portals-heading">Staff Portals &amp; Applications</h2>
+            <p>Verified links matching RCSD’s Staff/Faculty quick menu, plus direct access to the redesigned Staff CMS Studio.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-gold btn-sm" href="cms-studio.html">Open No-Login CMS Studio</a>
+            <a class="btn btn-outline btn-sm" href="admin/index.html">Sveltia Git CMS</a>
+          </div>
+        </div>
+        <div class="grid-4" id="staff-portals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Website Management & IT Governance Callout -->
+    <section class="section section-tint" aria-labelledby="cms-callout-heading">
+      <div class="container">
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag tag-gold" style="margin-bottom:10px;">No Login Required</span>
+            <h3 id="cms-callout-heading">Staff CMS Studio</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">
+              Tailored for Superintendent Albert Cousins IV, Director of Technology Greg Arent, and building office staff. Test 1-click Snow Day/Delay banners, publish news, and preview changes across every page instantly.
+            </p>
+            <a class="btn btn-primary btn-sm" href="cms-studio.html">Launch CMS Studio →</a>
+          </article>
+          <article class="card">
+            <span class="tag" style="margin-bottom:10px;">Production Git CMS</span>
+            <h3>Sveltia CMS Admin</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">
+              Open-source Decap-compatible Git CMS editing <code>content/*.json</code> directly in <code>elliottmalkin/rhinebeckcsd</code> (<code>main</code>) with full revision history and zero monthly hosting fees.
+            </p>
+            <a class="btn btn-outline btn-sm" href="admin/index.html">Open Sveltia Admin →</a>
+          </article>
+          <article class="card">
+            <span class="tag" style="margin-bottom:10px;">IT Blueprint</span>
+            <h3>SchoolMessenger Migration</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">
+              Complete module parity matrix, DNS cutover runbook, Ed Law § 2-d zero-PII audit, and 30-day transition plan designed for a time-constrained district IT department.
+            </p>
+            <a class="btn btn-outline btn-sm" href="migration-guide.html">Read Migration Guide →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable Administration & Building Leadership Directory -->
+    <section class="section" id="directory" aria-labelledby="dir-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">District &amp; Building Leadership</span>
+            <h2 id="dir-heading">Administration Directory</h2>
+            <p>Verified contact directory for Central Administration, Department Directors, and School Building Principals.</p>
+          </div>
+          <div style="min-width:260px;">
+            <label for="directory-search" class="sr-only">Filter administration directory</label>
+            <input type="search" id="directory-search" class="form-control" placeholder="Filter by name, office, or school..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Administrator</th>
+                <th>Title &amp; Responsibility</th>
+                <th>Office / School</th>
+                <th>Contact</th>
+              </tr>
+            </thead>
+            <tbody id="directory-table-body"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:14px;">
+          Additional Business Office lines: Accounts Payable, Purchasing &amp; Tax Collector (845) 871-5520 ext. 5527 · District Treasurer ext. 5528 · Payroll ext. 5532 · Records Access Officer (FOIL) ext. 5522.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

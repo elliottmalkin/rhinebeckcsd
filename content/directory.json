@@ -1,0 +1,138 @@
+{
+  "administration": [
+    {
+      "name": "Mr. Albert Cousins IV",
+      "role": "Superintendent of Schools & FOIL Appeals Officer",
+      "department": "District Office",
+      "email": "acousins@rhinebeckcsd.org",
+      "phone": "(845) 871-5520, Ext. 5522",
+      "support": "Secretary: Ms. Whitney Druker (wdruker@rhinebeckcsd.org)"
+    },
+    {
+      "name": "Ms. Whitney Druker",
+      "role": "District Clerk, Records Access Officer (FOIL) & Secretary to the Superintendent",
+      "department": "District Office",
+      "email": "wdruker@rhinebeckcsd.org",
+      "phone": "(845) 871-5520, Ext. 5522",
+      "support": "P.O. Box 351, Rhinebeck, NY 12572"
+    },
+    {
+      "name": "Ms. Katie Andersen",
+      "role": "Assistant Superintendent for Curriculum and Instruction",
+      "department": "Curriculum & Instruction",
+      "email": "kandersen@rhinebeckcsd.org",
+      "phone": "(845) 871-5500, Ext. 5560",
+      "support": "Secretary: Ms. Charity Mack (cmack@rhinebeckcsd.org)"
+    },
+    {
+      "name": "Ms. Christine Natoli",
+      "role": "Assistant Superintendent for Business and Operations",
+      "department": "Business Office",
+      "email": "cnatoli@rhinebeckcsd.org",
+      "phone": "(845) 871-5520, Ext. 5523",
+      "support": "Secretary: Ms. Catherine Briskey (cbriskey@rhinebeckcsd.org)"
+    },
+    {
+      "name": "Ms. Emily Davison",
+      "role": "Director of Pupil Personnel Services",
+      "department": "Special Education & Counseling",
+      "email": "edavison@rhinebeckcsd.org",
+      "phone": "(845) 871-5570, Ext. 6551",
+      "support": "Secretary: Ms. Stacy Stoliker (sstoliker@rhinebeckcsd.org)"
+    },
+    {
+      "name": "Mr. Greg Arent",
+      "role": "Director of Technology & Data Protection Officer (Ed Law § 2-d)",
+      "department": "Office of Technology",
+      "email": "garent@rhinebeckcsd.org",
+      "phone": "(845) 871-5570, Ext. 6557",
+      "support": "Secretary: Ms. Katherine Mustello (kmustello@rhinebeckcsd.org, Ext. 5538)"
+    },
+    {
+      "name": "Mr. John Hanley",
+      "role": "Director of Facilities",
+      "department": "Facilities & Grounds",
+      "email": "jhanley@rhinebeckcsd.org",
+      "phone": "(845) 871-5500, Ext. 5529",
+      "support": "Secretary: Ms. Katherine Mustello (kmustello@rhinebeckcsd.org, Ext. 5538)"
+    },
+    {
+      "name": "Mr. Brett King",
+      "role": "Principal, Chancellor Livingston Elementary School (Pre-K – 5)",
+      "department": "CLS",
+      "email": "bking@rhinebeckcsd.org",
+      "phone": "(845) 871-5570, Ext. 6572",
+      "support": "48 Knollwood Rd, Rhinebeck, NY 12572"
+    },
+    {
+      "name": "Mr. John Kemnitzer",
+      "role": "Principal, Bulkeley Middle School (Grades 6 – 8)",
+      "department": "BMS",
+      "email": "jkemnitzer@rhinebeckcsd.org",
+      "phone": "(845) 871-5500, Ext. 5588",
+      "support": "45 N. Park Rd, Rhinebeck, NY 12572"
+    },
+    {
+      "name": "Dr. Edwin Davenport",
+      "role": "Principal, Rhinebeck High School (Grades 9 – 12)",
+      "department": "RHS",
+      "email": "edavenport@rhinebeckcsd.org",
+      "phone": "(845) 871-5500, Ext. 5503",
+      "support": "45 N. Park Rd, Rhinebeck, NY 12572"
+    }
+  ],
+  "contactRouter": [
+    {
+      "topic": "classroom",
+      "label": "Classroom Learning, Grades, or Student Progress",
+      "steps": [
+        "Step 1: Contact your child’s classroom teacher directly by email or phone.",
+        "Step 2: If unresolved, contact the school counselor or Building Principal (CLS: Mr. Brett King, BMS: Mr. John Kemnitzer, RHS: Dr. Edwin Davenport).",
+        "Step 3: District curriculum escalation: Ms. Katie Andersen, Asst. Superintendent for Curriculum & Instruction (kandersen@rhinebeckcsd.org, 845-871-5500 ext. 5560)."
+      ]
+    },
+    {
+      "topic": "attendance",
+      "label": "Attendance Note, Late Arrival, or Dismissal Change",
+      "steps": [
+        "CLS (Pre-K – 5): Call CLS Main Office at (845) 871-5570 before 9:00 AM.",
+        "BMS (Grades 6 – 8): Call BMS Main Office at (845) 871-5500 or submit a BMS Attendance Note.",
+        "RHS (Grades 9 – 12): Call RHS Main Office at (845) 871-5500 or submit an RHS Attendance Note."
+      ]
+    },
+    {
+      "topic": "special-ed",
+      "label": "Special Education, IEP/504, ENL, or Student Support",
+      "steps": [
+        "Step 1: Contact your child’s case manager, school counselor, or special education teacher.",
+        "Step 2: Contact the Office of Pupil Personnel Services — Director Ms. Emily Davison (edavison@rhinebeckcsd.org, 845-871-5570 ext. 6551)."
+      ]
+    },
+    {
+      "topic": "tech",
+      "label": "Student Chromebooks, SchoolTool, Canvas, or Ed Law § 2-d Privacy",
+      "steps": [
+        "SchoolTool Login Lockout: Wait 15 minutes after 5 failed attempts, or contact your building principal’s office for assistance.",
+        "Technology & Data Privacy (Ed Law § 2-d): Contact Director of Technology Mr. Greg Arent (garent@rhinebeckcsd.org, 845-871-5570 ext. 6557)."
+      ]
+    },
+    {
+      "topic": "business",
+      "label": "Transportation, Food Services, School Taxes, or Facilities",
+      "steps": [
+        "Accounts Payable, Purchasing & Tax Collector: (845) 871-5520 ext. 5527.",
+        "District Treasurer: ext. 5528 | Payroll: ext. 5532 | Business Office: Ms. Christine Natoli (cnatoli@rhinebeckcsd.org, ext. 5523).",
+        "Facilities & Grounds: Mr. John Hanley (jhanley@rhinebeckcsd.org, 845-871-5500 ext. 5529)."
+      ]
+    },
+    {
+      "topic": "foil-boe",
+      "label": "Public Records (FOIL), Board Meetings, or District Policy",
+      "steps": [
+        "FOIL Requests & Board Clerk: Ms. Whitney Druker, Records Access Officer (wdruker@rhinebeckcsd.org, 845-871-5520 ext. 5522).",
+        "FOIL Appeals & District Escalation: Mr. Albert Cousins IV, Superintendent of Schools (acousins@rhinebeckcsd.org, ext. 5522).",
+        "Budget Feedback: Email BudgetInfo@rhinebeckcsd.org or attend public comment at Board meetings (2nd & 4th Tuesdays, 7:00 PM)."
+      ]
+    }
+  ]
+}

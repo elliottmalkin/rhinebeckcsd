@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Hub &amp; NY FOIL Request Builder | Rhinebeck CSD</title>
+  <meta name="description" content="Welcome to Rhinebeck, interactive NY FOIL Request Letter Builder (Records Access Officer Ms. Whitney Druker, Appeals Officer Mr. Albert Cousins IV), Peachjar flyers, school taxes, and district partners." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-base="." data-page="community">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner page-banner-photo">
+      <img class="banner-bg" src="assets/img/photos/bms-and-rhs.jpg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Community</div>
+        <h1>Community &amp; Civic Hub</h1>
+        <p>Welcome to Rhinebeck, public records access under New York’s Freedom of Information Law (FOIL), taxpayer resources, and community partnerships.</p>
+      </div>
+    </section>
+
+    <!-- Welcome to Rhinebeck -->
+    <section class="section" aria-labelledby="community-welcome-heading">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="kicker">Our Hudson Valley Home</span>
+            <h2 id="community-welcome-heading">Welcome to Rhinebeck</h2>
+            <p style="color:var(--ink-secondary);">
+              Welcome to Rhinebeck, a small, well-knitted community with diverse backgrounds and livelihoods celebrating cultural diversity. Founded in the 1680s, Rhinebeck has deep historical roots reflected in its preserved natural resources and architectural integrity.
+            </p>
+            <p style="color:var(--ink-secondary);">
+              Situated in the Hudson Valley framed by the Catskill Mountains and adjacent to the Hudson River, Rhinebeck offers convenient access to New York City, Upstate New York, and the Berkshires, alongside independent shops, restaurants, arts venues, and community organizations supporting RCSD students.
+            </p>
+          </div>
+          <figure class="photo-figure">
+            <img src="assets/img/photos/rhs.jpg" alt="Rhinebeck High School campus surrounded by trees on North Park Road" />
+            <figcaption>Rhinebeck Central School District serves families across Rhinebeck, Milan, Clinton, Red Hook, and Hyde Park.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive NY FOIL Request Letter Builder -->
+    <section class="section section-tint" id="foil-builder" aria-labelledby="foil-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">NY Public Officers Law · Article 6</span>
+            <h2 id="foil-heading">NY FOIL Request Letter Builder</h2>
+            <p>Generate a compliant Freedom of Information Law records request or statutory appeal letter locally in your browser (zero data transmitted to any server).</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card">
+            <h3 style="margin-bottom:6px;">Records Access Officer (Initial Requests)</h3>
+            <p style="font-size:0.93rem;color:var(--ink-secondary);margin:0;">
+              <strong>Ms. Whitney Druker</strong><br />
+              Rhinebeck Central School District, P.O. Box 351, Rhinebeck, NY 12572<br />
+              Email: <a href="mailto:wdruker@rhinebeckcsd.org">wdruker@rhinebeckcsd.org</a> · Phone: <a href="tel:+18458715520">(845) 871-5520 ext. 5522</a><br />
+              <em>Statutory response window: 5 business days.</em>
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px;">FOIL Appeals Officer (Denials &amp; Delays)</h3>
+            <p style="font-size:0.93rem;color:var(--ink-secondary);margin:0;">
+              <strong>Mr. Albert Cousins IV</strong>, Superintendent of Schools<br />
+              Rhinebeck Central School District, P.O. Box 351, Rhinebeck, NY 12572<br />
+              Email: <a href="mailto:acousins@rhinebeckcsd.org">acousins@rhinebeckcsd.org</a> · Phone: <a href="tel:+18458715520">(845) 871-5520 ext. 5522</a><br />
+              <em>Statutory appeal response window: 10 business days.</em>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card no-print">
+            <h3 style="margin-bottom:14px;">1. Enter Request Details</h3>
+            <div class="form-group">
+              <label for="foil-type">Letter Type</label>
+              <select id="foil-type" class="form-control">
+                <option value="request">Request for Public Records (to Ms. Whitney Druker)</option>
+                <option value="appeal-denial">Appeal of Written Denial (to Mr. Albert Cousins IV)</option>
+                <option value="appeal-timeout">Appeal of Failure to Respond in 5 Business Days (to Mr. Albert Cousins IV)</option>
+              </select>
+            </div>
+            <div class="form-group" id="foil-orig-date-wrap" style="display:none;">
+              <label for="foil-orig-date">Date of Original FOIL Request</label>
+              <input id="foil-orig-date" type="date" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="foil-name">Your Full Name</label>
+              <input id="foil-name" class="form-control" placeholder="Jane Resident" />
+            </div>
+            <div class="form-group">
+              <label for="foil-email">Your Email Address</label>
+              <input id="foil-email" type="email" class="form-control" placeholder="resident@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="foil-address">Mailing Address or Phone (Optional)</label>
+              <input id="foil-address" class="form-control" placeholder="Rhinebeck, NY 12572" />
+            </div>
+            <div class="form-group">
+              <label for="foil-records">Specific Public Records Requested</label>
+              <textarea id="foil-records" class="form-control" placeholder="e.g., Adopted 2026–2027 Capital Project architectural scope summary or final water testing report for CLS."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="foil-format">Preferred Delivery Format</label>
+              <select id="foil-format" class="form-control">
+                <option value="Electronic copy via email (PDF/CSV — no copying fee)">Electronic copy via email (PDF/CSV)</option>
+                <option value="In-person inspection at District Office">In-person inspection at District Office</option>
+                <option value="Paper copies mailed to address above (standard statutory fee)">Paper copies via U.S. Mail</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">2. Generated Statutory FOIL Letter</h3>
+            <div class="foil-output" id="foil-letter-output" aria-live="polite"></div>
+            <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="btn btn-primary btn-sm" id="foil-copy-btn">Copy Letter Text</button>
+              <a class="btn btn-gold btn-sm" id="foil-mailto-btn" href="mailto:wdruker@rhinebeckcsd.org">Open in Email Client ↗</a>
+              <button type="button" class="btn btn-outline btn-sm" id="foil-download-btn">Download .txt</button>
+              <button type="button" class="btn btn-outline btn-sm" id="foil-print-btn">Print Letter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Civic & Community Services -->
+    <section class="section" aria-labelledby="civic-services-heading">
+      <div class="container">
+        <span class="kicker">Public Transparency &amp; Local Partners</span>
+        <h2 id="civic-services-heading" style="margin-bottom:24px;">Community Resources</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>School Tax Information</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">
+              For school tax bills, STAR exemption questions, and payment schedules, contact the RCSD Tax Collector at <strong>(845) 871-5520 ext. 5527</strong> or the Business Office at ext. 5523.
+            </p>
+            <a class="btn btn-outline btn-sm" href="board.html#budget">2026–2027 Budget Overview →</a>
+          </article>
+          <article class="card">
+            <h3>Peachjar Community Flyers</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">
+              RCSD distributes approved flyers from local nonprofits, Rhinebeck PTSO, Rhinebeck Science Foundation, and youth programs digitally via Peachjar.
+            </p>
+            <a class="btn btn-outline btn-sm" href="https://app.peachjar.com/flyers/all/districts/50137/" target="_blank" rel="noopener noreferrer">Browse Peachjar Flyers ↗</a>
+          </article>
+          <article class="card">
+            <h3>Water Testing, Facilities &amp; Careers</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">
+              District water test results, facilities notices, and employment opportunities are coordinated through Facilities Director Mr. John Hanley (ext. 5529) and Human Resources (845-871-5520).
+            </p>
+            <a class="btn btn-outline btn-sm" href="staff.html#directory">Administration Contacts →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

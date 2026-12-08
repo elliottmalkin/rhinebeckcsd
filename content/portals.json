@@ -1,0 +1,103 @@
+{
+  "families": [
+    {
+      "name": "SchoolTool Parent Portal",
+      "description": "View report cards, attendance, schedules, and student progress. (Daily maintenance 12:00 AM – 5:00 AM.)",
+      "url": "https://st10.schooltool.com/rhinebeck/",
+      "tag": "Grades & Attendance"
+    },
+    {
+      "name": "Canvas LMS",
+      "description": "Course assignments, syllabi, and classroom announcements for BMS & RHS.",
+      "url": "https://rhinebeckcsd.instructure.com/login/ldap",
+      "tag": "Coursework"
+    },
+    {
+      "name": "ClassLink LaunchPad",
+      "description": "Single sign-on dashboard for student instructional apps and digital tools.",
+      "url": "https://launchpad.classlink.com/rhinebeckcsd",
+      "tag": "Student SSO"
+    },
+    {
+      "name": "MySchoolBucks",
+      "description": "Manage student meal accounts, view cafeteria balances, and cafeteria history.",
+      "url": "https://www.myschoolbucks.com/",
+      "tag": "Meals"
+    },
+    {
+      "name": "Naviance (BMS & RHS)",
+      "description": "College, career, and academic planning platform for middle and high school students.",
+      "url": "https://student.naviance.com/",
+      "tag": "Counseling"
+    },
+    {
+      "name": "Rhinebeck Athletics",
+      "description": "Hawks team schedules, rosters, scores, and Section IX updates.",
+      "url": "https://rhinebeckathletics.com/",
+      "tag": "Hawks Sports"
+    },
+    {
+      "name": "Peachjar Digital Flyers",
+      "description": "Approved community flyers, youth programs, and enrichment opportunities.",
+      "url": "https://app.peachjar.com/flyers/all/districts/50137/",
+      "tag": "Community Flyers"
+    },
+    {
+      "name": "BoardDocs Public Portal",
+      "description": "Board of Education agendas, minutes, policies, and budget presentations.",
+      "url": "https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open",
+      "tag": "Governance"
+    }
+  ],
+  "staff": [
+    {
+      "name": "ClassLink LaunchPad",
+      "description": "Single sign-on gateway for RCSD faculty and administrative applications.",
+      "url": "https://launchpad.classlink.com/rhinebeckcsd",
+      "tag": "SSO"
+    },
+    {
+      "name": "SchoolTool (Staff)",
+      "description": "Student information system for attendance, grading, and schedules.",
+      "url": "https://st10.schooltool.com/rhinebeck/",
+      "tag": "SIS"
+    },
+    {
+      "name": "Canvas LMS",
+      "description": "Course management, assignments, and parent/student course communication.",
+      "url": "https://rhinebeckcsd.instructure.com/login/ldap",
+      "tag": "LMS"
+    },
+    {
+      "name": "District Email (Google Workspace)",
+      "description": "Official @rhinebeckcsd.org staff email, calendar, and Drive.",
+      "url": "https://mail.google.com/",
+      "tag": "Communication"
+    },
+    {
+      "name": "NWEA MAP Growth",
+      "description": "Assessment administration and student growth reporting.",
+      "url": "https://teach.mapnwea.org/",
+      "tag": "Assessment"
+    },
+    {
+      "name": "My Learning Plan (Frontline)",
+      "description": "Professional learning catalog, CTLE tracking, and conference requests.",
+      "url": "https://www.mylearningplan.com/",
+      "tag": "Professional Learning"
+    },
+    {
+      "name": "My School Building",
+      "description": "Facilities maintenance requests and building work orders.",
+      "url": "https://www.myschoolbuilding.com/",
+      "tag": "Facilities"
+    },
+    {
+      "name": "RCSD Staff CMS Studio",
+      "description": "No-login preview & publishing studio for alerts, news, events, and directory updates.",
+      "url": "cms-studio.html",
+      "tag": "Website CMS",
+      "internal": true
+    }
+  ]
+}

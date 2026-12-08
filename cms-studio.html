@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff CMS Studio (No-Login Live Preview) | Rhinebeck CSD</title>
+  <meta name="description" content="Interactive no-login Staff CMS Studio for Rhinebeck CSD: one-click Snow Day & Delay banners, guided News & Event editors, live preview across all pages, and JSON export." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-base="." data-page="cms-studio">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="staff.html">Staff</a> / CMS Studio</div>
+        <h1>RCSD Staff CMS Studio</h1>
+        <p>No-login interactive publishing workspace with live preview across every district and school page. Export clean JSON or publish directly to GitHub via Sveltia CMS.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="kicker">Step 1 · Choose Your Role</span>
+        <h2 style="margin-bottom:16px;">Built for Rhinebeck’s Three Real CMS Users</h2>
+        <div class="persona-grid" role="group" aria-label="Select staff CMS workflow">
+          <button type="button" class="persona-card" data-persona="superintendent" aria-pressed="true">
+            <span class="tag tag-gold" style="margin-bottom:8px;">Executive &amp; Weather Alerts</span>
+            <strong>Mr. Albert Cousins IV</strong>
+            <span>Superintendent of Schools — 5:30 AM Snow Day / 2-Hour Delay one-click presets &amp; district-wide statements.</span>
+          </button>
+          <button type="button" class="persona-card" data-persona="office" aria-pressed="false">
+            <span class="tag" style="margin-bottom:8px;">Daily News &amp; Calendars</span>
+            <strong>District &amp; Building Office Staff</strong>
+            <span>Ms. Whitney Druker &amp; school secretaries — guided forms for What’s New stories, Board dates, and auto-.ics events.</span>
+          </button>
+          <button type="button" class="persona-card" data-persona="tech" aria-pressed="false">
+            <span class="tag" style="margin-bottom:8px;">Zero-Maintenance IT &amp; Compliance</span>
+            <strong>Mr. Greg Arent</strong>
+            <span>Director of Technology &amp; DPO — ADA alt-text audit, zero-PII verification, JSON export &amp; Sveltia Git CMS handoff.</span>
+          </button>
+        </div>
+
+        <div class="studio-tabs" role="tablist" aria-label="Content collections">
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="alert" aria-selected="true">1. Weather &amp; Alert Banner</button>
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="news" aria-selected="false">2. What’s New Newsroom</button>
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="events" aria-selected="false">3. Calendar Events (.ics)</button>
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="directory" aria-selected="false">4. Directory</button>
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="publish" aria-selected="false">5. Export &amp; Publish</button>
+        </div>
+
+        <div class="studio-panel" id="studio-panel-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cms-studio.js"></script>
+</body>
+</html>

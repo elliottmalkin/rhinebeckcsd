@@ -275,13 +275,16 @@ a:hover { color: var(--purple-deep); }
   color: var(--purple-deep);
   border: 1px solid var(--line-strong);
   border-radius: 5px;
-  padding: 7px 11px;
+  height: 36px;
+  padding: 0 11px;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 .icon-btn:hover { border-color: var(--purple); background: var(--purple-soft); }
@@ -1224,7 +1227,7 @@ textarea.input { min-height: 100px; resize: vertical; }
   .mobile-btn { display: inline-flex; }
   .mobile-ribbon { display: flex; }
   #open-search .search-label { display: none; }
-  #open-search { padding: 7px 10px; }
+  #open-search { width: 36px; padding: 0; }
   .main-nav { display: none; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .tool-link { display: none; }

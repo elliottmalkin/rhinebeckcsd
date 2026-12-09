@@ -194,11 +194,14 @@
 
         <div class="utility-bar">
           <div class="container utility-inner">
-            <div class="utility-schools" aria-label="District schools quick links">
-              <span class="utility-label">Schools:</span>
-              <a href="${url('schools/cls.html')}">CLS (Pre-K–5)</a>
-              <a href="${url('schools/bms.html')}">BMS (6–8)</a>
-              <a href="${url('schools/rhs.html')}">RHS (9–12)</a>
+            <div class="utility-schools" aria-label="District quick contact and shortcuts">
+              <a href="tel:+18458715520">(845) 871-5520</a>
+              <span aria-hidden="true" style="opacity:0.4;">·</span>
+              <a href="${url('families.html#calendar')}">Calendar</a>
+              <span aria-hidden="true" style="opacity:0.4;">·</span>
+              <a href="${url('staff.html#directory')}">Directory</a>
+              <span aria-hidden="true" style="opacity:0.4;">·</span>
+              <a href="${url('families.html#contact-router')}">Who Do I Contact?</a>
             </div>
             <div class="utility-controls" role="group" aria-label="Accessibility display controls">
               <span class="sr-only">Text Size</span>
@@ -213,10 +216,10 @@
         <header class="site-header">
           <div class="container header-inner">
             <a class="brand-link" href="${url('index.html')}" aria-label="Rhinebeck Central School District Home">
-              <img class="brand-seal" src="${url('assets/img/hawk-seal.svg')}" alt="Rhinebeck Central School District Hawk Emblem" width="54" height="54" />
+              <img class="brand-seal" src="${url('assets/img/hawk-seal.svg')}?v=20261209" alt="Rhinebeck Central School District Hawk Emblem" width="52" height="52" />
               <span class="brand-text">
                 <span class="brand-name">Rhinebeck Central School District</span>
-                <span class="brand-sub">Create · Connect · Contribute</span>
+                <span class="brand-sub">Rhinebeck, New York</span>
               </span>
             </a>
 
@@ -270,50 +273,44 @@
             <div class="footer-grid">
               <div>
                 <div class="footer-brand">
-                  <img src="${url('assets/img/hawk-seal.svg')}" alt="Rhinebeck Central School District Hawk Emblem" width="54" height="54" />
-                  <div>
-                    <div class="footer-brand-title">Rhinebeck Central School District</div>
-                    <div style="font-size:0.84rem;color:var(--gold-hawk);font-weight:700;">Create. Connect. Contribute.</div>
-                  </div>
+                  <img src="${url('assets/img/hawk-seal.svg')}?v=20261209" alt="Rhinebeck Central School District Hawk Emblem" width="52" height="52" />
+                  <div class="footer-brand-title">Rhinebeck Central School District</div>
                 </div>
                 <p style="font-size:0.9rem;margin:0 0 10px;">
                   45 N. Park Rd · P.O. Box 351<br />
                   Rhinebeck, NY 12572
                 </p>
                 <p style="font-size:0.9rem;margin:0;">
-                  District Office: <a href="tel:+18458715520" style="color:var(--gold-hawk);font-weight:700;">(845) 871-5520</a><br />
+                  District: <a href="tel:+18458715520" style="color:var(--gold-hawk);font-weight:700;">(845) 871-5520</a><br />
                   CLS: <a href="tel:+18458715570" style="color:#fff;">(845) 871-5570</a> · BMS/RHS: <a href="tel:+18458715500" style="color:#fff;">(845) 871-5500</a>
                 </p>
               </div>
 
               <div>
-                <h3>Our Schools</h3>
+                <h3>Schools</h3>
                 <ul class="footer-links">
-                  <li><a href="${url('schools/cls.html')}">Chancellor Livingston Elementary (Pre-K–5)</a></li>
-                  <li><a href="${url('schools/cls.html#cls-academics')}">Universal Pre-K &amp; Health Office</a></li>
-                  <li><a href="${url('schools/bms.html')}">Bulkeley Middle School (6–8)</a></li>
-                  <li><a href="${url('schools/rhs.html')}">Rhinebeck High School (9–12)</a></li>
-                  <li><a href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">Rhinebeck Hawks Athletics ↗</a></li>
+                  <li><a href="${url('schools/cls.html')}">Chancellor Livingston (Pre-K–5)</a></li>
+                  <li><a href="${url('schools/bms.html')}">Bulkeley Middle (6–8)</a></li>
+                  <li><a href="${url('schools/rhs.html')}">Rhinebeck High (9–12)</a></li>
+                  <li><a href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">Hawks Athletics ↗</a></li>
                 </ul>
               </div>
 
               <div>
-                <h3>District &amp; Governance</h3>
+                <h3>District &amp; Board</h3>
                 <ul class="footer-links">
-                  <li><a href="${url('district.html')}">Departments, Registration &amp; Buses</a></li>
-                  <li><a href="${url('board.html')}">Board of Education &amp; Schedule</a></li>
-                  <li><a href="${url('board.html#capital-project')}">2026 Capital Project Results</a></li>
-                  <li><a href="${url('board.html#budget')}">2026–2027 Budget &amp; Archive</a></li>
+                  <li><a href="${url('district.html')}">Departments &amp; Registration</a></li>
                   <li><a href="${url('district.html#newsletters')}">Quarterly Newsletters</a></li>
+                  <li><a href="${url('board.html')}">Board of Education</a></li>
+                  <li><a href="${url('board.html#capital-project')}">2026 Capital Project &amp; Budget</a></li>
                 </ul>
               </div>
 
               <div>
-                <h3>Families, Civic &amp; Policies</h3>
+                <h3>Families &amp; Public</h3>
                 <ul class="footer-links">
-                  <li><a href="${url('families.html')}">Family Portals &amp; Calendar</a></li>
-                  <li><a href="${url('families.html#contact-router')}">Who Do I Contact?</a></li>
-                  <li><a href="${url('community.html#foil-builder')}">NY FOIL Request Builder</a></li>
+                  <li><a href="${url('families.html')}">Portals &amp; Calendar</a></li>
+                  <li><a href="${url('community.html#foil-builder')}">NY FOIL Requests</a></li>
                   <li><a href="${url('community.html#civic-services')}">School Taxes &amp; Water Testing</a></li>
                   <li><a href="${url('compliance.html')}">Policies, Ed Law § 2-d &amp; ADA</a></li>
                 </ul>
@@ -321,12 +318,10 @@
             </div>
 
             <div class="footer-bottom">
+              <div>© 2026 Rhinebeck Central School District · NY Education Law § 2-d &amp; WCAG 2.2 AA Compliant</div>
               <div>
-                © 2026 Rhinebeck Central School District · Zero Tracking Cookies · NY Education Law § 2-d &amp; WCAG 2.2 AA Compliant
-              </div>
-              <div>
-                <a href="${url('compliance.html')}">Policies &amp; Accessibility</a> ·
-                <a href="${url('staff.html')}">Staff &amp; Directory</a>
+                <a href="${url('families.html#contact-router')}">Who Do I Contact?</a> ·
+                <a href="${url('staff.html')}">Staff Directory</a>
               </div>
             </div>
           </div>

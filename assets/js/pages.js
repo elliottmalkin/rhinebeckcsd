@@ -76,9 +76,8 @@
       goalsMount.innerHTML = boardData.districtGoals2026
         .map(
           (g) => `
-          <li style="margin-bottom:10px;">
-            <strong style="color:var(--purple-deep);">${R.escapeHtml(g.title)}:</strong>
-            <span style="color:var(--ink-secondary);">${R.escapeHtml(g.summary)}</span>
+          <li style="margin-bottom:8px;">
+            <strong style="color:var(--purple-deep);">${R.escapeHtml(g.title)}</strong>
           </li>`
         )
         .join('');

@@ -1126,10 +1126,10 @@ textarea.input { min-height: 100px; resize: vertical; }
   color: var(--white);
   text-decoration: none;
   text-align: left;
-  cursor: pointer;
+  cursor: default;
 }
-.drawer-row:hover { color: var(--gold); }
 .drawer-row .nav-chevron {
+  display: none;
   width: 15px;
   height: 15px;
   color: var(--gold);
@@ -1228,6 +1228,9 @@ textarea.input { min-height: 100px; resize: vertical; }
     gap: 6px;
     padding: 10px 18px 20px;
   }
+  .drawer-row { cursor: pointer; }
+  .drawer-row:hover { color: var(--gold); }
+  .drawer-row .nav-chevron { display: block; }
   .drawer-col:first-child .drawer-group:last-child {
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     padding-bottom: 14px;

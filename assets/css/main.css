@@ -286,8 +286,8 @@ a:hover { color: var(--purple-deep); }
 }
 .icon-btn:hover { border-color: var(--purple); background: var(--purple-soft); }
 .search-icon {
-  width: 11px;
-  height: 11px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   display: block;
 }
@@ -967,7 +967,6 @@ textarea.input { min-height: 100px; resize: vertical; }
   .mobile-btn { display: inline-flex; }
   #open-search .search-label { display: none; }
   #open-search { padding: 7px 10px; }
-  #open-search .search-icon { width: 14px; height: 14px; }
   .main-nav {
     display: none;
     position: absolute;

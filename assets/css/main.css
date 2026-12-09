@@ -765,6 +765,31 @@ a.link-row:hover strong { color: var(--purple-deep); text-decoration: underline;
   .cal-printable { padding: 20px; }
   .cal-iframe { height: 520px; }
 }
+.cal-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cal-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.cal-sub-school strong {
+  color: var(--purple-deep);
+  font-size: 0.96rem;
+}
+.cal-sub-school span {
+  font-size: 0.84rem;
+  color: var(--ink-3);
+  margin-left: 6px;
+}
 
 /* Tables */
 .table-wrap {

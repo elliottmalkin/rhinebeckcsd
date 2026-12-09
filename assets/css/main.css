@@ -991,7 +991,7 @@ textarea.input { min-height: 100px; resize: vertical; }
 .mobile-ribbon-tray {
   background: var(--nav-tray);
   border-top: 1px solid var(--purple-line);
-  padding: 10px 0;
+  padding: 10px 0 12px 0;
 }
 .mobile-ribbon-tray[hidden] { display: none; }
 .ribbon-tray-inner {
@@ -1251,6 +1251,7 @@ textarea.input { min-height: 100px; resize: vertical; }
   .ribbon-inner { justify-content: space-between; gap: 4px; }
   .ribbon-item { gap: 2px; padding: 10px 0 8px; font-size: 0.8425rem; }
   .ribbon-item .nav-chevron { width: 11px; height: 11px; }
+  .mobile-ribbon-tray { padding: 10px 0; }
   .mobile-ribbon-tray a { padding: 6px 11px; font-size: 0.82rem; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .tool-link { display: none; }

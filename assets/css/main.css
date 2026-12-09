@@ -717,6 +717,16 @@ tbody tr:last-child td { border-bottom: none; }
   border-radius: 5px;
 }
 .input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(76, 42, 121, 0.14); }
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6' stroke='%23271640' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
 textarea.input { min-height: 100px; resize: vertical; }
 
 .router-box {

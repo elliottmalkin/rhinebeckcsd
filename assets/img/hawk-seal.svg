@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rhinebeck Central School District Hawk Emblem">
   <title>Rhinebeck Central School District</title>
-  <circle cx="256" cy="256" r="256" fill="#4C2A79"/>
+  <circle cx="256" cy="256" r="244" fill="#F3D03E" stroke="#4C2A79" stroke-width="24"/>
   <g transform="translate(58.00, 56.79) scale(0.39535)">
-    <g transform="translate(0.000000,1028.000000) scale(0.100000,-0.100000)" fill="#F3D03E" stroke="none">
+    <g transform="translate(0.000000,1028.000000) scale(0.100000,-0.100000)" fill="#4C2A79" stroke="none">
 <path d="M3695 9640 c-218 -10 -376 -25 -818 -75 -67 -8 -103 -23 -89 -37 6
 -6 64 -21 129 -33 120 -24 247 -64 361 -115 46 -21 62 -34 62 -49 0 -11 -4
 -22 -9 -25 -5 -4 -67 -9 -138 -12 -545 -23 -1150 -229 -1612 -548 -104 -72

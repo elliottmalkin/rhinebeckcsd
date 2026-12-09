@@ -819,7 +819,7 @@ textarea.input { min-height: 100px; resize: vertical; }
   padding-bottom: 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
-.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; line-height: 1.25; }
 .footer-brand img { width: 44px; height: 44px; }
 .footer-brand strong { font-family: var(--serif); font-size: 1.08rem; color: var(--white); }
 .site-footer h3 {

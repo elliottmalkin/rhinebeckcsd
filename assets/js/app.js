@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v20';
+  const VER = '20261209v21';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
@@ -175,44 +175,95 @@
           </div>
 
           <div class="drawer-body">
-            <div class="drawer-group">
-              <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="schools" aria-expanded="${section === 'schools' ? 'true' : 'false'}">
-                <span>Schools</span>
-                ${CHEVRON_SVG}
-              </button>
-              <div class="drawer-sub" id="drawer-acc-schools" ${section === 'schools' ? '' : 'hidden'}>
-                <a href="${url('schools/cls.html')}"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5</span></a>
-                <a href="${url('schools/bms.html')}"><strong>Bulkeley Middle School</strong><span>Grades 6 – 8</span></a>
-                <a href="${url('schools/rhs.html')}"><strong>Rhinebeck High School</strong><span>Grades 9 – 12</span></a>
+            <div class="drawer-col">
+              <div class="drawer-group">
+                <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="schools" aria-expanded="true">
+                  <span>Schools</span>
+                  ${CHEVRON_SVG}
+                </button>
+                <div class="drawer-sub" id="drawer-acc-schools">
+                  <div class="drawer-item">
+                    <a class="drawer-link" href="${url('schools/cls.html')}">Chancellor Livingston <span class="drawer-meta">Pre-K–5</span></a>
+                    <div class="drawer-nested">
+                      <a href="${url('schools/cls-prek.html')}">Pre-K Program</a>
+                      <a href="${url('schools/cls-health.html')}">Health &amp; Curriculum</a>
+                    </div>
+                  </div>
+                  <div class="drawer-item">
+                    <a class="drawer-link" href="${url('schools/bms.html')}">Bulkeley Middle <span class="drawer-meta">Grades 6–8</span></a>
+                    <div class="drawer-nested">
+                      <a href="${url('schools/bms-student-life.html')}">Student Life &amp; Supplies</a>
+                    </div>
+                  </div>
+                  <div class="drawer-item">
+                    <a class="drawer-link" href="${url('schools/rhs.html')}">Rhinebeck High <span class="drawer-meta">Grades 9–12</span></a>
+                    <div class="drawer-nested">
+                      <a href="${url('schools/rhs-guidance.html')}">Guidance &amp; Athletics</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="drawer-group">
+                <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="families" aria-expanded="true">
+                  <span>Families</span>
+                  ${CHEVRON_SVG}
+                </button>
+                <div class="drawer-sub" id="drawer-acc-families">
+                  <a class="drawer-link" href="${url('families/index.html')}">Portals &amp; Daily Tools</a>
+                  <a class="drawer-link" href="${url('families/calendar.html')}">Calendar &amp; Printable PDF</a>
+                  <a class="drawer-link" href="${url('families/contact.html')}">Who Do I Contact?</a>
+                  <a class="drawer-link" href="${url('families/registration.html')}">Registration, Buses &amp; Meals</a>
+                  <a class="drawer-link" href="${url('families/guides.html')}">Parent Guides &amp; Forms</a>
+                </div>
+              </div>
+
+              <div class="drawer-group">
+                <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="staff" aria-expanded="true">
+                  <span>Staff</span>
+                  ${CHEVRON_SVG}
+                </button>
+                <div class="drawer-sub" id="drawer-acc-staff">
+                  <a class="drawer-link" href="${url('staff/index.html')}">Staff &amp; Faculty Portals<span class="drawer-desc">ClassLink · SchoolTool · Canvas · M365 · Frontline</span></a>
+                </div>
               </div>
             </div>
 
-            <a class="drawer-row" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>
-              <span>Families</span><span class="drawer-arrow" aria-hidden="true">→</span>
-            </a>
+            <div class="drawer-col">
+              <div class="drawer-group">
+                <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="district" aria-expanded="true">
+                  <span>District</span>
+                  ${CHEVRON_SVG}
+                </button>
+                <div class="drawer-sub" id="drawer-acc-district">
+                  <a class="drawer-link" href="${url('district/index.html')}">Mission &amp; Vision</a>
+                  <div class="drawer-item">
+                    <a class="drawer-link" href="${url('board/index.html')}">Board of Education</a>
+                    <div class="drawer-nested">
+                      <a href="${url('board/goals.html')}">District Goals</a>
+                      <a href="${url('board/capital-project.html')}">Capital Project</a>
+                      <a href="${url('board/budget.html')}">School Budget</a>
+                    </div>
+                  </div>
+                  <a class="drawer-link" href="${url('district/departments.html')}">Departments</a>
+                  <a class="drawer-link" href="${url('district/directory.html')}">Administration &amp; Staff Directory</a>
+                  <a class="drawer-link" href="${url('district/committees.html')}">Committees &amp; Newsletters</a>
+                  <a class="drawer-link" href="${url('district/policies.html')}">Policies, Ed Law § 2-d &amp; ADA</a>
+                </div>
+              </div>
 
-            <a class="drawer-row" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>
-              <span>Staff</span><span class="drawer-arrow" aria-hidden="true">→</span>
-            </a>
-
-            <div class="drawer-group">
-              <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="district" aria-expanded="${section === 'district' || section === 'board' ? 'true' : 'false'}">
-                <span>District</span>
-                ${CHEVRON_SVG}
-              </button>
-              <div class="drawer-sub" id="drawer-acc-district" ${section === 'district' || section === 'board' ? '' : 'hidden'}>
-                <a href="${url('district/index.html')}"><strong>Mission &amp; Vision</strong><span>Create. Connect. Contribute.</span></a>
-                <a href="${url('board/index.html')}"><strong>Board of Education</strong><span>Meetings, Capital Project &amp; Budget</span></a>
-                <a href="${url('district/departments.html')}"><strong>Departments</strong><span>District Offices &amp; Services</span></a>
-                <a href="${url('district/directory.html')}"><strong>Directory</strong><span>Leadership &amp; Building Contacts</span></a>
-                <a href="${url('district/committees.html')}"><strong>Committees &amp; Newsletters</strong><span>CDEP, Wellness &amp; Publications</span></a>
-                <a href="${url('district/policies.html')}"><strong>Policies &amp; Privacy</strong><span>Safety, Ed Law § 2-d &amp; ADA</span></a>
+              <div class="drawer-group">
+                <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="community" aria-expanded="true">
+                  <span>Community</span>
+                  ${CHEVRON_SVG}
+                </button>
+                <div class="drawer-sub" id="drawer-acc-community">
+                  <a class="drawer-link" href="${url('community/index.html')}">Community &amp; District Partners</a>
+                  <a class="drawer-link" href="${url('community/taxes-water.html')}">School Taxes &amp; Water Testing</a>
+                  <a class="drawer-link" href="${url('community/foil.html')}">NY FOIL Requests</a>
+                </div>
               </div>
             </div>
-
-            <a class="drawer-row" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>
-              <span>Community</span><span class="drawer-arrow" aria-hidden="true">→</span>
-            </a>
           </div>
 
           <div class="drawer-foot">
@@ -444,17 +495,20 @@
         const target = document.getElementById('drawer-acc-' + key);
         if (!target) return;
         const willOpen = target.hidden;
-        document.querySelectorAll('[data-drawer-acc]').forEach((other) => {
-          const panel = document.getElementById('drawer-acc-' + other.dataset.drawerAcc);
-          if (panel) panel.hidden = true;
-          other.setAttribute('aria-expanded', 'false');
-        });
-        if (willOpen) {
-          target.hidden = false;
-          btn.setAttribute('aria-expanded', 'true');
-        }
+        target.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
       });
     });
+
+    if (drawer) {
+      const curPath = window.location.pathname.replace(/\/index\.html$/, '/');
+      drawer.querySelectorAll('.drawer-sub a[href]').forEach((a) => {
+        try {
+          const p = new URL(a.href, window.location.href).pathname.replace(/\/index\.html$/, '/');
+          if (p === curPath) a.setAttribute('aria-current', 'page');
+        } catch (e) {}
+      });
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;

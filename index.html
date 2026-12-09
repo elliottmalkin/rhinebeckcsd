@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhinebeck Central School District | Create. Connect. Contribute.</title>
-  <meta name="description" content="Official redesigned website for Rhinebeck Central School District (CLS, BMS, RHS) in Rhinebeck, NY — mission, schools, What’s New, calendar, Board of Education, and family resources." />
+  <meta name="description" content="Official website of the Rhinebeck Central School District (CLS, BMS, RHS) in Rhinebeck, NY — schools, portals, news, calendar, and Board of Education." />
   <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg" />
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
@@ -12,7 +12,7 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <!-- Hero with Authentic Rhinebeck High School Photograph -->
+    <!-- Focused Hero: Authentic RHS Campus Photograph -->
     <section class="hero" aria-label="Welcome to Rhinebeck Central School District">
       <img class="hero-photo" src="assets/img/photos/rhs.jpg" alt="Rhinebeck High School campus exterior in Rhinebeck, New York" />
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -21,18 +21,17 @@
           <span class="hero-motto">Create · Connect · Contribute</span>
           <h1>Rhinebeck Central School District</h1>
           <p class="hero-lead">
-            A collaborative and inclusive educational community in New York’s Hudson Valley, preparing students from Pre-K through Grade 12 by nurturing generosity of spirit, passion for learning, and personal success.
+            Nurturing generosity of spirit, passion for learning, and personal success for Pre-K through Grade 12 students in Rhinebeck, NY.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="families.html">Family Portals &amp; Resources</a>
-            <a class="btn btn-outline-light" href="board.html#capital-project">2026 Capital Project Results</a>
+            <a class="btn btn-gold" href="families.html">Family Portals &amp; Calendar</a>
             <a class="btn btn-outline-light" href="families.html#contact-router">Who Do I Contact?</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Access Bar (SchoolMessenger Quick Links Parity) -->
+    <!-- Essential 6-Item Quick Access Strip -->
     <section class="quick-strip" aria-label="Quick portals and links">
       <div class="container">
         <div class="quick-grid">
@@ -48,6 +47,10 @@
             <strong>ClassLink ↗</strong>
             <span>Student &amp; Staff SSO</span>
           </a>
+          <a class="quick-item" href="https://www.myschoolbucks.com/" target="_blank" rel="noopener noreferrer">
+            <strong>Meals &amp; Menus ↗</strong>
+            <span>MySchoolBucks</span>
+          </a>
           <a class="quick-item" href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">
             <strong>Hawks Athletics ↗</strong>
             <span>Schedules &amp; Teams</span>
@@ -55,10 +58,6 @@
           <a class="quick-item" href="https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open" target="_blank" rel="noopener noreferrer">
             <strong>BoardDocs ↗</strong>
             <span>Agendas &amp; Policies</span>
-          </a>
-          <a class="quick-item" href="https://app.peachjar.com/flyers/all/districts/50137/" target="_blank" rel="noopener noreferrer">
-            <strong>Peachjar Flyers ↗</strong>
-            <span>Community Notices</span>
           </a>
         </div>
       </div>
@@ -71,132 +70,60 @@
           <div>
             <span class="kicker">Pre-K Through Grade 12</span>
             <h2 id="schools-heading">Our Schools</h2>
-            <p>Three close-knit schools serving the Rhinebeck community across our Knollwood Road and North Park Road campuses.</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="schools/cls.html#prek">Universal Pre-K Information →</a>
+          <a class="btn btn-outline btn-sm" href="district.html#departments">Departments &amp; Registration →</a>
         </div>
         <div class="grid-3" id="home-schools-grid"></div>
       </div>
     </section>
 
-    <!-- What's New & Upcoming Events -->
+    <!-- What's New & Upcoming Dates -->
     <section class="section section-paper" id="news" aria-labelledby="news-heading">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="kicker">District Newsroom</span>
-            <h2 id="news-heading">What’s New Across RCSD</h2>
-            <p>Recent student milestones, faculty honors, and community governance updates from Rhinebeck schools.</p>
+            <h2 id="news-heading">What’s New</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href="cms-studio.html">Staff CMS Studio →</a>
+          <a class="btn btn-outline btn-sm" href="https://rhinebeckcsd.org/news/what_s_new" target="_blank" rel="noopener noreferrer">News Archive ↗</a>
         </div>
-        <div class="grid-3" id="home-news-grid" style="margin-bottom:56px;"></div>
+        <div class="grid-3" id="home-news-grid" style="margin-bottom:48px;"></div>
 
         <div class="grid-split">
           <div>
-            <div class="section-header" style="margin-bottom:20px;">
+            <div class="section-header" style="margin-bottom:18px;">
               <div>
                 <span class="kicker">District Calendar</span>
-                <h2>Upcoming Events</h2>
+                <h2>Upcoming Dates</h2>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" id="home-download-all-ics">Download All (.ics)</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="home-download-all-ics">Download (.ics)</button>
+                <a class="btn btn-outline btn-sm" href="families.html#calendar">Full Calendar →</a>
+              </div>
             </div>
             <div class="event-list" id="home-events-list"></div>
           </div>
 
-          <!-- October 2026 Capital Project & May 2026 Budget Highlight Card -->
-          <aside class="card" aria-labelledby="civic-votes-heading">
-            <span class="kicker">Community Stewardship</span>
-            <h2 id="civic-votes-heading" style="font-size:1.5rem;">2026 Voter-Approved Investments</h2>
-            <figure class="photo-figure" style="margin-bottom:18px;">
-              <img src="assets/img/photos/bms-and-rhs.jpg" alt="Bulkeley Middle School and Rhinebeck High School campus monument sign" loading="lazy" />
-              <figcaption>Shared North Park Road campus housing Bulkeley Middle School and Rhinebeck High School.</figcaption>
-            </figure>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
-              <div style="background:var(--purple-tint);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--purple-border);">
-                <div style="font-family:var(--font-serif);font-size:1.65rem;font-weight:700;color:var(--purple-royal);">82.34%</div>
-                <div style="font-size:0.82rem;font-weight:700;color:var(--purple-deep);">Prop #1 Passed</div>
-                <div style="font-size:0.78rem;color:var(--ink-muted);">485 Yes · 104 No (Oct 20, 2026)</div>
+          <!-- Compact 2026-2027 Priorities & Voter-Approved Capital Project Snapshot -->
+          <aside class="card" aria-labelledby="snapshot-heading">
+            <span class="kicker">2026–2027 At a Glance</span>
+            <h2 id="snapshot-heading" style="font-size:1.45rem;">District Goals &amp; 2026 Votes</h2>
+            <ul id="home-goals-list" style="padding-left:18px;font-size:0.9rem;margin:0 0 18px;"></ul>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+              <div style="background:var(--purple-tint);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--purple-border);">
+                <div style="font-family:var(--font-serif);font-size:1.45rem;font-weight:700;color:var(--purple-royal);">82.3% / 76.2%</div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--purple-deep);">Oct. 2026 Capital Project</div>
               </div>
-              <div style="background:var(--purple-tint);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--purple-border);">
-                <div style="font-family:var(--font-serif);font-size:1.65rem;font-weight:700;color:var(--purple-royal);">76.19%</div>
-                <div style="font-size:0.82rem;font-weight:700;color:var(--purple-deep);">Prop #2 Passed</div>
-                <div style="font-size:0.78rem;color:var(--ink-muted);">448 Yes · 140 No (Oct 20, 2026)</div>
+              <div style="background:var(--purple-tint);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--purple-border);">
+                <div style="font-family:var(--font-serif);font-size:1.45rem;font-weight:700;color:var(--purple-royal);">81.7%</div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--purple-deep);">2026–27 School Budget</div>
               </div>
             </div>
-            <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:16px;">
-              The <strong>2026–2027 School Budget</strong> also passed with over 80% approval (379 Yes to 85 No). Thank you, Rhinebeck voters, for supporting safe entries, essential CLS infrastructure, and student learning spaces.
-            </p>
-            <a class="btn btn-primary btn-sm" href="board.html#capital-project">View Full Official Results →</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="board.html#capital-project">Capital Project &amp; Budget →</a>
+              <a class="btn btn-outline btn-sm" href="district.html">Mission &amp; Departments →</a>
+            </div>
           </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Verbatim Mission & Vision: Create. Connect. Contribute. -->
-    <section class="section section-deep" aria-labelledby="mission-heading">
-      <div class="container">
-        <div style="max-width:780px;margin-bottom:32px;">
-          <span class="kicker kicker-gold">Mission &amp; Vision</span>
-          <h2 id="mission-heading">Create. Connect. Contribute.</h2>
-          <p style="font-size:1.08rem;">
-            “The Rhinebeck Central School District is a collaborative and inclusive educational community that prepares students to meet the challenges and opportunities of the future by nurturing every student’s generosity of spirit, passion for learning, and personal success.”
-          </p>
-        </div>
-        <div class="grid-3">
-          <article class="pillar-card">
-            <h3>Create</h3>
-            <p>By engaging in intellectual, academic, artistic, and civic pursuits that foster originality, innovation, and problem-solving.</p>
-          </article>
-          <article class="pillar-card">
-            <h3>Connect</h3>
-            <p>Learning to lived experiences and by applying skills and concepts across academic disciplines, and engaging collaboratively with others to solve problems and understand perspectives.</p>
-          </article>
-          <article class="pillar-card">
-            <h3>Contribute</h3>
-            <p>By actively engaging in learning, participating in academic and community endeavors, and using their time, talents, and knowledge to improve the welfare of others and positively impact society.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2026-2027 District Goals -->
-    <section class="section" aria-labelledby="goals-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="kicker">2026–2027 Strategic Focus</span>
-            <h2 id="goals-heading">District Goals for 2026–2027</h2>
-            <p>Finalized collaboratively with families, staff, administration, and the Board of Education in September 2026.</p>
-          </div>
-          <a class="btn btn-outline btn-sm" href="board.html">Board of Education →</a>
-        </div>
-        <div class="grid-3" id="home-goals-grid"></div>
-      </div>
-    </section>
-
-    <!-- Welcome to Rhinebeck -->
-    <section class="section section-paper" aria-labelledby="welcome-heading">
-      <div class="container">
-        <div class="grid-2" style="align-items:center;">
-          <figure class="photo-figure">
-            <img src="assets/img/photos/district-buses.jpg" alt="Rhinebeck Central School District buses arriving for morning drop-off" loading="lazy" />
-            <figcaption>Morning arrival across the Rhinebeck Central School District campus.</figcaption>
-          </figure>
-          <div>
-            <span class="kicker">Hudson Valley Heritage</span>
-            <h2 id="welcome-heading">Welcome to Rhinebeck</h2>
-            <p style="color:var(--ink-secondary);">
-              Welcome to Rhinebeck, a small, close-knit community with diverse backgrounds and livelihoods celebrating cultural diversity. Founded in the 1680s, Rhinebeck preserves its natural resources and architectural heritage along the Hudson River, framed by the Catskill Mountains.
-            </p>
-            <p style="color:var(--ink-secondary);">
-              Supported by local shops, farms, civic partners, and an engaged school community, RCSD welcomes new families, public records requests, and community participation year-round.
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
-              <a class="btn btn-primary" href="community.html">Explore Community Hub</a>
-              <a class="btn btn-outline" href="community.html#foil-builder">NY FOIL Request Builder</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>

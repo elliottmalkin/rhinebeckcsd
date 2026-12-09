@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>District &amp; Departments | Rhinebeck CSD</title>
+  <meta name="description" content="Rhinebeck CSD Mission & Vision (Create. Connect. Contribute.), all District Departments (Curriculum, Technology, Special Ed, ENL, Registration, Transportation, Food Services, Facilities, HR), CDEP Committees, and Quarterly Newsletters." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-base="." data-page="district">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner page-banner-photo">
+      <img class="banner-bg" src="assets/img/photos/bms-and-rhs.jpg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / District</div>
+        <h1>District &amp; Departments</h1>
+        <p>Mission and vision, all instructional and operational offices, district committees, and quarterly newsletters—organized in one clear directory.</p>
+      </div>
+    </section>
+
+    <!-- Departments Directory (Filterable — Replaces 15+ Fragmented Pages) -->
+    <section class="section" id="departments" aria-labelledby="depts-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">District Offices</span>
+            <h2 id="depts-heading">Departments &amp; Services</h2>
+            <p>Direct contacts and official documents for every instructional, enrollment, and operational office.</p>
+          </div>
+          <div style="min-width:240px;">
+            <label for="dept-group-filter" class="sr-only">Filter departments by category</label>
+            <select id="dept-group-filter" class="form-control">
+              <option value="ALL">All Departments (10)</option>
+              <option value="Instruction & Student Services">Instruction &amp; Student Services</option>
+              <option value="Operations & Enrollment">Operations &amp; Enrollment</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" id="district-departments-list"></div>
+      </div>
+    </section>
+
+    <!-- Verbatim Mission & Vision: Create. Connect. Contribute. -->
+    <section class="section section-deep" id="mission" aria-labelledby="mission-heading">
+      <div class="container">
+        <div style="max-width:780px;margin-bottom:28px;">
+          <span class="kicker kicker-gold">Mission &amp; Vision</span>
+          <h2 id="mission-heading">Create. Connect. Contribute.</h2>
+          <p style="font-size:1.05rem;">
+            “The Rhinebeck Central School District is a collaborative and inclusive educational community that prepares students to meet the challenges and opportunities of the future by nurturing every student’s generosity of spirit, passion for learning, and personal success.”
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="pillar-card">
+            <h3>Create</h3>
+            <p>By engaging in intellectual, academic, artistic, and civic pursuits that foster originality, innovation, and problem-solving.</p>
+          </article>
+          <article class="pillar-card">
+            <h3>Connect</h3>
+            <p>Learning to lived experiences and by applying skills and concepts across academic disciplines, and engaging collaboratively with others to solve problems and understand perspectives.</p>
+          </article>
+          <article class="pillar-card">
+            <h3>Contribute</h3>
+            <p>By actively engaging in learning, participating in academic and community endeavors, and using their time, talents, and knowledge to improve the welfare of others and positively impact society.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Committees & Quarterly Newsletters -->
+    <section class="section section-paper" id="committees" aria-labelledby="committees-heading">
+      <div class="container">
+        <span class="kicker">Collaborative Governance</span>
+        <h2 id="committees-heading" style="margin-bottom:20px;">District Committees &amp; Strategic Planning</h2>
+        <div class="grid-2" id="district-committees-grid" style="margin-bottom:40px;"></div>
+
+        <div class="card" id="newsletters">
+          <span class="kicker">Publications Archive</span>
+          <h2 style="font-size:1.45rem;">Quarterly District Newsletters</h2>
+          <p style="font-size:0.93rem;color:var(--ink-secondary);margin-bottom:14px;">
+            Published seasonal updates and annual budget newsletters mailed to Rhinebeck households.
+          </p>
+          <div class="link-pills" id="district-newsletters-list"></div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="compliance.html#policy-library">Policies, Plans &amp; Annual Notifications →</a>
+            <a class="btn btn-outline btn-sm" href="staff.html#directory">Full Leadership Directory →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

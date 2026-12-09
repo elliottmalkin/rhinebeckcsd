@@ -2,32 +2,32 @@
   "families": [
     {
       "name": "SchoolTool Parent Portal",
-      "description": "View report cards, attendance, schedules, and student progress. (Daily maintenance 12:00 AM – 5:00 AM.)",
+      "description": "Report cards, attendance, schedules, and student progress. (Daily maintenance 12:00–5:00 AM.)",
       "url": "https://st10.schooltool.com/rhinebeck/",
       "tag": "Grades & Attendance"
     },
     {
       "name": "Canvas LMS",
-      "description": "Course assignments, syllabi, and classroom announcements for BMS & RHS.",
+      "description": "Coursework, assignments, and classroom updates for BMS & RHS.",
       "url": "https://rhinebeckcsd.instructure.com/login/ldap",
       "tag": "Coursework"
     },
     {
       "name": "ClassLink LaunchPad",
-      "description": "Single sign-on dashboard for student instructional apps and digital tools.",
+      "description": "Single sign-on dashboard for student instructional apps.",
       "url": "https://launchpad.classlink.com/rhinebeckcsd",
       "tag": "Student SSO"
     },
     {
       "name": "MySchoolBucks",
-      "description": "Manage student meal accounts, view cafeteria balances, and cafeteria history.",
+      "description": "Manage student cafeteria balances and meal history.",
       "url": "https://www.myschoolbucks.com/",
       "tag": "Meals"
     },
     {
-      "name": "Naviance (BMS & RHS)",
-      "description": "College, career, and academic planning platform for middle and high school students.",
-      "url": "https://student.naviance.com/",
+      "name": "Naviance (RHS & BMS)",
+      "description": "College, career, and academic planning for Grades 6–12.",
+      "url": "https://student.naviance.com/rhineshs",
       "tag": "Counseling"
     },
     {
@@ -38,13 +38,13 @@
     },
     {
       "name": "Peachjar Digital Flyers",
-      "description": "Approved community flyers, youth programs, and enrichment opportunities.",
+      "description": "Approved community flyers and local youth programs.",
       "url": "https://app.peachjar.com/flyers/all/districts/50137/",
       "tag": "Community Flyers"
     },
     {
       "name": "BoardDocs Public Portal",
-      "description": "Board of Education agendas, minutes, policies, and budget presentations.",
+      "description": "Board of Education agendas, minutes, active policies, and budgets.",
       "url": "https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open",
       "tag": "Governance"
     }
@@ -52,7 +52,7 @@
   "staff": [
     {
       "name": "ClassLink LaunchPad",
-      "description": "Single sign-on gateway for RCSD faculty and administrative applications.",
+      "description": "Single sign-on gateway for RCSD faculty and administrative apps.",
       "url": "https://launchpad.classlink.com/rhinebeckcsd",
       "tag": "SSO"
     },
@@ -64,15 +64,15 @@
     },
     {
       "name": "Canvas LMS",
-      "description": "Course management, assignments, and parent/student course communication.",
+      "description": "Course management, assignments, and family course communication.",
       "url": "https://rhinebeckcsd.instructure.com/login/ldap",
       "tag": "LMS"
     },
     {
-      "name": "District Email (Google Workspace)",
-      "description": "Official @rhinebeckcsd.org staff email, calendar, and Drive.",
-      "url": "https://mail.google.com/",
-      "tag": "Communication"
+      "name": "District Email (Microsoft 365)",
+      "description": "Official @rhinebeckcsd.org Outlook email, calendar, and Office 365.",
+      "url": "https://outlook.office.com/",
+      "tag": "Email"
     },
     {
       "name": "NWEA MAP Growth",
@@ -87,17 +87,16 @@
       "tag": "Professional Learning"
     },
     {
+      "name": "Frontline Absence Management",
+      "description": "Employee and substitute absence management (formerly AESOP).",
+      "url": "https://login.frontlineeducation.com/",
+      "tag": "HR / AESOP"
+    },
+    {
       "name": "My School Building",
       "description": "Facilities maintenance requests and building work orders.",
       "url": "https://www.myschoolbuilding.com/",
       "tag": "Facilities"
-    },
-    {
-      "name": "RCSD Staff CMS Studio",
-      "description": "No-login preview & publishing studio for alerts, news, events, and directory updates.",
-      "url": "cms-studio.html",
-      "tag": "Website CMS",
-      "internal": true
     }
   ]
 }

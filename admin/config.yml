@@ -164,3 +164,34 @@ collections:
               - { label: "Description", name: "description", widget: "text" }
               - { label: "URL", name: "url", widget: "string" }
               - { label: "Tag", name: "tag", widget: "string" }
+
+      - name: resources
+        label: Departments, Policies, Newsletters & Guides
+        file: content/resources.json
+        fields:
+          - label: "Departments"
+            name: "departments"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Group", name: "group", widget: "string" }
+              - { label: "Department Name", name: "name", widget: "string" }
+              - { label: "Lead", name: "lead", widget: "string" }
+              - { label: "Contact", name: "contact", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+          - label: "Policies & Annual Notifications"
+            name: "policies"
+            widget: "list"
+            fields:
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "URL", name: "url", widget: "string" }
+          - label: "Quarterly Newsletters"
+            name: "newsletters"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "label", widget: "string" }
+              - { label: "School Year", name: "year", widget: "string" }
+              - { label: "PDF URL", name: "url", widget: "string" }
+

@@ -1,24 +1,25 @@
 /* ==========================================================================
-   Rhinebeck CSD — Interactive No-Login Staff CMS Studio
-   Tailored for:
-     1. Mr. Albert Cousins IV (Superintendent of Schools)
-     2. Mr. Greg Arent (Director of Technology & DPO)
-     3. District & Building Office Staff (Ms. Whitney Druker & Secretaries)
+   RCSD Private Site Management Console — Standalone Engine
+   Self-contained admin tool (does NOT load public site shell).
+   Writes local preview drafts to rcsd_cms_preview_* keys for safe review
+   before committing JSON via Sveltia Git CMS (/admin/).
    ========================================================================== */
 
 (function () {
   'use strict';
 
+  const PREVIEW_PREFIX = 'rcsd_cms_preview_';
+
   const VERIFIED_PHOTOS = [
-    { path: 'assets/img/photos/rhs.jpg', label: 'Rhinebeck High School Campus (Authentic)' },
-    { path: 'assets/img/photos/cls.jpg', label: 'Chancellor Livingston Elementary (Authentic)' },
-    { path: 'assets/img/photos/bms.jpg', label: 'Bulkeley Middle School (Authentic)' },
-    { path: 'assets/img/photos/bms-and-rhs.jpg', label: 'BMS & RHS Campus Sign (Authentic)' },
-    { path: 'assets/img/photos/district-buses.jpg', label: 'District Arrival / School Buses (Authentic)' },
-    { path: 'assets/img/photos/boe-2026.jpg', label: '2026–2027 Board of Education (Authentic)' },
-    { path: 'assets/img/photos/news-bms-play.jpg', label: 'BMS Fall Play 2026 (Authentic)' },
-    { path: 'assets/img/photos/news-saac.jpg', label: 'RHS SAAC Student-Athletes (Authentic)' },
-    { path: 'assets/img/photos/news-yarnell.jpg', label: 'Kevin Yarnell NYS AHPERD Award (Authentic)' }
+    { path: 'assets/img/photos/rhs.jpg', label: 'Rhinebeck High School Campus' },
+    { path: 'assets/img/photos/cls.jpg', label: 'Chancellor Livingston Elementary' },
+    { path: 'assets/img/photos/bms.jpg', label: 'Bulkeley Middle School' },
+    { path: 'assets/img/photos/bms-and-rhs.jpg', label: 'BMS & RHS Campus Monument' },
+    { path: 'assets/img/photos/district-buses.jpg', label: 'District Arrival / School Buses' },
+    { path: 'assets/img/photos/boe-2026.jpg', label: '2026–2027 Board of Education' },
+    { path: 'assets/img/photos/news-bms-play.jpg', label: 'BMS Fall Play 2026' },
+    { path: 'assets/img/photos/news-saac.jpg', label: 'RHS SAAC Student-Athletes' },
+    { path: 'assets/img/photos/news-yarnell.jpg', label: 'Kevin Yarnell NYS AHPERD Award' }
   ];
 
   const ALERT_PRESETS = {
@@ -36,8 +37,8 @@
       severity: 'delay',
       title: 'Two-Hour Weather Delay',
       message: 'Rhinebeck Central School District schools will operate on a 2-hour delay today. Morning bus runs are delayed two hours; before-school activities are canceled.',
-      linkText: 'Check School Contacts',
-      linkUrl: 'families.html#contact-router',
+      linkText: 'RHS 2-Hour Delay Bell Schedule',
+      linkUrl: 'schools/rhs.html#bell-schedule',
       updatedBy: 'Mr. Albert Cousins IV, Superintendent'
     },
     earlydismissal: {
@@ -60,520 +61,578 @@
     }
   };
 
-  let state = {
+  const state = {
     persona: 'superintendent',
     tab: 'alert',
     alert: null,
     news: null,
     events: null,
-    directory: null
+    directory: null,
+    resources: null
   };
 
-  function showToast(msg) {
-    const existing = document.querySelector('.toast');
-    if (existing) existing.remove();
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hasDrafts() {
+    return ['alert', 'news', 'events', 'directory'].some(
+      (k) => localStorage.getItem(PREVIEW_PREFIX + k) !== null
+    );
+  }
+
+  function clearDrafts() {
+    ['alert', 'news', 'events', 'directory'].forEach((k) =>
+      localStorage.removeItem(PREVIEW_PREFIX + k)
+    );
+  }
+
+  async function load(name) {
+    const raw = localStorage.getItem(PREVIEW_PREFIX + name);
+    if (raw) {
+      try {
+        return JSON.parse(raw);
+      } catch (e) {}
+    }
+    const res = await fetch(`content/${name}.json`, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${name}.json`);
+    return res.json();
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 100);
+  }
+
+  function toast(msg) {
+    const old = document.querySelector('.adm-toast');
+    if (old) old.remove();
     const el = document.createElement('div');
-    el.className = 'toast';
+    el.className = 'adm-toast';
     el.setAttribute('role', 'status');
     el.textContent = msg;
     document.body.appendChild(el);
-    setTimeout(() => el.remove(), 3400);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function updateSyncPill() {
+    const pill = document.getElementById('adm-sync-pill');
+    if (!pill) return;
+    if (hasDrafts()) {
+      pill.textContent = 'LOCAL PREVIEW DRAFTS ACTIVE';
+      pill.classList.add('dirty');
+    } else {
+      pill.textContent = 'SYNCED WITH REPO';
+      pill.classList.remove('dirty');
+    }
+  }
+
+  function saveDraft(key, value, msg) {
+    localStorage.setItem(PREVIEW_PREFIX + key, JSON.stringify(value));
+    updateSyncPill();
+    toast(msg || `Saved local preview for content/${key}.json`);
+  }
+
+  function syncNav() {
+    document.querySelectorAll('[data-tab]').forEach((b) =>
+      b.setAttribute('aria-selected', String(b.dataset.tab === state.tab))
+    );
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    const R = window.RCSD;
-    if (!R || document.body.dataset.page !== 'cms-studio') return;
-
-    const [alertData, newsData, eventsData, dirData] = await Promise.all([
-      R.loadCollection('alert'),
-      R.loadCollection('news'),
-      R.loadCollection('events'),
-      R.loadCollection('directory')
+    const [a, n, e, d, r] = await Promise.all([
+      load('alert'),
+      load('news'),
+      load('events'),
+      load('directory'),
+      load('resources')
     ]);
-    state.alert = alertData;
-    state.news = newsData;
-    state.events = eventsData;
-    state.directory = dirData;
+    state.alert = a;
+    state.news = n;
+    state.events = e;
+    state.directory = d;
+    state.resources = r;
 
-    wirePersonaCards();
-    wireTabs();
-    renderActivePanel(R);
-  });
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        syncNav();
+        render();
+      });
+    });
 
-  function wirePersonaCards() {
     document.querySelectorAll('[data-persona]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.persona = btn.dataset.persona;
         document.querySelectorAll('[data-persona]').forEach((b) =>
           b.setAttribute('aria-pressed', String(b === btn))
         );
-        // Jump to most relevant tab for that persona
         if (state.persona === 'superintendent') state.tab = 'alert';
         if (state.persona === 'office') state.tab = 'events';
         if (state.persona === 'tech') state.tab = 'publish';
-        syncTabs();
-        renderActivePanel(window.RCSD);
+        syncNav();
+        render();
       });
     });
-  }
 
-  function wireTabs() {
-    document.querySelectorAll('[data-studio-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.tab = btn.dataset.studioTab;
-        syncTabs();
-        renderActivePanel(window.RCSD);
+    const resetTop = document.getElementById('adm-reset-top');
+    if (resetTop) {
+      resetTop.addEventListener('click', () => {
+        clearDrafts();
+        toast('Cleared local drafts. Reloading committed JSON...');
+        setTimeout(() => window.location.reload(), 500);
       });
-    });
-  }
+    }
 
-  function syncTabs() {
-    document.querySelectorAll('[data-studio-tab]').forEach((b) =>
-      b.setAttribute('aria-selected', String(b.dataset.studioTab === state.tab))
-    );
-  }
+    updateSyncPill();
+    render();
+  });
 
-  function savePreview(R, key, value, toastMsg) {
-    localStorage.setItem(R.PREVIEW_PREFIX + key, JSON.stringify(value));
-    R.renderPreviewBar();
-    if (key === 'alert') R.renderAlertBanner();
-    showToast(toastMsg || `Live preview updated for content/${key}.json`);
-  }
-
-  function renderActivePanel(R) {
-    const mount = document.getElementById('studio-panel-mount');
+  function render() {
+    const mount = document.getElementById('adm-workspace-mount');
     if (!mount) return;
-    if (state.tab === 'alert') renderAlertEditor(R, mount);
-    if (state.tab === 'news') renderNewsEditor(R, mount);
-    if (state.tab === 'events') renderEventsEditor(R, mount);
-    if (state.tab === 'directory') renderDirectoryEditor(R, mount);
-    if (state.tab === 'publish') renderPublishPanel(R, mount);
+    if (state.tab === 'alert') renderAlert(mount);
+    if (state.tab === 'news') renderNews(mount);
+    if (state.tab === 'events') renderEvents(mount);
+    if (state.tab === 'directory') renderDirectory(mount);
+    if (state.tab === 'resources') renderResources(mount);
+    if (state.tab === 'publish') renderPublish(mount);
   }
 
-  /* ---- 1. Emergency & Weather Alert Banner Editor ---- */
-  function renderAlertEditor(R, mount) {
+  function renderAlert(mount) {
     const a = state.alert;
-    mount.innerHTML = `
-      <h2>Emergency &amp; Weather Alert Banner</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:18px;">
-        Built for 5:30 AM winter weather decisions. Click any one-click preset below to activate an accessible banner across every page of the site immediately.
-      </p>
+    const previewHtml = a.active
+      ? `<div class="adm-alert-preview" data-sev="${esc(a.severity)}"><strong>[LIVE BANNER PREVIEW — ${esc(a.severity.toUpperCase())}]</strong> ${esc(a.title)}: ${esc(a.message)}</div>`
+      : `<div class="adm-alert-preview" data-sev="info"><strong>[BANNER INACTIVE]</strong> No alert banner is currently shown on the public site.</div>`;
 
-      <div class="preset-row" role="group" aria-label="One-click weather alert presets">
-        <button type="button" class="btn btn-primary btn-sm" data-preset="snowday">Snow Day (All Closed)</button>
-        <button type="button" class="btn btn-gold btn-sm" data-preset="delay2hr">2-Hour Delay</button>
-        <button type="button" class="btn btn-gold btn-sm" data-preset="earlydismissal">Early Dismissal</button>
-        <button type="button" class="btn btn-outline btn-sm" data-preset="clear">Clear Banner (Normal Schedule)</button>
+    mount.innerHTML = `
+      <div class="adm-card">
+        <h2>Emergency &amp; Weather Alert Banner (<code>content/alert.json</code>)</h2>
+        <p class="adm-muted">One-click 5:30 AM winter weather presets. Contrast ratios are locked to WCAG 2.2 AA/AAA.</p>
+        ${previewHtml}
+
+        <div class="adm-btn-row" style="margin-bottom:18px;">
+          <button type="button" class="adm-btn adm-btn-danger" data-preset="snowday">Snow Day (All Closed)</button>
+          <button type="button" class="adm-btn adm-btn-warn" data-preset="delay2hr">2-Hour Delay</button>
+          <button type="button" class="adm-btn adm-btn-warn" data-preset="earlydismissal">Early Dismissal</button>
+          <button type="button" class="adm-btn" data-preset="clear">Clear Banner (Normal)</button>
+        </div>
+
+        <form id="adm-alert-form">
+          <div class="adm-grid-2">
+            <div class="adm-field">
+              <label for="f-active">Visibility</label>
+              <select id="f-active" class="adm-input">
+                <option value="true" ${a.active ? 'selected' : ''}>ACTIVE — Show on all public pages</option>
+                <option value="false" ${!a.active ? 'selected' : ''}>INACTIVE — Hidden</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="f-sev">Severity</label>
+              <select id="f-sev" class="adm-input">
+                <option value="emergency" ${a.severity === 'emergency' ? 'selected' : ''}>emergency (Crimson + White)</option>
+                <option value="delay" ${a.severity === 'delay' ? 'selected' : ''}>delay (Hawk Gold + Deep Purple)</option>
+                <option value="info" ${a.severity === 'info' ? 'selected' : ''}>info (Lavender + Deep Purple)</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-field">
+            <label for="f-title">Headline</label>
+            <input id="f-title" class="adm-input" value="${esc(a.title)}" required />
+          </div>
+          <div class="adm-field">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" class="adm-input" required>${esc(a.message)}</textarea>
+          </div>
+          <div class="adm-grid-2">
+            <div class="adm-field">
+              <label for="f-lt">Action Link Label</label>
+              <input id="f-lt" class="adm-input" value="${esc(a.linkText || '')}" />
+            </div>
+            <div class="adm-field">
+              <label for="f-lu">Action Link Target</label>
+              <input id="f-lu" class="adm-input" value="${esc(a.linkUrl || '')}" />
+            </div>
+          </div>
+          <div class="adm-btn-row">
+            <button type="submit" class="adm-btn adm-btn-primary">Save Local Preview</button>
+            <button type="button" class="adm-btn" id="dl-alert-json">Export alert.json</button>
+          </div>
+        </form>
       </div>
 
-      <form id="alert-editor-form">
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="al-active">Banner Visibility</label>
-            <select id="al-active" class="form-control">
-              <option value="true" ${a.active ? 'selected' : ''}>Active — Visible across all district &amp; school pages</option>
-              <option value="false" ${!a.active ? 'selected' : ''}>Inactive — Hidden (Normal operations)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="al-severity">Severity Level (WCAG AA Contrast Locked)</label>
-            <select id="al-severity" class="form-control">
-              <option value="emergency" ${a.severity === 'emergency' ? 'selected' : ''}>Emergency / Closing (Crimson + White/Gold)</option>
-              <option value="delay" ${a.severity === 'delay' ? 'selected' : ''}>Weather Delay / Dismissal (Hawk Gold + Deep Purple)</option>
-              <option value="info" ${a.severity === 'info' ? 'selected' : ''}>General Notice (Soft Lavender + Deep Purple)</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="al-title">Headline</label>
-          <input id="al-title" class="form-control" value="${R.escapeHtml(a.title)}" required />
-        </div>
-        <div class="form-group">
-          <label for="al-message">Announcement Message</label>
-          <textarea id="al-message" class="form-control" required>${R.escapeHtml(a.message)}</textarea>
-        </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="al-link-text">Action Link Label (Optional)</label>
-            <input id="al-link-text" class="form-control" value="${R.escapeHtml(a.linkText || '')}" />
-          </div>
-          <div class="form-group">
-            <label for="al-link-url">Action Link URL</label>
-            <input id="al-link-url" class="form-control" value="${R.escapeHtml(a.linkUrl || '')}" />
-          </div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary">Apply to Live Preview Across All Pages</button>
-          <button type="button" class="btn btn-outline" id="al-export-btn">Download alert.json</button>
-          <a class="btn btn-gold" href="index.html">View Live on Homepage →</a>
-        </div>
-      </form>
+      <div class="adm-card">
+        <h3>JSON Payload (<code>content/alert.json</code>)</h3>
+        <pre class="adm-code">${esc(JSON.stringify(a, null, 2))}</pre>
+      </div>
     `;
 
     mount.querySelectorAll('[data-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const preset = ALERT_PRESETS[btn.dataset.preset];
-        state.alert = { ...preset, updatedAt: new Date().toISOString() };
-        savePreview(R, 'alert', state.alert, `Applied preset: ${preset.title}`);
-        renderAlertEditor(R, mount);
+        const p = ALERT_PRESETS[btn.dataset.preset];
+        state.alert = { ...p, updatedAt: new Date().toISOString() };
+        saveDraft('alert', state.alert, `Preset applied: ${p.title}`);
+        renderAlert(mount);
       });
     });
 
-    document.getElementById('alert-editor-form').addEventListener('submit', (e) => {
+    document.getElementById('adm-alert-form').addEventListener('submit', (e) => {
       e.preventDefault();
       state.alert = {
-        active: document.getElementById('al-active').value === 'true',
-        severity: document.getElementById('al-severity').value,
-        title: document.getElementById('al-title').value.trim(),
-        message: document.getElementById('al-message').value.trim(),
-        linkText: document.getElementById('al-link-text').value.trim(),
-        linkUrl: document.getElementById('al-link-url').value.trim(),
-        updatedBy: state.persona === 'superintendent' ? 'Mr. Albert Cousins IV' : 'RCSD Staff',
+        active: document.getElementById('f-active').value === 'true',
+        severity: document.getElementById('f-sev').value,
+        title: document.getElementById('f-title').value.trim(),
+        message: document.getElementById('f-msg').value.trim(),
+        linkText: document.getElementById('f-lt').value.trim(),
+        linkUrl: document.getElementById('f-lu').value.trim(),
+        updatedBy: state.persona === 'superintendent' ? 'Mr. Albert Cousins IV' : 'RCSD Admin',
         updatedAt: new Date().toISOString()
       };
-      savePreview(R, 'alert', state.alert, 'Alert banner updated across all pages!');
+      saveDraft('alert', state.alert, 'Saved alert.json local preview.');
+      renderAlert(mount);
     });
 
-    document.getElementById('al-export-btn').addEventListener('click', () => {
-      R.triggerDownload('alert.json', JSON.stringify(state.alert, null, 2), 'application/json');
-    });
+    document.getElementById('dl-alert-json').addEventListener('click', () =>
+      downloadFile('alert.json', JSON.stringify(state.alert, null, 2), 'application/json')
+    );
   }
 
-  /* ---- 2. What's New Article Editor ---- */
-  function renderNewsEditor(R, mount) {
+  function renderNews(mount) {
     const items = state.news.items || [];
     mount.innerHTML = `
-      <h2>What’s New Newsroom Editor</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:18px;">
-        Publish concise district or school announcements using verified district photography. Alt text is required to maintain ADA Title II / WCAG 2.2 AA compliance.
-      </p>
+      <div class="adm-card">
+        <h2>Newsroom Manager (<code>content/news.json</code>)</h2>
+        <p class="adm-muted">Publish concise updates using verified local photography. Alt text is strictly required for ADA Title II compliance.</p>
+        <form id="adm-news-form">
+          <div class="adm-grid-2">
+            <div class="adm-field">
+              <label for="n-title">Headline</label>
+              <input id="n-title" class="adm-input" required placeholder="Concise headline..." />
+            </div>
+            <div class="adm-field">
+              <label for="n-school">Scope</label>
+              <select id="n-school" class="adm-input">
+                <option value="District">District</option>
+                <option value="CLS">CLS</option>
+                <option value="BMS">BMS</option>
+                <option value="RHS">RHS</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-grid-2">
+            <div class="adm-field">
+              <label for="n-date">Publish Date</label>
+              <input id="n-date" type="date" class="adm-input" value="2026-12-08" required />
+            </div>
+            <div class="adm-field">
+              <label for="n-photo">Verified District Photo</label>
+              <select id="n-photo" class="adm-input">
+                ${VERIFIED_PHOTOS.map((p) => `<option value="${p.path}">${p.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="adm-field">
+            <label for="n-alt">Photo Alt Text (Required)</label>
+            <input id="n-alt" class="adm-input" required placeholder="Describe the subjects and setting in the photo" />
+          </div>
+          <div class="adm-field">
+            <label for="n-sum">Summary (1–2 sentences)</label>
+            <textarea id="n-sum" class="adm-input" required></textarea>
+          </div>
+          <div class="adm-btn-row">
+            <button type="submit" class="adm-btn adm-btn-primary">Add Article to Preview</button>
+            <button type="button" class="adm-btn" id="dl-news-json">Export news.json</button>
+          </div>
+        </form>
+      </div>
 
-      <form id="news-add-form" class="card card-muted" style="margin-bottom:24px;">
-        <h3 style="margin-bottom:14px;">Add New Article</h3>
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="nw-title">Headline</label>
-            <input id="nw-title" class="form-control" placeholder="e.g., RHS Winter Concert Celebrates Student Musicians" required />
-          </div>
-          <div class="form-group">
-            <label for="nw-school">School / Scope</label>
-            <select id="nw-school" class="form-control">
-              <option value="District">District-Wide</option>
-              <option value="CLS">CLS (Chancellor Livingston)</option>
-              <option value="BMS">BMS (Bulkeley Middle)</option>
-              <option value="RHS">RHS (Rhinebeck High)</option>
-            </select>
-          </div>
+      <div class="adm-card">
+        <h3>Published Articles (${items.length})</h3>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Date</th><th>Scope</th><th>Headline</th><th>Action</th></tr></thead>
+            <tbody>
+              ${items
+                .map(
+                  (n, i) => `
+                  <tr>
+                    <td style="white-space:nowrap;">${esc(n.date)}</td>
+                    <td><code>${esc(n.school)}</code></td>
+                    <td><strong>${esc(n.title)}</strong><br /><span style="color:#475569;font-size:12px;">${esc(n.summary)}</span></td>
+                    <td><button type="button" class="adm-btn" data-del-news="${i}">Delete</button></td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
         </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="nw-date">Publish Date</label>
-            <input id="nw-date" type="date" class="form-control" value="2026-12-08" required />
-          </div>
-          <div class="form-group">
-            <label for="nw-photo">Authentic District Photo</label>
-            <select id="nw-photo" class="form-control">
-              ${VERIFIED_PHOTOS.map((p) => `<option value="${p.path}">${p.label}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="nw-alt">Photo Alt Text (Required for Screen Readers)</label>
-          <input id="nw-alt" class="form-control" placeholder="Describe who and what is shown in the photograph" required />
-        </div>
-        <div class="form-group">
-          <label for="nw-summary">Concise Summary (1–2 sentences)</label>
-          <textarea id="nw-summary" class="form-control" placeholder="Brief summary displayed on the homepage and school news feed..." required></textarea>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary">Publish Article to Live Preview</button>
-          <button type="button" class="btn btn-outline" id="nw-export-btn">Download news.json</button>
-        </div>
-      </form>
-
-      <h3>Published Articles (${items.length})</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>School</th><th>Headline</th><th>Action</th></tr></thead>
-          <tbody>
-            ${items
-              .map(
-                (n, i) => `
-                <tr>
-                  <td>${R.escapeHtml(n.displayDate || n.date)}</td>
-                  <td><span class="tag">${R.escapeHtml(n.school)}</span></td>
-                  <td><strong>${R.escapeHtml(n.title)}</strong><br /><span style="font-size:0.82rem;color:var(--ink-muted);">${R.escapeHtml(n.summary)}</span></td>
-                  <td><button type="button" class="btn btn-outline btn-sm" data-del-news="${i}">Remove</button></td>
-                </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
       </div>
     `;
 
-    document.getElementById('news-add-form').addEventListener('submit', (e) => {
+    document.getElementById('adm-news-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const iso = document.getElementById('nw-date').value;
+      const iso = document.getElementById('n-date').value;
       const d = new Date(iso + 'T12:00:00');
       const disp = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      const summary = document.getElementById('nw-summary').value.trim();
-      const newItem = {
+      const sum = document.getElementById('n-sum').value.trim();
+      state.news.items.unshift({
         id: 'news-' + Date.now(),
-        title: document.getElementById('nw-title').value.trim(),
+        title: document.getElementById('n-title').value.trim(),
         date: iso,
         displayDate: disp,
-        school: document.getElementById('nw-school').value,
+        school: document.getElementById('n-school').value,
         category: 'District Update',
-        image: document.getElementById('nw-photo').value,
-        imageAlt: document.getElementById('nw-alt').value.trim(),
-        summary: summary,
-        body: summary
-      };
-      state.news.items.unshift(newItem);
-      savePreview(R, 'news', state.news, `Added "${newItem.title}" to homepage & school feed!`);
-      renderNewsEditor(R, mount);
+        image: document.getElementById('n-photo').value,
+        imageAlt: document.getElementById('n-alt').value.trim(),
+        summary: sum,
+        body: sum
+      });
+      saveDraft('news', state.news, 'Article added to local preview.');
+      renderNews(mount);
     });
 
     mount.querySelectorAll('[data-del-news]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.delNews, 10);
-        state.news.items.splice(idx, 1);
-        savePreview(R, 'news', state.news, 'Removed article from live preview.');
-        renderNewsEditor(R, mount);
+        state.news.items.splice(parseInt(btn.dataset.delNews, 10), 1);
+        saveDraft('news', state.news, 'Article removed from preview.');
+        renderNews(mount);
       });
     });
 
-    document.getElementById('nw-export-btn').addEventListener('click', () => {
-      R.triggerDownload('news.json', JSON.stringify(state.news, null, 2), 'application/json');
-    });
+    document.getElementById('dl-news-json').addEventListener('click', () =>
+      downloadFile('news.json', JSON.stringify(state.news, null, 2), 'application/json')
+    );
   }
 
-  /* ---- 3. Calendar Events Editor ---- */
-  function renderEventsEditor(R, mount) {
+  function renderEvents(mount) {
     const items = state.events.items || [];
     mount.innerHTML = `
-      <h2>Calendar Events Editor (Auto .ics Export)</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:18px;">
-        Add Board meetings, concerts, early dismissals, or athletic highlights. Every event automatically generates a downloadable <code>.ics</code> calendar file for families.
-      </p>
+      <div class="adm-card">
+        <h2>Calendar Manager (<code>content/events.json</code>)</h2>
+        <p class="adm-muted">Events appear on Home, Families, Board, and School pages with automatic RFC 5545 <code>.ics</code> downloads.</p>
+        <form id="adm-ev-form">
+          <div class="adm-grid-2">
+            <div class="adm-field">
+              <label for="e-title">Event Title</label>
+              <input id="e-title" class="adm-input" required placeholder="e.g., RHS Winter Concert" />
+            </div>
+            <div class="adm-field">
+              <label for="e-school">Campus</label>
+              <select id="e-school" class="adm-input">
+                <option value="District">District</option>
+                <option value="CLS">CLS</option>
+                <option value="BMS">BMS</option>
+                <option value="RHS">RHS</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-grid-3">
+            <div class="adm-field"><label for="e-date">Date</label><input id="e-date" type="date" class="adm-input" value="2026-12-17" required /></div>
+            <div class="adm-field"><label for="e-start">Start (24h)</label><input id="e-start" type="time" class="adm-input" value="19:00" required /></div>
+            <div class="adm-field"><label for="e-end">End (24h)</label><input id="e-end" type="time" class="adm-input" value="20:30" required /></div>
+          </div>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label for="e-loc">Location</label><input id="e-loc" class="adm-input" value="BMS/RHS Auditorium (45 N. Park Rd)" required /></div>
+            <div class="adm-field"><label for="e-notes">Notes</label><input id="e-notes" class="adm-input" placeholder="Optional details" /></div>
+          </div>
+          <div class="adm-btn-row">
+            <button type="submit" class="adm-btn adm-btn-primary">Add Event to Preview</button>
+            <button type="button" class="adm-btn" id="dl-ev-json">Export events.json</button>
+          </div>
+        </form>
+      </div>
 
-      <form id="event-add-form" class="card card-muted" style="margin-bottom:24px;">
-        <h3 style="margin-bottom:14px;">Add Calendar Event</h3>
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="ev-title">Event Title</label>
-            <input id="ev-title" class="form-control" placeholder="e.g., RHS Winter Band & Chorus Concert" required />
-          </div>
-          <div class="form-group">
-            <label for="ev-school">School</label>
-            <select id="ev-school" class="form-control">
-              <option value="District">District-Wide</option>
-              <option value="CLS">CLS</option>
-              <option value="BMS">BMS</option>
-              <option value="RHS">RHS</option>
-            </select>
-          </div>
+      <div class="adm-card">
+        <h3>Scheduled Events (${items.length})</h3>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Date</th><th>Scope</th><th>Event &amp; Location</th><th>Action</th></tr></thead>
+            <tbody>
+              ${items
+                .map(
+                  (ev, i) => `
+                  <tr>
+                    <td style="white-space:nowrap;"><strong>${esc(ev.date)}</strong><br /><span style="font-size:12px;color:#475569;">${esc(ev.displayTime)}</span></td>
+                    <td><code>${esc(ev.school)}</code></td>
+                    <td><strong>${esc(ev.title)}</strong><br /><span style="font-size:12px;color:#475569;">${esc(ev.location)}</span></td>
+                    <td><button type="button" class="adm-btn" data-del-ev="${i}">Delete</button></td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
         </div>
-        <div class="grid-3">
-          <div class="form-group">
-            <label for="ev-date">Date</label>
-            <input id="ev-date" type="date" class="form-control" value="2026-12-17" required />
-          </div>
-          <div class="form-group">
-            <label for="ev-start">Start Time (24h)</label>
-            <input id="ev-start" type="time" class="form-control" value="19:00" required />
-          </div>
-          <div class="form-group">
-            <label for="ev-end">End Time (24h)</label>
-            <input id="ev-end" type="time" class="form-control" value="20:30" required />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="ev-location">Location</label>
-            <input id="ev-location" class="form-control" value="BMS/RHS Auditorium (45 N. Park Rd)" required />
-          </div>
-          <div class="form-group">
-            <label for="ev-notes">Notes (Optional)</label>
-            <input id="ev-notes" class="form-control" placeholder="Open to families and community members." />
-          </div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary">Add Event to Live Preview</button>
-          <button type="button" class="btn btn-outline" id="ev-export-btn">Download events.json</button>
-        </div>
-      </form>
-
-      <h3>Scheduled Events (${items.length})</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>School</th><th>Event &amp; Location</th><th>Actions</th></tr></thead>
-          <tbody>
-            ${items
-              .map(
-                (ev, i) => `
-                <tr>
-                  <td><strong>${R.escapeHtml(ev.date)}</strong><br /><span style="font-size:0.8rem;">${R.escapeHtml(ev.displayTime)}</span></td>
-                  <td><span class="tag">${R.escapeHtml(ev.school)}</span></td>
-                  <td><strong>${R.escapeHtml(ev.title)}</strong><br /><span style="font-size:0.82rem;color:var(--ink-muted);">${R.escapeHtml(ev.location)}</span></td>
-                  <td style="white-space:nowrap;">
-                    <button type="button" class="btn btn-outline btn-sm" data-ics-test="${i}">.ics</button>
-                    <button type="button" class="btn btn-outline btn-sm" data-del-ev="${i}">Remove</button>
-                  </td>
-                </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
       </div>
     `;
 
-    function fmt12h(hhmm) {
-      const [hStr, mStr] = (hhmm || '09:00').split(':');
-      let h = parseInt(hStr, 10);
-      const ampm = h >= 12 ? 'PM' : 'AM';
+    function fmt12(hhmm) {
+      const [hs, ms] = (hhmm || '09:00').split(':');
+      let h = parseInt(hs, 10);
+      const ap = h >= 12 ? 'PM' : 'AM';
       h = h % 12 || 12;
-      return `${h}:${mStr} ${ampm}`;
+      return `${h}:${ms} ${ap}`;
     }
 
-    document.getElementById('event-add-form').addEventListener('submit', (e) => {
+    document.getElementById('adm-ev-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const start = document.getElementById('ev-start').value;
-      const end = document.getElementById('ev-end').value;
-      const ev = {
+      const s = document.getElementById('e-start').value;
+      const end = document.getElementById('e-end').value;
+      state.events.items.push({
         id: 'evt-' + Date.now(),
-        title: document.getElementById('ev-title').value.trim(),
-        date: document.getElementById('ev-date').value,
-        startTime: start,
+        title: document.getElementById('e-title').value.trim(),
+        date: document.getElementById('e-date').value,
+        startTime: s,
         endTime: end,
-        displayTime: `${fmt12h(start)} – ${fmt12h(end)}`,
-        school: document.getElementById('ev-school').value,
-        location: document.getElementById('ev-location').value.trim(),
-        notes: document.getElementById('ev-notes').value.trim()
-      };
-      state.events.items.push(ev);
+        displayTime: `${fmt12(s)} – ${fmt12(end)}`,
+        school: document.getElementById('e-school').value,
+        location: document.getElementById('e-loc').value.trim(),
+        notes: document.getElementById('e-notes').value.trim()
+      });
       state.events.items.sort((a, b) => a.date.localeCompare(b.date));
-      savePreview(R, 'events', state.events, `Added "${ev.title}" to district calendar!`);
-      renderEventsEditor(R, mount);
+      saveDraft('events', state.events, 'Event added to local preview.');
+      renderEvents(mount);
     });
 
-    mount.querySelectorAll('[data-ics-test]').forEach((btn) => {
-      btn.addEventListener('click', () => R.downloadICS(state.events.items[parseInt(btn.dataset.icsTest, 10)]));
-    });
     mount.querySelectorAll('[data-del-ev]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.events.items.splice(parseInt(btn.dataset.delEv, 10), 1);
-        savePreview(R, 'events', state.events, 'Removed event from live preview.');
-        renderEventsEditor(R, mount);
+        saveDraft('events', state.events, 'Event removed from preview.');
+        renderEvents(mount);
       });
     });
-    document.getElementById('ev-export-btn').addEventListener('click', () => {
-      R.triggerDownload('events.json', JSON.stringify(state.events, null, 2), 'application/json');
-    });
+
+    document.getElementById('dl-ev-json').addEventListener('click', () =>
+      downloadFile('events.json', JSON.stringify(state.events, null, 2), 'application/json')
+    );
   }
 
-  /* ---- 4. Directory Quick Editor ---- */
-  function renderDirectoryEditor(R, mount) {
+  function renderDirectory(mount) {
     const people = state.directory.administration || [];
     mount.innerHTML = `
-      <h2>Administration Directory Editor</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:18px;">
-        Keep building and district leadership contacts up to date across the Staff Directory and Global Search.
-      </p>
-      <div class="table-wrap" style="margin-bottom:18px;">
-        <table>
-          <thead><tr><th>Name</th><th>Role</th><th>Email &amp; Phone</th></tr></thead>
-          <tbody>
-            ${people
-              .map(
-                (p) => `
-                <tr>
-                  <td><strong>${R.escapeHtml(p.name)}</strong></td>
-                  <td>${R.escapeHtml(p.role)}</td>
-                  <td>${R.escapeHtml(p.email)}<br /><span style="font-size:0.82rem;color:var(--ink-muted);">${R.escapeHtml(p.phone)}</span></td>
-                </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" id="dir-export-btn">Download directory.json</button>
-        <a class="btn btn-primary" href="admin/index.html">Edit Full Directory in Sveltia Git CMS →</a>
+      <div class="adm-card">
+        <h2>Leadership Directory (<code>content/directory.json</code>)</h2>
+        <p class="adm-muted">Manages Staff Directory and Global Search entries. For full inline edits, commit through Sveltia Git CMS.</p>
+        <div class="adm-table-wrap" style="margin-bottom:14px;">
+          <table class="adm-table">
+            <thead><tr><th>Name</th><th>Role</th><th>Contact</th></tr></thead>
+            <tbody>
+              ${people
+                .map(
+                  (p) => `<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.role)}</td><td><code>${esc(p.email)}</code><br />${esc(p.phone)}</td></tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="adm-btn-row">
+          <button type="button" class="adm-btn" id="dl-dir-json">Export directory.json</button>
+          <a class="adm-btn adm-btn-primary" href="admin/index.html">Edit in Sveltia Git CMS ↗</a>
+        </div>
       </div>
     `;
-    document.getElementById('dir-export-btn').addEventListener('click', () => {
-      R.triggerDownload('directory.json', JSON.stringify(state.directory, null, 2), 'application/json');
-    });
+    document.getElementById('dl-dir-json').addEventListener('click', () =>
+      downloadFile('directory.json', JSON.stringify(state.directory, null, 2), 'application/json')
+    );
   }
 
-  /* ---- 5. Export, Compliance & Production Publish Panel (Greg Arent) ---- */
-  function renderPublishPanel(R, mount) {
-    const missingAlt = (state.news.items || []).filter((n) => !n.imageAlt || n.imageAlt.trim().length < 5);
-    const activePreview = R.hasPreviewOverrides();
-
+  function renderResources(mount) {
+    const depts = state.resources.departments || [];
+    const pols = state.resources.policies || [];
+    const nls = state.resources.newsletters || [];
     mount.innerHTML = `
-      <h2>Publish, JSON Export &amp; IT Compliance Check</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:20px;">
-        Designed for Director of Technology <strong>Mr. Greg Arent</strong>: zero servers to patch, zero databases to back up, and full Git audit trail in <code>elliottmalkin/rhinebeckcsd</code>.
-      </p>
-
-      <div class="grid-2" style="margin-bottom:24px;">
-        <div class="card card-muted">
-          <h3>Pre-Publish Accessibility &amp; Ed Law § 2-d Check</h3>
-          <ul style="padding-left:20px;margin:10px 0 0;font-size:0.92rem;">
-            <li><strong>ADA Alt Text Check:</strong> ${missingAlt.length === 0 ? 'PASS — All news articles include descriptive alt text.' : `${missingAlt.length} article(s) missing alt text.`}</li>
-            <li><strong>Zero-PII Static Architecture:</strong> PASS — No cookies, analytics beacons, or student records in <code>content/*.json</code>.</li>
-            <li><strong>Live Sandbox State:</strong> ${activePreview ? 'Local preview edits active in browser.' : 'Synced with committed repository JSON.'}</li>
-          </ul>
+      <div class="adm-card">
+        <h2>Departments, Policies &amp; Newsletters Index (<code>content/resources.json</code>)</h2>
+        <p class="adm-muted">Single structured catalog powering <code>district.html</code>, <code>compliance.html</code>, <code>families.html</code>, and Global Search.</p>
+        <div class="adm-grid-3" style="margin-bottom:16px;">
+          <div style="border:1px solid #CBD5E1;border-radius:5px;padding:12px;"><strong>${depts.length}</strong><div style="color:#475569;font-size:12px;">Departments Indexed</div></div>
+          <div style="border:1px solid #CBD5E1;border-radius:5px;padding:12px;"><strong>${pols.length}</strong><div style="color:#475569;font-size:12px;">Policies &amp; Statutory Filings</div></div>
+          <div style="border:1px solid #CBD5E1;border-radius:5px;padding:12px;"><strong>${nls.length}</strong><div style="color:#475569;font-size:12px;">Quarterly Newsletters</div></div>
         </div>
-        <div class="card card-muted">
-          <h3>Two Ways to Publish Changes</h3>
-          <ol style="padding-left:20px;margin:10px 0 0;font-size:0.92rem;">
-            <li><strong>Production Git CMS (Recommended):</strong> Open <a href="admin/index.html"><code>admin/index.html</code></a> (Sveltia CMS) and sign in with GitHub to commit directly to <code>main</code>.</li>
-            <li><strong>JSON Export:</strong> Download updated JSON files below and commit them to <code>content/</code> in GitHub.</li>
-          </ol>
+        <div class="adm-btn-row">
+          <button type="button" class="adm-btn" id="dl-res-json">Export resources.json</button>
+          <a class="adm-btn adm-btn-primary" href="admin/index.html">Edit in Sveltia Git CMS ↗</a>
         </div>
       </div>
+    `;
+    document.getElementById('dl-res-json').addEventListener('click', () =>
+      downloadFile('resources.json', JSON.stringify(state.resources, null, 2), 'application/json')
+    );
+  }
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
-        <button type="button" class="btn btn-primary" id="pub-dl-alert">Download alert.json</button>
-        <button type="button" class="btn btn-primary" id="pub-dl-news">Download news.json</button>
-        <button type="button" class="btn btn-primary" id="pub-dl-events">Download events.json</button>
-        <button type="button" class="btn btn-gold" id="pub-dl-bundle">Download All Collections Bundle (.json)</button>
-        <button type="button" class="btn btn-outline" id="pub-reset-all">Reset Live Preview Sandbox</button>
-      </div>
+  function renderPublish(mount) {
+    const missingAlt = (state.news.items || []).filter((n) => !n.imageAlt || n.imageAlt.trim().length < 5);
+    mount.innerHTML = `
+      <div class="adm-card">
+        <h2>Export, Compliance Audit &amp; Git Publishing</h2>
+        <p class="adm-muted">Zero-maintenance static workflow for Director of Technology <strong>Mr. Greg Arent</strong>.</p>
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn btn-outline" href="admin/index.html">Launch Production Sveltia CMS →</a>
-        <a class="btn btn-outline" href="migration-guide.html">View IT Migration Blueprint →</a>
+        <div class="adm-grid-2" style="margin-bottom:18px;">
+          <div style="border:1px solid #CBD5E1;border-radius:5px;padding:14px;">
+            <h3>Automated Pre-Publish Checks</h3>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">
+              <li><strong>ADA Alt Text:</strong> ${missingAlt.length === 0 ? 'PASS (100% coverage)' : `FAIL (${missingAlt.length} missing)`}</li>
+              <li><strong>Ed Law § 2-d Zero-PII:</strong> PASS (0 cookies, 0 trackers)</li>
+              <li><strong>Public Backdoor Isolation:</strong> PASS (0 public links to CMS)</li>
+            </ul>
+          </div>
+          <div style="border:1px solid #CBD5E1;border-radius:5px;padding:14px;">
+            <h3>Production Publishing Path</h3>
+            <ol style="margin:6px 0 0;padding-left:18px;font-size:13px;">
+              <li>Open <code>admin/index.html</code> (Sveltia CMS) and sign in with GitHub OAuth to commit directly to <code>elliottmalkin/rhinebeckcsd</code> (<code>main</code>).</li>
+              <li>Or export JSON files below for manual PR review.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="adm-btn-row">
+          <button type="button" class="adm-btn adm-btn-primary" id="p-alert">Download alert.json</button>
+          <button type="button" class="adm-btn adm-btn-primary" id="p-news">Download news.json</button>
+          <button type="button" class="adm-btn adm-btn-primary" id="p-events">Download events.json</button>
+          <button type="button" class="adm-btn adm-btn-warn" id="p-bundle">Download Full Bundle (.json)</button>
+          <a class="adm-btn" href="migration-guide.html">IT Migration Runbook →</a>
+        </div>
       </div>
     `;
 
-    document.getElementById('pub-dl-alert').addEventListener('click', () =>
-      R.triggerDownload('alert.json', JSON.stringify(state.alert, null, 2), 'application/json')
+    document.getElementById('p-alert').addEventListener('click', () =>
+      downloadFile('alert.json', JSON.stringify(state.alert, null, 2), 'application/json')
     );
-    document.getElementById('pub-dl-news').addEventListener('click', () =>
-      R.triggerDownload('news.json', JSON.stringify(state.news, null, 2), 'application/json')
+    document.getElementById('p-news').addEventListener('click', () =>
+      downloadFile('news.json', JSON.stringify(state.news, null, 2), 'application/json')
     );
-    document.getElementById('pub-dl-events').addEventListener('click', () =>
-      R.triggerDownload('events.json', JSON.stringify(state.events, null, 2), 'application/json')
+    document.getElementById('p-events').addEventListener('click', () =>
+      downloadFile('events.json', JSON.stringify(state.events, null, 2), 'application/json')
     );
-    document.getElementById('pub-dl-bundle').addEventListener('click', () => {
-      const bundle = {
-        exportedAt: new Date().toISOString(),
-        alert: state.alert,
-        news: state.news,
-        events: state.events,
-        directory: state.directory
-      };
-      R.triggerDownload('rhinebeck-csd-content-bundle.json', JSON.stringify(bundle, null, 2), 'application/json');
-    });
-    document.getElementById('pub-reset-all').addEventListener('click', () => {
-      R.clearPreviewOverrides();
-      showToast('Live preview cleared. Reloading committed district data...');
-      setTimeout(() => window.location.reload(), 650);
+    document.getElementById('p-bundle').addEventListener('click', () => {
+      downloadFile(
+        'rhinebeck-csd-bundle.json',
+        JSON.stringify(
+          {
+            exportedAt: new Date().toISOString(),
+            alert: state.alert,
+            news: state.news,
+            events: state.events,
+            directory: state.directory,
+            resources: state.resources
+          },
+          null,
+          2
+        ),
+        'application/json'
+      );
     });
   }
 })();

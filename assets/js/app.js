@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Rhinebeck Central School District — Shared Application Shell
+   Rhinebeck Central School District — Public Application Shell
    Zero-PII Static Architecture | Relative Paths for GitHub Pages (/rhinebeckcsd/)
+   NOTE: Strictly ZERO public links to private CMS/admin backdoor routes.
    ========================================================================== */
 
 (function () {
@@ -56,7 +57,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Accessibility Preferences (Text Size & High Contrast — localStorage only, zero PII)
+     Accessibility Preferences (Text Size & High Contrast — localStorage only)
      ------------------------------------------------------------------------ */
   function applyA11yPrefs() {
     const font = localStorage.getItem(A11Y_FONT_KEY) || 'normal';
@@ -147,7 +148,38 @@
   }
 
   /* ------------------------------------------------------------------------
-     Render Shared Header, Utility Bar, Alert Banner & Footer
+     Accessible Progressive-Disclosure Tabs Helper
+     ------------------------------------------------------------------------ */
+  function wireTabs(root) {
+    const scope = root || document;
+    scope.querySelectorAll('[data-tab-group]').forEach((group) => {
+      const buttons = Array.from(group.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+
+      function activate(targetId) {
+        buttons.forEach((b) => {
+          const active = b.dataset.tabTarget === targetId;
+          b.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => activate(btn.dataset.tabTarget));
+      });
+
+      // Allow URL hash to activate a matching tab (e.g. #prek, #bell-schedule)
+      const hash = window.location.hash.replace('#', '');
+      if (hash && panels.some((p) => p.id === hash)) {
+        activate(hash);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Render Public Header, Utility Bar, Alert Banner & Footer (ZERO CMS LINKS)
      ------------------------------------------------------------------------ */
   function renderShell() {
     const isSchoolPage = pageId.startsWith('school-');
@@ -167,7 +199,6 @@
               <a href="${url('schools/cls.html')}">CLS (Pre-K–5)</a>
               <a href="${url('schools/bms.html')}">BMS (6–8)</a>
               <a href="${url('schools/rhs.html')}">RHS (9–12)</a>
-              <a href="${url('cms-studio.html')}">Staff CMS Studio</a>
             </div>
             <div class="utility-controls" role="group" aria-label="Accessibility display controls">
               <span class="sr-only">Text Size</span>
@@ -182,7 +213,7 @@
         <header class="site-header">
           <div class="container header-inner">
             <a class="brand-link" href="${url('index.html')}" aria-label="Rhinebeck Central School District Home">
-              <img class="brand-seal" src="${url('assets/img/hawk-seal.svg')}" alt="Rhinebeck Central School District Seal" width="54" height="54" />
+              <img class="brand-seal" src="${url('assets/img/hawk-seal.svg')}" alt="Rhinebeck Central School District Hawk Emblem" width="54" height="54" />
               <span class="brand-text">
                 <span class="brand-name">Rhinebeck Central School District</span>
                 <span class="brand-sub">Create · Connect · Contribute</span>
@@ -190,7 +221,7 @@
             </a>
 
             <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
-              <a class="nav-link" href="${url('index.html')}" ${pageId === 'home' ? 'aria-current="page"' : ''}>Home</a>
+              <a class="nav-link" href="${url('district.html')}" ${pageId === 'district' ? 'aria-current="page"' : ''}>District</a>
 
               <div class="nav-dropdown" id="schools-dropdown">
                 <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="schools-menu" ${isSchoolPage ? 'aria-current="page"' : ''}>
@@ -213,10 +244,9 @@
               </div>
 
               <a class="nav-link" href="${url('families.html')}" ${pageId === 'families' ? 'aria-current="page"' : ''}>Families</a>
-              <a class="nav-link" href="${url('staff.html')}" ${pageId === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
               <a class="nav-link" href="${url('board.html')}" ${pageId === 'board' ? 'aria-current="page"' : ''}>Board</a>
               <a class="nav-link" href="${url('community.html')}" ${pageId === 'community' ? 'aria-current="page"' : ''}>Community</a>
-              <a class="nav-link" href="${url('compliance.html')}" ${pageId === 'compliance' ? 'aria-current="page"' : ''}>Compliance</a>
+              <a class="nav-link" href="${url('staff.html')}" ${pageId === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
             </nav>
 
             <div class="header-actions">
@@ -240,7 +270,7 @@
             <div class="footer-grid">
               <div>
                 <div class="footer-brand">
-                  <img src="${url('assets/img/hawk-seal.svg')}" alt="Rhinebeck Central School District Seal" width="58" height="58" />
+                  <img src="${url('assets/img/hawk-seal.svg')}" alt="Rhinebeck Central School District Hawk Emblem" width="54" height="54" />
                   <div>
                     <div class="footer-brand-title">Rhinebeck Central School District</div>
                     <div style="font-size:0.84rem;color:var(--gold-hawk);font-weight:700;">Create. Connect. Contribute.</div>
@@ -252,7 +282,7 @@
                 </p>
                 <p style="font-size:0.9rem;margin:0;">
                   District Office: <a href="tel:+18458715520" style="color:var(--gold-hawk);font-weight:700;">(845) 871-5520</a><br />
-                  CLS Main: <a href="tel:+18458715570" style="color:#fff;">(845) 871-5570</a> · BMS/RHS: <a href="tel:+18458715500" style="color:#fff;">(845) 871-5500</a>
+                  CLS: <a href="tel:+18458715570" style="color:#fff;">(845) 871-5570</a> · BMS/RHS: <a href="tel:+18458715500" style="color:#fff;">(845) 871-5500</a>
                 </p>
               </div>
 
@@ -260,7 +290,7 @@
                 <h3>Our Schools</h3>
                 <ul class="footer-links">
                   <li><a href="${url('schools/cls.html')}">Chancellor Livingston Elementary (Pre-K–5)</a></li>
-                  <li><a href="${url('schools/cls.html#prek')}">Universal Pre-K Program</a></li>
+                  <li><a href="${url('schools/cls.html#cls-academics')}">Universal Pre-K &amp; Health Office</a></li>
                   <li><a href="${url('schools/bms.html')}">Bulkeley Middle School (6–8)</a></li>
                   <li><a href="${url('schools/rhs.html')}">Rhinebeck High School (9–12)</a></li>
                   <li><a href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">Rhinebeck Hawks Athletics ↗</a></li>
@@ -268,35 +298,35 @@
               </div>
 
               <div>
-                <h3>Governance &amp; Civic</h3>
+                <h3>District &amp; Governance</h3>
                 <ul class="footer-links">
+                  <li><a href="${url('district.html')}">Departments, Registration &amp; Buses</a></li>
                   <li><a href="${url('board.html')}">Board of Education &amp; Schedule</a></li>
                   <li><a href="${url('board.html#capital-project')}">2026 Capital Project Results</a></li>
-                  <li><a href="${url('board.html#budget')}">2026–2027 School Budget</a></li>
-                  <li><a href="${url('community.html#foil-builder')}">NY FOIL Request Builder</a></li>
-                  <li><a href="${url('compliance.html')}">NY Ed Law § 2-d &amp; ADA Title II</a></li>
+                  <li><a href="${url('board.html#budget')}">2026–2027 Budget &amp; Archive</a></li>
+                  <li><a href="${url('district.html#newsletters')}">Quarterly Newsletters</a></li>
                 </ul>
               </div>
 
               <div>
-                <h3>Staff &amp; Digital Platform</h3>
+                <h3>Families, Civic &amp; Policies</h3>
                 <ul class="footer-links">
-                  <li><a href="${url('families.html')}">Family Portals &amp; Contact Router</a></li>
-                  <li><a href="${url('staff.html')}">Staff &amp; Faculty Hub</a></li>
-                  <li><a href="${url('cms-studio.html')}">Staff CMS Studio (No-Login Preview)</a></li>
-                  <li><a href="${url('admin/index.html')}">Production Git CMS (Sveltia)</a></li>
-                  <li><a href="${url('migration-guide.html')}">IT &amp; SchoolMessenger Migration Guide</a></li>
+                  <li><a href="${url('families.html')}">Family Portals &amp; Calendar</a></li>
+                  <li><a href="${url('families.html#contact-router')}">Who Do I Contact?</a></li>
+                  <li><a href="${url('community.html#foil-builder')}">NY FOIL Request Builder</a></li>
+                  <li><a href="${url('community.html#civic-services')}">School Taxes &amp; Water Testing</a></li>
+                  <li><a href="${url('compliance.html')}">Policies, Ed Law § 2-d &amp; ADA</a></li>
                 </ul>
               </div>
             </div>
 
             <div class="footer-bottom">
               <div>
-                © 2026 Rhinebeck Central School District · Static-First Architecture · Zero Tracking Cookies · NY Education Law § 2-d &amp; WCAG 2.2 AA Compliant
+                © 2026 Rhinebeck Central School District · Zero Tracking Cookies · NY Education Law § 2-d &amp; WCAG 2.2 AA Compliant
               </div>
               <div>
-                <a href="${url('compliance.html')}">Accessibility &amp; Privacy Statement</a> ·
-                <a href="${url('families.html#contact-router')}">Who Do I Contact?</a>
+                <a href="${url('compliance.html')}">Policies &amp; Accessibility</a> ·
+                <a href="${url('staff.html')}">Staff &amp; Directory</a>
               </div>
             </div>
           </div>
@@ -309,9 +339,9 @@
               <button type="button" class="modal-close" id="close-search-btn" aria-label="Close search">Close (Esc)</button>
             </div>
             <div class="modal-body">
-              <label for="global-search-input" class="sr-only">Search pages, news, events, staff, and portals</label>
-              <input type="search" id="global-search-input" class="form-control" placeholder="Try: Pre-K, FOIL, BoardDocs, Greg Arent, Capital Project, SchoolTool, Winter Concert..." autocomplete="off" />
-              <div id="global-search-status" style="font-size:0.82rem;color:var(--ink-muted);margin-top:8px;">Type a keyword to search district pages, What’s New, calendar events, portals, and directory.</div>
+              <label for="global-search-input" class="sr-only">Search pages, departments, policies, schools, news, events, and directory</label>
+              <input type="search" id="global-search-input" class="form-control" placeholder="Try: Pre-K, Transportation, Bell Schedule, FOIL, Water Test, Safety Plan, Greg Arent..." autocomplete="off" />
+              <div id="global-search-status" style="font-size:0.82rem;color:var(--ink-muted);margin-top:8px;">Search across every district department, policy, school resource, calendar event, portal, and directory contact.</div>
               <ul class="search-result-list" id="global-search-results"></ul>
             </div>
           </div>
@@ -320,11 +350,13 @@
     }
 
     wireHeaderControls();
+    wireTabs(document);
     renderPreviewBar();
     renderAlertBanner();
     applyA11yPrefs();
   }
 
+  // Only appears if an authorized editor explicitly activated a local browser preview in the private admin console
   function renderPreviewBar() {
     const mount = document.getElementById('preview-bar-mount');
     if (!mount) return;
@@ -335,10 +367,9 @@
     mount.innerHTML = `
       <div class="preview-mode-bar" role="status">
         <div class="container">
-          <span>CMS Studio Live Preview Active — displaying your local browser edits across all district pages.</span>
+          <span>Local Draft Preview Active — showing unsaved browser edits.</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="${url('cms-studio.html')}">Open CMS Studio</a>
-            <button type="button" id="reset-preview-global">Exit &amp; Reset Preview</button>
+            <button type="button" id="reset-preview-global">Exit Preview</button>
           </div>
         </div>
       </div>
@@ -386,7 +417,6 @@
   }
 
   function wireHeaderControls() {
-    // Accessibility buttons
     document.querySelectorAll('[data-a11y-font]').forEach((btn) => {
       btn.addEventListener('click', () => setFontSize(btn.dataset.a11yFont));
     });
@@ -394,7 +424,6 @@
       btn.addEventListener('click', toggleHighContrast);
     });
 
-    // Schools dropdown
     const dd = document.getElementById('schools-dropdown');
     if (dd) {
       const btn = dd.querySelector('.nav-dropdown-btn');
@@ -410,7 +439,6 @@
       });
     }
 
-    // Mobile nav toggle
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const nav = document.getElementById('primary-nav');
     if (mobileBtn && nav) {
@@ -421,7 +449,7 @@
       });
     }
 
-    // Global Search Modal
+    // Global Search Modal (Public content only — ZERO CMS/admin entries)
     const modal = document.getElementById('search-modal');
     const openBtn = document.getElementById('open-search-btn');
     const closeBtn = document.getElementById('close-search-btn');
@@ -432,29 +460,41 @@
       if (searchIndexPromise) return searchIndexPromise;
       searchIndexPromise = (async () => {
         const staticPages = [
-          { title: 'District Home', type: 'Page', desc: 'Mission, Vision, Schools, What’s New, Events, 2026–27 Goals', href: url('index.html') },
-          { title: 'Chancellor Livingston Elementary School (Pre-K – 5)', type: 'School', desc: '48 Knollwood Rd, Principal Brett King, Universal Pre-K Program & Lottery', href: url('schools/cls.html') },
-          { title: 'Bulkeley Middle School (Grades 6 – 8)', type: 'School', desc: '45 N. Park Rd, Principal John Kemnitzer, Bridges Newsletter, 6th Grade Laptops', href: url('schools/bms.html') },
-          { title: 'Rhinebeck High School (Grades 9 – 12)', type: 'School', desc: '45 N. Park Rd, Principal Dr. Edwin Davenport, Athletics, SAAC, Guidance, Rhinebeck Reality', href: url('schools/rhs.html') },
-          { title: 'Families Hub & Who Do I Contact? Router', type: 'Page', desc: 'SchoolTool, Canvas, MySchoolBucks, Calendar .ics downloads, Contact Router', href: url('families.html') },
-          { title: 'Staff & Faculty Hub', type: 'Page', desc: 'ClassLink, SchoolTool, NWEA, MyLearningPlan, MySchoolBuilding, Administration Directory', href: url('staff.html') },
-          { title: 'Board of Education, 2026 Capital Project & Budget', type: 'Page', desc: 'BOE Members, 2nd & 4th Tuesday meetings, Oct 2026 Capital Project vote results, May 2026 Budget', href: url('board.html') },
-          { title: 'Community Hub & NY FOIL Request Builder', type: 'Page', desc: 'Welcome to Rhinebeck, Records Access Officer Whitney Druker, Appeals Officer Albert Cousins IV', href: url('community.html') },
-          { title: 'Compliance: NY Education Law § 2-d & ADA Title II', type: 'Page', desc: 'Zero-PII architecture, Parents Bill of Rights, Data Protection Officer Greg Arent, WCAG 2.2 AA accessibility controls, FERPA, DASA', href: url('compliance.html') },
-          { title: 'Staff CMS Studio (No-Login Live Preview)', type: 'Tool', desc: 'One-click Snow Day / Delay alerts, News & Event editors for Albert Cousins, Greg Arent, and office staff', href: url('cms-studio.html') },
-          { title: 'IT & SchoolMessenger Presence Migration Blueprint', type: 'Guide', desc: 'Module parity matrix, zero-cost GitHub Pages + Sveltia CMS rollout plan', href: url('migration-guide.html') }
+          { title: 'District Home', type: 'Page', desc: 'Schools, What’s New, Upcoming Calendar, 2026–27 Goals', href: url('index.html') },
+          { title: 'District & Departments', type: 'Page', desc: 'Mission, Vision, Registration, Transportation, Food Services, Technology, Special Ed, ENL, HR, CDEP, Quarterly Newsletters', href: url('district.html') },
+          { title: 'Chancellor Livingston Elementary School (Pre-K – 5)', type: 'School', desc: '48 Knollwood Rd, Principal Brett King, Universal Pre-K Lottery, Health Office, Library, Curriculum Guides', href: url('schools/cls.html') },
+          { title: 'Bulkeley Middle School (Grades 6 – 8)', type: 'School', desc: '45 N. Park Rd, Principal John Kemnitzer, Bridges Newsletter, Supply Lists, Clubs, Attendance Note', href: url('schools/bms.html') },
+          { title: 'Rhinebeck High School (Grades 9 – 12)', type: 'School', desc: '45 N. Park Rd, Principal Dr. Edwin Davenport, Bell Schedules, Course Catalog, Guidance, Athletics, SAAC, Rhinebeck Reality', href: url('schools/rhs.html') },
+          { title: 'Families Hub & Who Do I Contact? Router', type: 'Page', desc: 'SchoolTool, Canvas, MySchoolBucks, Calendar .ics, Summer Mailing, Lunch Menus, SchoolMessenger App, Contact Router', href: url('families.html') },
+          { title: 'Board of Education, 2026 Capital Project & Budget', type: 'Page', desc: 'BOE Members, 2nd & 4th Tuesday meetings, Oct 2026 Capital Project results, May 2026 Budget, Committees, Prospective Members', href: url('board.html') },
+          { title: 'Community Hub & NY FOIL Request Builder', type: 'Page', desc: 'Welcome to Rhinebeck, FOIL Officer Whitney Druker, Info-Tax Online School Taxes, Water Test Results, PTSO, RSF, Alumni', href: url('community.html') },
+          { title: 'Staff & Faculty Hub', type: 'Page', desc: 'ClassLink, SchoolTool, Microsoft 365 Email, NWEA, MyLearningPlan, Frontline AESOP, MySchoolBuilding, Administration Directory', href: url('staff.html') },
+          { title: 'Policies, Ed Law § 2-d & ADA Compliance', type: 'Page', desc: 'Code of Conduct, Safety Plan, Electronic Device Policy, Parents Bill of Rights, FERPA, DASA, Title IX, ESSA, Annual Notifications', href: url('compliance.html') }
         ];
 
-        const [news, events, dir, portals, board] = await Promise.all([
+        const [news, events, dir, portals, board, res] = await Promise.all([
           loadCollection('news').catch(() => ({ items: [] })),
           loadCollection('events').catch(() => ({ items: [] })),
           loadCollection('directory').catch(() => ({ administration: [] })),
           loadCollection('portals').catch(() => ({ families: [], staff: [] })),
-          loadCollection('board').catch(() => ({ members: [] }))
+          loadCollection('board').catch(() => ({ members: [] })),
+          loadCollection('resources').catch(() => ({ departments: [], policies: [], newsletters: [], familyGuides: [] }))
         ]);
 
         return [
           ...staticPages,
+          ...(res.departments || []).map((dept) => ({
+            title: dept.name,
+            type: `Department`,
+            desc: `${dept.lead} — ${dept.summary}`,
+            href: url('district.html#departments')
+          })),
+          ...(res.policies || []).map((pol) => ({
+            title: pol.title,
+            type: `Policy · ${pol.category}`,
+            desc: pol.summary,
+            href: url('compliance.html#policy-library')
+          })),
           ...(dir.administration || []).map((d) => ({
             title: `${d.name} — ${d.role}`,
             type: 'Directory',
@@ -490,8 +530,8 @@
             title: p.name,
             type: 'Staff Portal',
             desc: p.description,
-            href: p.internal ? url(p.url) : p.url,
-            external: !p.internal
+            href: p.url,
+            external: true
           }))
         ];
       })();
@@ -531,7 +571,7 @@
         : 'Popular district destinations:';
 
       if (!matches.length) {
-        list.innerHTML = `<li style="padding:14px;color:var(--ink-muted);">No matching district records found. Try searching “Pre-K”, “FOIL”, “Board”, “SchoolTool”, or “Calendar”.</li>`;
+        list.innerHTML = `<li style="padding:14px;color:var(--ink-muted);">No matching district records found. Try “Pre-K”, “Transportation”, “FOIL”, “Water Test”, “Bell Schedule”, or “Safety Plan”.</li>`;
         return;
       }
 
@@ -571,7 +611,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Shared Event Row Renderer
+     Shared Event Row & News Card Renderers
      ------------------------------------------------------------------------ */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -625,7 +665,7 @@
     }
     container.innerHTML = slice
       .map(
-        (n, i) => `
+        (n) => `
         <article class="news-card">
           <div class="news-card-media">
             <img src="${url(n.image)}" alt="${escapeHtml(n.imageAlt || n.title)}" loading="lazy" />
@@ -644,7 +684,7 @@
                 <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:0.9rem;">${escapeHtml(n.body || n.summary)}</p>
                 ${
                   n.sourceUrl
-                    ? `<a href="${escapeHtml(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;font-weight:700;">View archived posting on rhinebeckcsd.org ↗</a>`
+                    ? `<a href="${escapeHtml(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;font-weight:700;">View original posting on rhinebeckcsd.org ↗</a>`
                     : ''
                 }
               </details>
@@ -668,6 +708,7 @@
     downloadICS,
     downloadAllICS,
     triggerDownload,
+    wireTabs,
     renderEventsList,
     renderNewsCards,
     renderAlertBanner,

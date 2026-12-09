@@ -12,11 +12,12 @@
 
     try {
       if (page === 'home') await hydrateHome(R);
+      if (page === 'district') await hydrateDistrict(R);
       if (page === 'families') await hydrateFamilies(R);
       if (page === 'staff') await hydrateStaff(R);
       if (page === 'board') await hydrateBoard(R);
       if (page === 'community') await hydrateCommunity(R);
-      if (page === 'compliance') hydrateCompliance(R);
+      if (page === 'compliance') await hydrateCompliance(R);
       if (page.startsWith('school-')) await hydrateSchool(R, page.replace('school-', '').toUpperCase());
     } catch (err) {
       console.error('Page hydration error:', err);
@@ -31,7 +32,6 @@
       R.loadCollection('board')
     ]);
 
-    // Schools Strip
     const schoolsMount = document.getElementById('home-schools-grid');
     if (schoolsMount && schoolsData.schools) {
       schoolsMount.innerHTML = schoolsData.schools
@@ -45,7 +45,6 @@
             <div class="school-card-body">
               <h3>${R.escapeHtml(s.name)}</h3>
               <p class="school-meta">${R.escapeHtml(s.address)} · ${R.escapeHtml(s.phone)}</p>
-              <p>${R.escapeHtml(s.tagline)}</p>
               <div class="school-card-footer">
                 <span style="font-size:0.83rem;color:var(--ink-muted);">Principal: <strong>${R.escapeHtml(s.principal)}</strong></span>
                 <a class="btn btn-primary btn-sm" href="${R.url(s.pageUrl)}">Explore ${R.escapeHtml(s.code)}</a>
@@ -56,16 +55,14 @@
         .join('');
     }
 
-    // What's New
     const newsMount = document.getElementById('home-news-grid');
     if (newsMount && newsData.items) {
       R.renderNewsCards(newsMount, newsData.items, 3);
     }
 
-    // Events
     const eventsMount = document.getElementById('home-events-list');
     if (eventsMount && eventsData.items) {
-      R.renderEventsList(eventsMount, eventsData.items.slice(0, 5));
+      R.renderEventsList(eventsMount, eventsData.items.slice(0, 4));
       const allBtn = document.getElementById('home-download-all-ics');
       if (allBtn) {
         allBtn.addEventListener('click', () =>
@@ -74,30 +71,91 @@
       }
     }
 
-    // 2026-2027 District Goals
-    const goalsMount = document.getElementById('home-goals-grid');
+    const goalsMount = document.getElementById('home-goals-list');
     if (goalsMount && boardData.districtGoals2026) {
       goalsMount.innerHTML = boardData.districtGoals2026
         .map(
           (g) => `
+          <li style="margin-bottom:10px;">
+            <strong style="color:var(--purple-deep);">${R.escapeHtml(g.title)}:</strong>
+            <span style="color:var(--ink-secondary);">${R.escapeHtml(g.summary)}</span>
+          </li>`
+        )
+        .join('');
+    }
+  }
+
+  async function hydrateDistrict(R) {
+    const res = await R.loadCollection('resources');
+
+    const deptMount = document.getElementById('district-departments-list');
+    const deptFilter = document.getElementById('dept-group-filter');
+    const depts = res.departments || [];
+
+    function renderDepts() {
+      if (!deptMount) return;
+      const g = deptFilter ? deptFilter.value : 'ALL';
+      const filtered = g === 'ALL' ? depts : depts.filter((d) => d.group === g);
+      deptMount.innerHTML = filtered
+        .map(
+          (d) => `
           <article class="card">
-            <span class="tag tag-gold" style="margin-bottom:10px;">Goal ${R.escapeHtml(g.number)}</span>
-            <h3>${R.escapeHtml(g.title)}</h3>
-            <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">${R.escapeHtml(g.summary)}</p>
+            <span class="tag" style="margin-bottom:8px;">${R.escapeHtml(d.group)}</span>
+            <h3>${R.escapeHtml(d.name)}</h3>
+            <p style="font-size:0.85rem;color:var(--purple-royal);font-weight:600;margin:0 0 8px;">${R.escapeHtml(d.lead)} · ${R.escapeHtml(d.contact)}</p>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">${R.escapeHtml(d.summary)}</p>
+            ${
+              d.links && d.links.length
+                ? `<div class="link-pills">${d.links
+                    .map(
+                      (l) =>
+                        `<a class="link-pill" href="${R.escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${R.escapeHtml(l.label)} ↗</a>`
+                    )
+                    .join('')}</div>`
+                : ''
+            }
           </article>`
+        )
+        .join('');
+    }
+    renderDepts();
+    if (deptFilter) deptFilter.addEventListener('change', renderDepts);
+
+    const commMount = document.getElementById('district-committees-grid');
+    if (commMount && res.committees) {
+      commMount.innerHTML = res.committees
+        .map(
+          (c) => `
+          <article class="card">
+            <span class="tag" style="margin-bottom:8px;">${R.escapeHtml(c.scope)}</span>
+            <h3>${R.escapeHtml(c.name)}</h3>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">${R.escapeHtml(c.summary)}</p>
+          </article>`
+        )
+        .join('');
+    }
+
+    const nlMount = document.getElementById('district-newsletters-list');
+    if (nlMount && res.newsletters) {
+      nlMount.innerHTML = res.newsletters
+        .map(
+          (n) => `
+          <a class="link-pill" href="${R.escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">
+            ${R.escapeHtml(n.label)} (${R.escapeHtml(n.year)}) ↗
+          </a>`
         )
         .join('');
     }
   }
 
   async function hydrateFamilies(R) {
-    const [portalsData, eventsData, dirData] = await Promise.all([
+    const [portalsData, eventsData, dirData, resData] = await Promise.all([
       R.loadCollection('portals'),
       R.loadCollection('events'),
-      R.loadCollection('directory')
+      R.loadCollection('directory'),
+      R.loadCollection('resources')
     ]);
 
-    // Family Portals
     const portalMount = document.getElementById('family-portals-grid');
     if (portalMount && portalsData.families) {
       portalMount.innerHTML = portalsData.families
@@ -113,7 +171,20 @@
         .join('');
     }
 
-    // Filterable Calendar Events + .ics
+    const guidesMount = document.getElementById('family-guides-grid');
+    if (guidesMount && resData.familyGuides) {
+      guidesMount.innerHTML = resData.familyGuides
+        .map(
+          (g) => `
+          <a class="portal-tile" href="${R.escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer">
+            <h3>${R.escapeHtml(g.title)}</h3>
+            <p>${R.escapeHtml(g.desc)}</p>
+            <span class="portal-link-cue">Open Resource ↗</span>
+          </a>`
+        )
+        .join('');
+    }
+
     const eventsMount = document.getElementById('families-events-list');
     const filterSel = document.getElementById('events-school-filter');
     const dlAllBtn = document.getElementById('families-download-all-ics');
@@ -136,7 +207,6 @@
       }
     }
 
-    // Interactive "Who Do I Contact?" Router
     const topicSelect = document.getElementById('contact-topic-select');
     const routerOutput = document.getElementById('contact-router-output');
     const routes = dirData.contactRouter || [];
@@ -152,9 +222,6 @@
           <ol>
             ${chosen.steps.map((s) => `<li>${R.escapeHtml(s)}</li>`).join('')}
           </ol>
-          <p style="margin:14px 0 0;font-size:0.86rem;color:var(--ink-secondary);">
-            Per RCSD communication guidelines, addressing questions directly with the closest staff member or building supervisor yields the fastest resolution.
-          </p>
         `;
       }
       topicSelect.addEventListener('change', showRoute);
@@ -173,11 +240,11 @@
       portalMount.innerHTML = portalsData.staff
         .map(
           (p) => `
-          <a class="portal-tile" href="${p.internal ? R.url(p.url) : R.escapeHtml(p.url)}" ${p.internal ? '' : 'target="_blank" rel="noopener noreferrer"'}>
-            <span class="tag ${p.internal ? 'tag-gold' : ''}" style="align-self:flex-start;">${R.escapeHtml(p.tag)}</span>
+          <a class="portal-tile" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="tag" style="align-self:flex-start;">${R.escapeHtml(p.tag)}</span>
             <h3>${R.escapeHtml(p.name)}</h3>
             <p>${R.escapeHtml(p.description)}</p>
-            <span class="portal-link-cue">${p.internal ? 'Launch Tool →' : 'Sign In ↗'}</span>
+            <span class="portal-link-cue">Sign In ↗</span>
           </a>`
         )
         .join('');
@@ -250,7 +317,6 @@
         .join('');
     }
 
-    // BOE Meeting Events
     const boeEventsMount = document.getElementById('boe-upcoming-meetings');
     if (boeEventsMount && eventsData.items) {
       const boeMeetings = eventsData.items.filter((e) => /board of education/i.test(e.title));
@@ -259,6 +325,21 @@
   }
 
   async function hydrateCommunity(R) {
+    const resData = await R.loadCollection('resources').catch(() => ({ communityPartners: [] }));
+    const partnersMount = document.getElementById('community-partners-grid');
+    if (partnersMount && resData.communityPartners) {
+      partnersMount.innerHTML = resData.communityPartners
+        .map(
+          (p) => `
+          <a class="portal-tile" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <h3>${R.escapeHtml(p.name)}</h3>
+            <p>${R.escapeHtml(p.desc)}</p>
+            <span class="portal-link-cue">Visit Partner ↗</span>
+          </a>`
+        )
+        .join('');
+    }
+
     // NY FOIL Request Letter Builder
     const typeEl = document.getElementById('foil-type');
     const nameEl = document.getElementById('foil-name');
@@ -291,7 +372,7 @@
       const reqAddr = (addrEl.value || '[Your Mailing Address / Phone]').trim();
       const records = (recordsEl.value || '[Describe the specific public records requested with dates or topics]').trim();
       const format = formatEl.value;
-      const origDate = (origDateEl && origDateEl.value) ? origDateEl.value : '[Date of Original Request]';
+      const origDate = origDateEl && origDateEl.value ? origDateEl.value : '[Date of Original Request]';
 
       let recipientBlock = '';
       let subject = '';
@@ -335,7 +416,7 @@ I hereby appeal the denial of access regarding my Freedom of Information Law (FO
 The records that were denied include:
 ${records}
 
-As required by the Freedom of Information Law (Public Officers Law § 89(4)(a)), the designated Appeals Officer is required to respond within ten (10) business days of receipt of an appeal. If the records remain denied on appeal, please explain the reasons fully in writing as required by law. Please note that FOIL directs that all appeals and determinations be forwarded to the NYS Committee on Open Government, Department of State, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
+As required by the Freedom of Information Law (Public Officers Law § 89(4)(a)), the designated Appeals Officer is required to respond within ten (10) business days of receipt of an appeal. All appeals and determinations must be forwarded to the NYS Committee on Open Government, Department of State, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
       } else {
         targetEmail = 'acousins@rhinebeckcsd.org';
         recipientBlock =
@@ -352,9 +433,7 @@ On ${origDate}, I submitted a written Freedom of Information Law (FOIL) request 
 
 ${records}
 
-More than five (5) business days have passed since receipt of the request without a response (or the date by which a response was promised has passed without a determination). Consequently, I consider the request to have been constructively denied and am appealing on that basis.
-
-As required by the Freedom of Information Law, please respond within ten (10) business days of receipt of this appeal. All appeals and determinations must be transmitted to the NYS Committee on Open Government, Department of State, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
+More than five (5) business days have passed since receipt without a response. Consequently, I consider the request constructively denied and am appealing on that basis. As required by FOIL, please respond within ten (10) business days. All appeals and determinations must be forwarded to the NYS Committee on Open Government, Department of State, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
       }
 
       const fullLetter = `${today}
@@ -405,18 +484,48 @@ ${reqAddr}`;
     }
   }
 
-  function hydrateCompliance(R) {
+  async function hydrateCompliance(R) {
     const auditMount = document.getElementById('zero-pii-audit');
     if (auditMount) {
       const cookies = document.cookie ? document.cookie.split(';').filter(Boolean).length : 0;
-      const previewKeys = Object.keys(localStorage).filter((k) => k.startsWith(R.PREVIEW_PREFIX)).length;
       auditMount.innerHTML = `
         <li><strong>Cookies stored by this site:</strong> ${cookies} (Zero tracking or analytics cookies)</li>
-        <li><strong>Third-party ad/analytics scripts loaded:</strong> 0 (100% static first-party assets)</li>
-        <li><strong>Student PII stored in browser or public repository:</strong> None (All SIS/LMS authentication remains inside SchoolTool, Canvas, and ClassLink)</li>
-        <li><strong>Local browser preference keys:</strong> Accessibility settings &amp; ${previewKeys} CMS preview draft${previewKeys === 1 ? '' : 's'} (stored locally on your device only)</li>
+        <li><strong>Third-party ad/analytics scripts:</strong> 0 (100% static first-party assets)</li>
+        <li><strong>Student PII on public web servers:</strong> None (All SIS/LMS logins stay in SchoolTool, Canvas, and ClassLink)</li>
       `;
     }
+
+    const resData = await R.loadCollection('resources').catch(() => ({ policies: [] }));
+    const policies = resData.policies || [];
+    const tableBody = document.getElementById('policy-library-body');
+    const catFilter = document.getElementById('policy-category-filter');
+    const searchInput = document.getElementById('policy-search-input');
+
+    function renderPolicies() {
+      if (!tableBody) return;
+      const cat = catFilter ? catFilter.value : 'ALL';
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const rows = policies.filter((p) => {
+        const matchCat = cat === 'ALL' || p.category === cat;
+        const matchQ = !q || (p.title + ' ' + p.summary + ' ' + p.category).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      tableBody.innerHTML = rows.length
+        ? rows
+            .map(
+              (p) => `
+              <tr>
+                <td><span class="tag">${R.escapeHtml(p.category)}</span></td>
+                <td><strong>${R.escapeHtml(p.title)}</strong><br /><span style="font-size:0.86rem;color:var(--ink-secondary);">${R.escapeHtml(p.summary)}</span></td>
+                <td style="white-space:nowrap;"><a class="btn btn-outline btn-sm" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+              </tr>`
+            )
+            .join('')
+        : `<tr><td colspan="3" style="color:var(--ink-muted);">No matching policy or statutory filing found.</td></tr>`;
+    }
+    renderPolicies();
+    if (catFilter) catFilter.addEventListener('change', renderPolicies);
+    if (searchInput) searchInput.addEventListener('input', renderPolicies);
   }
 
   async function hydrateSchool(R, code) {
@@ -430,7 +539,26 @@ ${reqAddr}`;
     const highlightsMount = document.getElementById('school-highlights');
     if (highlightsMount && school && school.highlights) {
       highlightsMount.innerHTML = school.highlights
-        .map((h) => `<li style="margin-bottom:10px;">${R.escapeHtml(h)}</li>`)
+        .map((h) => `<li style="margin-bottom:8px;">${R.escapeHtml(h)}</li>`)
+        .join('');
+    }
+
+    const linksMount = document.getElementById('school-quick-links');
+    if (linksMount && school && school.quickLinks) {
+      linksMount.innerHTML = school.quickLinks
+        .map(
+          (l) => `
+          <a class="link-pill" href="${l.external ? R.escapeHtml(l.url) : R.url(l.url)}" ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+            ${R.escapeHtml(l.label)}${l.external ? ' ↗' : ''}
+          </a>`
+        )
+        .join('');
+    }
+
+    const clubsMount = document.getElementById('bms-clubs-list');
+    if (clubsMount && school && school.clubs) {
+      clubsMount.innerHTML = school.clubs
+        .map((c) => `<li style="margin-bottom:6px;">${R.escapeHtml(c)}</li>`)
         .join('');
     }
 

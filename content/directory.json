@@ -79,6 +79,22 @@
       "email": "edavenport@rhinebeckcsd.org",
       "phone": "(845) 871-5500, Ext. 5503",
       "support": "45 N. Park Rd, Rhinebeck, NY 12572"
+    },
+    {
+      "name": "Mr. Samuel Pride",
+      "role": "Food Services Director",
+      "department": "Food Services",
+      "email": "spride@rhinebeckcsd.org",
+      "phone": "(845) 871-5500",
+      "support": "45 N. Park Rd, Rhinebeck, NY 12572"
+    },
+    {
+      "name": "Colleen Bouyea-Essency, BSN, RN & Sue Hart, LPN",
+      "role": "CLS Health Office Nurses",
+      "department": "CLS Health Office",
+      "email": "cbouyea-essency@rhinebeckcsd.org",
+      "phone": "(845) 871-5570, Ext. 6136",
+      "support": "Fax: (845) 373-3106 · 48 Knollwood Rd"
     }
   ],
   "contactRouter": [

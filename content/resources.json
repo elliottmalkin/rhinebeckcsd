@@ -1,0 +1,259 @@
+{
+  "departments": [
+    {
+      "id": "curriculum",
+      "group": "Instruction & Student Services",
+      "name": "Office of Curriculum & Instruction",
+      "lead": "Ms. Katie Andersen, Assistant Superintendent",
+      "contact": "kandersen@rhinebeckcsd.org · (845) 871-5500 ext. 5560",
+      "summary": "Oversees K–12 curriculum alignment, professional learning, CDEP planning, and New York State Educator Evaluation (APPR).",
+      "links": [
+        { "label": "Educator Evaluation (APPR) Plan (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/Educator-Evaluation-Ed-Law-as%20of%2011-09-2022.pdf" },
+        { "label": "RCSD Strategic Plan", "url": "https://www.rhinebeckcsd.org/district/StrategicPlan2024" }
+      ]
+    },
+    {
+      "id": "special-ed",
+      "group": "Instruction & Student Services",
+      "name": "Pupil Personnel & Special Education Services",
+      "lead": "Ms. Emily Davison, Director of Pupil Personnel Services",
+      "contact": "edavison@rhinebeckcsd.org · (845) 871-5570 ext. 6551",
+      "summary": "Coordinates CSE/CPSE evaluations, IEP & Section 504 supports, Speech & Language Pathology, Counseling Services, and transition planning.",
+      "links": [
+        { "label": "NYSED Parent Guide to Special Education", "url": "https://www.nysed.gov/special-education/parents-guide-special-education" },
+        { "label": "NYSED Procedural Safeguards (PDF)", "url": "https://www.p12.nysed.gov/specialed/formsnotices/documents/NYSEDProceduralSafeguardsNoticeJuly2017v2.pdf" },
+        { "label": "ACCES-VR Transition Resources", "url": "https://www.acces.nysed.gov/vr" }
+      ]
+    },
+    {
+      "id": "enl-housing",
+      "group": "Instruction & Student Services",
+      "name": "ENL, Multilingual Learners & Temporary Housing",
+      "lead": "Office of Pupil Personnel Services",
+      "contact": "edavison@rhinebeckcsd.org · (845) 871-5570 ext. 6551",
+      "summary": "Provides English as a New Language (ENL) instruction, McKinney-Vento homeless student continuity (free meals, transportation, immediate enrollment), and NY Ed Law § 3201-b protections.",
+      "links": [
+        { "label": "NYSED Guide for Multilingual Families", "url": "https://www.nysed.gov/bilingual-ed/guide-parents-english-language-learners-and-multilingual-learners-new-york-state" },
+        { "label": "RCSD Counseling Site", "url": "https://www.rhinebeckcsd.org/departments/counseling" }
+      ]
+    },
+    {
+      "id": "athletics-arts",
+      "group": "Instruction & Student Services",
+      "name": "Athletics, Performing Arts & Speech-Language",
+      "lead": "District Co-Curricular & Support Programs",
+      "contact": "(845) 871-5500 · 45 N. Park Rd",
+      "summary": "Section IX Hawks modified, JV, and varsity athletics, Unified Basketball, K–12 music and theatre productions, Arts in Education, and Speech-Language Pathology services.",
+      "links": [
+        { "label": "Rhinebeck Hawks Athletics", "url": "https://rhinebeckathletics.com/" }
+      ]
+    },
+    {
+      "id": "registration",
+      "group": "Operations & Enrollment",
+      "name": "Central Registration & Residency",
+      "lead": "Central Registration Office",
+      "contact": "(845) 871-5500 ext. 6560 · P.O. Box 351, Rhinebeck, NY 12572",
+      "summary": "Handles Pre-K through Grade 12 student enrollment, district boundary verification, and online pre-registration via SchoolTool.",
+      "links": [
+        { "label": "Online Pre-Registration (SchoolTool)", "url": "https://st10.schooltool.com/rhinebeck/onlinepreregistration/" },
+        { "label": "District Coverage Map (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Registration/RCSD_coverage_map.pdf" }
+      ]
+    },
+    {
+      "id": "transportation",
+      "group": "Operations & Enrollment",
+      "name": "Transportation Office",
+      "lead": "Ms. Katherine Mustello (District) · First Student (Provider)",
+      "contact": "District: (845) 871-5520 ext. 5538 · First Student: (845) 204-9660",
+      "summary": "Coordinates daily bus operations with First Student and annual private/parochial school transportation requests under NYSED guidelines.",
+      "links": [
+        { "label": "2026–2027 Private/Parochial Request Form (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/Private%20%20Parochial%20Transportation%20request%20form%20-%2026-27.pdf" },
+        { "label": "Transportation Welcome & NYSED Guide (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Transportation/Welcome%20Letter%20and%20NYSED%20pamphlet.pdf" }
+      ]
+    },
+    {
+      "id": "food-services",
+      "group": "Operations & Enrollment",
+      "name": "Food Services & Nutrition",
+      "lead": "Mr. Samuel Pride, Food Services Director",
+      "contact": "(845) 871-5500 · 45 N. Park Rd",
+      "summary": "Manages daily breakfast and lunch programs across CLS, BMS, and RHS, locally sourced menu items, Free/Reduced meal forms, and MySchoolBucks accounts.",
+      "links": [
+        { "label": "MySchoolBucks Meal Accounts", "url": "https://www.myschoolbucks.com/" },
+        { "label": "District Lunch Menus", "url": "https://www.rhinebeckcsd.org/families/lunch_menus" }
+      ]
+    },
+    {
+      "id": "technology",
+      "group": "Operations & Enrollment",
+      "name": "Office of Technology & Data Privacy",
+      "lead": "Mr. Greg Arent, Director of Technology & DPO",
+      "contact": "garent@rhinebeckcsd.org · (845) 871-5570 ext. 6557",
+      "summary": "Leads district instructional technology, 2026–2029 Instructional Tech Plan, NY Ed Law § 2-d vendor privacy compliance, cybersecurity, and grade-level AI/tech guidance.",
+      "links": [
+        { "label": "Instructional Technology Plan 2026–2029 (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/Academics/Office%20Of%20Technology/Instructional-Technology-Plan-2026-2029-Instructional-Technology-Plan.pdf" },
+        { "label": "Ed Law § 2-d Vendor Privacy Registry (SDPC)", "url": "https://sdpc.a4l.org/district_listing.php?districtID=12523" }
+      ]
+    },
+    {
+      "id": "facilities",
+      "group": "Operations & Enrollment",
+      "name": "Facilities, Grounds & Business Operations",
+      "lead": "Ms. Christine Natoli (Business) · Mr. John Hanley (Facilities)",
+      "contact": "Business: ext. 5523 · Facilities: ext. 5529 · Tax Collector: ext. 5527",
+      "summary": "Oversees building maintenance, capital project execution, AHERA asbestos notices (LEA Designee: John Hanley), water testing, purchasing, payroll, and school tax collection.",
+      "links": [
+        { "label": "2024 RHS/BMS Water Test Results (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/RHS%20water%20test%202024.pdf" },
+        { "label": "2024 CLS Water Test Results (PDF)", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/CLS%20water%20test%202024.pdf" }
+      ]
+    },
+    {
+      "id": "hr",
+      "group": "Operations & Enrollment",
+      "name": "Human Resources & Employment",
+      "lead": "District Office Human Resources",
+      "contact": "(845) 871-5520 · 45 N. Park Rd",
+      "summary": "Coordinates instructional and non-instructional job postings, substitute onboarding, Frontline Absence Management (AESOP), and mandatory annual compliance training.",
+      "links": [
+        { "label": "Current Employment Opportunities", "url": "https://www.rhinebeckcsd.org/departments/human_resources" }
+      ]
+    }
+  ],
+  "committees": [
+    {
+      "name": "Comprehensive District Education Plan (CDEP)",
+      "scope": "District-Wide",
+      "summary": "Split into three working teams: Professional Learning Team, Shared Decision-Making Team, and K–12 Counseling Advisory Council."
+    },
+    {
+      "name": "Health & Wellness Committee",
+      "scope": "District-Wide",
+      "summary": "Fosters physical, emotional, and mental well-being across CLS, BMS, and RHS in alignment with Wellness Policy #5410."
+    },
+    {
+      "name": "Arts in Education Committee",
+      "scope": "District-Wide",
+      "summary": "Coordinates visual and performing arts enrichments, resident artists, and district art exhibitions."
+    },
+    {
+      "name": "Board of Education Standing Committees",
+      "scope": "Governance",
+      "summary": "Strategic Planning, Performance Monitoring, Policy Committee, Stakeholder Engagement, and Facilities & Grounds (agendas and minutes hosted on BoardDocs)."
+    }
+  ],
+  "newsletters": [
+    { "label": "Spring 2026 Budget Newsletter", "year": "2025–2026", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Newsletters%20Qtrly/Rhinebeck%202026-27%20Budget%20NL%20Final.pdf" },
+    { "label": "Fall 2025 Quarterly Newsletter", "year": "2025–2026", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Newsletters%20Qtrly/-Rhinebeck%20NL-%20%20Fall%202025%20-%20vf.pdf" },
+    { "label": "Summer 2025 Quarterly Newsletter", "year": "2024–2025", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Newsletters%20Qtrly/Rhinebeck%20NL-%20%20Summer%202025%20-%20vf.pdf" },
+    { "label": "Spring 2025 Budget Newsletter", "year": "2024–2025", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Newsletters%20Qtrly/Rhinebeck%202025-26%20Budget%20Nwsltr-%20Proof%206.pdf" },
+    { "label": "Winter 2024–2025 Newsletter", "year": "2024–2025", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Newsletters%20Qtrly/PROOF%203%20-%20Rhinebeck%20NL-%20Winter%202025-%20Final%20PROOF.pdf" },
+    { "label": "Fall 2024 Quarterly Newsletter", "year": "2024–2025", "url": "https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/Newsletters%20Qtrly/Rhinebeck%20NL-%20%20Fall%202024-%20FINAL.pdf" }
+  ],
+  "policies": [
+    {
+      "category": "Safety & Conduct",
+      "title": "2026–2027 District-Wide Safety Plan (SAVE)",
+      "summary": "Safe Schools Against Violence in Education plan governing emergency preparedness and response protocols across all campuses.",
+      "url": "https://drive.google.com/file/d/1GBXw9yX2aeTeAYu7tMruFsf7cCFPyWUi/view?usp=drive_link"
+    },
+    {
+      "category": "Safety & Conduct",
+      "title": "Code of Conduct",
+      "summary": "District expectations for student behavior, restorative discipline, visitor conduct, and safe school environments.",
+      "url": "https://www.rhinebeckcsd.org/district/code_of_conduct"
+    },
+    {
+      "category": "Safety & Conduct",
+      "title": "Personal Electronic Device Policy",
+      "summary": "Clear district rules governing student phones, smartwatches, and personal devices during the instructional day.",
+      "url": "https://www.rhinebeckcsd.org/district/personal_electronic_device_policy"
+    },
+    {
+      "category": "Privacy & Accessibility",
+      "title": "Parents’ Bill of Rights (NY Ed Law § 2-d)",
+      "summary": "Official statutory notice detailing student PII protections, zero commercial use, and parent inspection rights.",
+      "url": "https://www.rhinebeckcsd.org/district/parents_bill_of_rights"
+    },
+    {
+      "category": "Privacy & Accessibility",
+      "title": "Ed Law § 2-d Approved Vendor Registry (SDPC)",
+      "summary": "Public listing of vetted instructional software providers and signed Data Privacy Agreements maintained by DPO Greg Arent.",
+      "url": "https://sdpc.a4l.org/district_listing.php?districtID=12523"
+    },
+    {
+      "category": "Privacy & Accessibility",
+      "title": "FERPA Annual Notice (Policy #5500)",
+      "summary": "Federal Family Educational Rights and Privacy Act rights regarding student education records and consent.",
+      "url": "https://www.rhinebeckcsd.org/district/ferpa"
+    },
+    {
+      "category": "Civil Rights & Equity",
+      "title": "Dignity for All Students Act (DASA) & Equal Opportunity (Policy #0100)",
+      "summary": "Protections against harassment, bullying, and discrimination for all students and staff.",
+      "url": "https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open"
+    },
+    {
+      "category": "Civil Rights & Equity",
+      "title": "Title IX & Sexual Harassment Policy, Handbook & Complaint Form",
+      "summary": "District sexual harassment policy, formal reporting complaint form, procedures manual, and Global Compliance Network Title IX training materials.",
+      "url": "https://www.rhinebeckcsd.org/district/rcsd_sexual_harassment_policy"
+    },
+    {
+      "category": "Civil Rights & Equity",
+      "title": "Immigrant & Non-Citizen Students (NY Ed Law § 3201-b)",
+      "summary": "District procedures safeguarding enrollment access and rights of immigrant and non-citizen students and families.",
+      "url": "https://www.rhinebeckcsd.org/district/immigrant_and_non-_citizen_students"
+    },
+    {
+      "category": "Civil Rights & Equity",
+      "title": "McKinney-Vento Homeless Students (Policy #5151)",
+      "summary": "Ensures school continuity, immediate enrollment, free meals, and transportation for students in temporary housing.",
+      "url": "https://www.rhinebeckcsd.org/departments/students_in_temporary_housing"
+    },
+    {
+      "category": "Annual Filings & Plans",
+      "title": "Policies & Annual Notifications (Complete Index)",
+      "summary": "Annual statutory notices including AIS eligibility, BMI reporting, Graduation Ceremonies (#4772), Promotion (#4750), and Wellness (#5410).",
+      "url": "https://www.rhinebeckcsd.org/district/policies_and_annual_notifications"
+    },
+    {
+      "category": "Annual Filings & Plans",
+      "title": "ESSA Parent Dashboard & NYS ESSA Complaint Procedures",
+      "summary": "Every Student Succeeds Act accountability disclosures and state complaint procedures.",
+      "url": "https://www.rhinebeckcsd.org/district/every_student_succeeds_act___e_s_s_a_"
+    },
+    {
+      "category": "Annual Filings & Plans",
+      "title": "Facilities & AHERA Asbestos Management Notices",
+      "summary": "Annual asbestos management and facilities safety notices (LEA Designee: John Hanley, Director of Facilities, ext. 5529).",
+      "url": "https://www.rhinebeckcsd.org/district/facilities_notices"
+    },
+    {
+      "category": "Annual Filings & Plans",
+      "title": "APPR Plan, CDEP Plan, Strategic Plan & ARP Archive",
+      "summary": "Educator evaluation plan, long-range CDEP plan, Strategic Plan, American Rescue Plan (ARP) archive, and 2021–22 COVID reopening archive.",
+      "url": "https://www.rhinebeckcsd.org/district/cdep_plan"
+    },
+    {
+      "category": "Annual Filings & Plans",
+      "title": "Mandatory Annual Staff Compliance Training",
+      "summary": "State and federal annual compliance training portal and requirements for all RCSD employees.",
+      "url": "https://www.rhinebeckcsd.org/district/compliance_training___annual__information"
+    }
+  ],
+  "familyGuides": [
+    { "title": "2026–2027 District Summer Mailing", "desc": "Back-to-school letters, forms, and annual opening packet.", "url": "https://www.rhinebeckcsd.org/families/2026-2027_district_summer_mailing" },
+    { "title": "Online Pre-Registration (Pre-K–12)", "desc": "Enroll new students online through SchoolTool.", "url": "https://st10.schooltool.com/rhinebeck/onlinepreregistration/" },
+    { "title": "SchoolMessenger App Sign-Up & FAQs", "desc": "Instructions to receive district weather alerts, voice calls, and SMS updates.", "url": "https://www.rhinebeckcsd.org/families/sm_sign-up_instructions" },
+    { "title": "Parents’ Guide to Canvas & Video Tutorials", "desc": "Step-by-step PDF guide and screencasts for tracking coursework in Canvas.", "url": "https://www.rhinebeckcsd.org/families/parents_guide_to_canvas" },
+    { "title": "District Forms & Documents Library", "desc": "Health, medication, registration, and district-wide downloadable forms.", "url": "https://www.rhinebeckcsd.org/district/district_forms_and_documents" },
+    { "title": "Lunch Menus & MySchoolBucks", "desc": "Monthly breakfast/lunch menus for CLS, BMS, and RHS plus online balances.", "url": "https://www.rhinebeckcsd.org/families/lunch_menus" }
+  ],
+  "communityPartners": [
+    { "name": "Rhinebeck PTSO", "desc": "Parent-Teacher-Student Organization supporting K–12 enrichment, field days, Homecoming, and family events.", "url": "https://www.rhinebeckptso.org/" },
+    { "name": "Rhinebeck Science Foundation (RSF)", "desc": "Community foundation funding hands-on STEAM grants and classroom innovation across all three schools.", "url": "https://www.rhinebecksciencefoundation.org/" },
+    { "name": "Rhinebeck Alumni Association", "desc": "Connecting Rhinebeck High School graduates and supporting student scholarships.", "url": "https://rhinebeckalumni.org/" },
+    { "name": "Dutchess County BOCES", "desc": "Regional Career & Technical Institute (CTI), shared services, and special education partner.", "url": "https://www.dcboces.org/" }
+  ]
+}

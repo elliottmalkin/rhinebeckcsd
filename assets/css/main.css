@@ -805,6 +805,104 @@ h3 {
   background: var(--paper);
 }
 
+/* Segmented Tabs for Progressive Disclosure (Economy of Information) */
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+}
+.tab-btn {
+  background: var(--paper);
+  color: var(--purple-deep);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.tab-btn:hover {
+  background: var(--purple-tint);
+  border-color: var(--purple-royal);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--purple-royal);
+  color: var(--white);
+  border-color: var(--purple-royal);
+}
+.tab-panel[hidden] { display: none; }
+
+/* Clean Scannable Accordions */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.accordion-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.accordion-item summary {
+  padding: 15px 18px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.accordion-item summary::-webkit-details-marker { display: none; }
+.accordion-item summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--purple-royal);
+  flex-shrink: 0;
+}
+.accordion-item[open] summary::after { content: '−'; }
+.accordion-item[open] summary {
+  background: var(--purple-tint);
+  border-bottom: 1px solid var(--purple-border);
+}
+.accordion-body {
+  padding: 16px 18px;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
+
+.link-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  background: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--purple-deep);
+  text-decoration: none;
+}
+.link-pill:hover {
+  background: var(--purple-tint);
+  border-color: var(--purple-royal);
+}
+
 /* School Cards */
 .school-card {
   background: var(--white);

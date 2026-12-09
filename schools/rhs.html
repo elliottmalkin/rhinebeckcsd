@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhinebeck High School (Grades 9 – 12) | Rhinebeck CSD</title>
-  <meta name="description" content="Rhinebeck High School (RHS) in Rhinebeck, NY: Grades 9–12, Principal Dr. Edwin Davenport, Hawks Athletics & SAAC, Guidance Office, Rhinebeck Reality, calendar, and news." />
+  <meta name="description" content="Rhinebeck High School (RHS): Grades 9–12, Bell Schedules, Program of Studies, Guidance Office & Junior Year Blueprint, Hawks Athletics & SAAC, Rhinebeck Reality, and calendar." />
   <link rel="icon" type="image/svg+xml" href="../assets/img/hawk-seal.svg" />
   <link rel="stylesheet" href="../assets/css/main.css" />
 </head>
@@ -16,113 +16,170 @@
       <img class="banner-bg" src="../assets/img/photos/rhs.jpg" alt="" aria-hidden="true" />
       <div class="container">
         <div class="breadcrumb"><a href="../index.html">Home</a> / Schools / Rhinebeck High School</div>
-        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
-          <img src="../assets/img/hawk-standalone.svg" alt="Rhinebeck Hawks Official Emblem" width="84" height="84" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35));" />
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <img src="../assets/img/hawk-standalone.svg" alt="Rhinebeck Hawks Official Emblem" width="76" height="76" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35));" />
           <div>
-            <span class="hero-motto" style="margin-bottom:8px;">Grades 9 – 12 · Home of the Hawks</span>
+            <span class="hero-motto" style="margin-bottom:6px;">Grades 9 – 12 · Home of the Hawks</span>
             <h1>Rhinebeck High School</h1>
-            <p>45 N. Park Rd, Rhinebeck, NY 12572 · Main Office: (845) 871-5500 · Principal: Dr. Edwin Davenport</p>
+            <p>45 N. Park Rd, Rhinebeck, NY 12572 · Main: (845) 871-5500 · Principal: Dr. Edwin Davenport</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="rhs-about-heading">
-      <div class="container">
-        <div class="grid-split">
-          <div>
-            <span class="kicker">Secondary Academics &amp; Hawk Spirit</span>
-            <h2 id="rhs-about-heading">Welcome to Rhinebeck High School</h2>
-            <p style="color:var(--ink-secondary);">
-              Rhinebeck High School empowers ninth- through twelfth-grade students to Create, Connect, and Contribute through a rich academic catalog, college and career guidance, performing arts, community service, and NYSPHSAA Scholar-Athlete varsity athletics.
-            </p>
-            <ul id="school-highlights" style="padding-left:20px;color:var(--ink-secondary);font-size:0.95rem;"></ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
-              <a class="btn btn-gold btn-sm" href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">Rhinebeck Athletics ↗</a>
-              <a class="btn btn-primary btn-sm" href="https://rhinebeckcsd.instructure.com/login/ldap" target="_blank" rel="noopener noreferrer">Canvas LMS ↗</a>
-              <a class="btn btn-outline btn-sm" href="https://student.naviance.com/" target="_blank" rel="noopener noreferrer">Naviance ↗</a>
-              <a class="btn btn-outline btn-sm" href="https://st10.schooltool.com/rhinebeck/" target="_blank" rel="noopener noreferrer">SchoolTool ↗</a>
-            </div>
-          </div>
+    <section class="section">
+      <div class="container" data-tab-group>
+        <div class="tab-bar" role="tablist" aria-label="RHS sections">
+          <button type="button" class="tab-btn" role="tab" data-tab-target="rhs-overview" aria-selected="true">Overview &amp; Bell Schedule</button>
+          <button type="button" class="tab-btn" role="tab" data-tab-target="rhs-guidance" aria-selected="false">Guidance, Academics &amp; Student Life</button>
+          <button type="button" class="tab-btn" role="tab" data-tab-target="rhs-calendar" aria-selected="false">Calendar &amp; News</button>
+        </div>
 
-          <aside>
-            <figure class="photo-figure" style="margin-bottom:18px;">
-              <img src="../assets/img/photos/rhs.jpg" alt="Rhinebeck High School building exterior on North Park Road" />
-              <figcaption>Rhinebeck High School, 45 N. Park Rd, Rhinebeck, NY.</figcaption>
-            </figure>
-            <div class="card card-muted">
-              <h3 style="margin-bottom:8px;">RHS Building Contacts</h3>
-              <p style="font-size:0.9rem;margin:0;color:var(--ink-secondary);">
-                <strong>Principal:</strong> Dr. Edwin Davenport<br />
-                Email: <a href="mailto:edavenport@rhinebeckcsd.org">edavenport@rhinebeckcsd.org</a><br />
-                Phone: <a href="tel:+18458715500">(845) 871-5500 ext. 5503</a><br />
-                Fax: (845) 876-8755
+        <!-- Tab 1: Overview & Bell Schedules -->
+        <div id="rhs-overview" class="tab-panel" role="tabpanel">
+          <div class="grid-split" style="margin-bottom:28px;">
+            <div>
+              <h2>Welcome to Rhinebeck High School</h2>
+              <p style="color:var(--ink-secondary);">
+                Rhinebeck High School prepares Hawks to Create, Connect, and Contribute through broad academics, AP coursework, college guidance, student journalism, community service, and NYSPHSAA Scholar-Athlete varsity teams.
               </p>
+              <ul id="school-highlights" style="padding-left:20px;color:var(--ink-secondary);font-size:0.93rem;"></ul>
+
+              <h3 style="margin-top:22px;">RHS Forms, Portals &amp; Everyday Links</h3>
+              <div class="link-pills" id="school-quick-links"></div>
             </div>
-          </aside>
-        </div>
-      </div>
-    </section>
 
-    <!-- Hawks Athletics & SAAC Spotlight (Standalone Hawk Emblem) -->
-    <section class="section section-deep" aria-labelledby="hawks-spirit-heading">
-      <div class="container">
-        <div class="grid-2" style="align-items:center;">
-          <div>
-            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-              <img src="../assets/img/hawk-standalone.svg" alt="Rhinebeck Hawks Athletics Emblem" width="56" height="56" />
-              <span class="kicker kicker-gold" style="margin:0;">Hawks Pride &amp; Student Leadership</span>
+            <aside>
+              <figure class="photo-figure" style="margin-bottom:16px;">
+                <img src="../assets/img/photos/rhs.jpg" alt="Rhinebeck High School building exterior on North Park Road" />
+                <figcaption>45 N. Park Rd, Rhinebeck, NY 12572</figcaption>
+              </figure>
+              <div class="card card-muted">
+                <h3>Building Contacts</h3>
+                <p style="font-size:0.9rem;margin:0 0 10px;color:var(--ink-secondary);">
+                  <strong>Principal:</strong> Dr. Edwin Davenport (<a href="mailto:edavenport@rhinebeckcsd.org">edavenport@rhinebeckcsd.org</a>, ext. 5503)<br />
+                  <strong>Main Office:</strong> <a href="tel:+18458715500">(845) 871-5500</a> · Fax: (845) 876-8755
+                </p>
+                <div class="link-pills">
+                  <a class="link-pill" href="https://rhs.rhinebeckcsd.org/teacher_directory" target="_blank" rel="noopener noreferrer">RHS Teacher Directory ↗</a>
+                  <a class="link-pill" href="../families.html#contact-router">Who Do I Contact?</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Official RHS Bell Schedules (Regular & 2-Hour Delay) -->
+          <div class="card" id="bell-schedule">
+            <span class="kicker">Daily Block Schedule</span>
+            <h3 style="font-size:1.25rem;margin-bottom:14px;">RHS Bell Schedules</h3>
+            <div class="grid-2">
+              <div>
+                <h4 style="margin-bottom:8px;">Regular Day Schedule</h4>
+                <div class="table-wrap">
+                  <table>
+                    <tbody>
+                      <tr><td><strong>Block 1</strong></td><td>8:00 – 8:54 AM</td></tr>
+                      <tr><td><strong>Block 2</strong></td><td>8:57 – 9:51 AM</td></tr>
+                      <tr><td><strong>Block 3</strong></td><td>9:54 – 10:48 AM</td></tr>
+                      <tr><td><strong>Community Lunch</strong></td><td>10:51 – 11:44 AM</td></tr>
+                      <tr><td><strong>Block 4</strong></td><td>11:47 AM – 12:41 PM</td></tr>
+                      <tr><td><strong>Block 5</strong></td><td>12:44 – 1:38 PM</td></tr>
+                      <tr><td><strong>Block 6</strong></td><td>1:41 – 2:35 PM</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4 style="margin-bottom:8px;">Two-Hour Delay Schedule</h4>
+                <div class="table-wrap">
+                  <table>
+                    <tbody>
+                      <tr><td><strong>Block 1</strong></td><td>10:00 – 10:36 AM</td></tr>
+                      <tr><td><strong>Block 2</strong></td><td>10:39 – 11:15 AM</td></tr>
+                      <tr><td><strong>Block 3</strong></td><td>11:18 – 11:54 AM</td></tr>
+                      <tr><td><strong>Community Lunch</strong></td><td>11:57 AM – 12:38 PM</td></tr>
+                      <tr><td><strong>Block 4</strong></td><td>12:41 – 1:17 PM</td></tr>
+                      <tr><td><strong>Block 5</strong></td><td>1:20 – 1:56 PM</td></tr>
+                      <tr><td><strong>Block 6</strong></td><td>1:59 – 2:35 PM</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-            <h2 id="hawks-spirit-heading">Rhinebeck Athletics &amp; SAAC</h2>
-            <p>
-              Home to the newly launched 12-member <strong>Student-Athlete Advisory Committee (SAAC)</strong>, NYSPHSAA School of Excellence honors, and Unified Basketball. SAAC connects student-athletes with community service—including the holiday toy drive with National Honor Society and home basketball theme nights.
-            </p>
-            <a class="btn btn-gold btn-sm" href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">View Schedules &amp; Scores at rhinebeckathletics.com ↗</a>
           </div>
-          <figure class="photo-figure" style="border-color:rgba(243,208,62,0.45);">
-            <img src="../assets/img/photos/news-saac.jpg" alt="Rhinebeck High School Student-Athlete Advisory Committee members" loading="lazy" />
-            <figcaption style="background:#1E1033;color:rgba(255,255,255,0.88);border-top-color:rgba(255,255,255,0.12);">RHS Student-Athlete Advisory Committee (SAAC) with adviser Coach Nicole Reuter.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- RHS Guidance, Student Publications & Events -->
-    <section class="section" aria-labelledby="rhs-events-heading">
-      <div class="container">
-        <div class="grid-3" style="margin-bottom:48px;">
-          <article class="card">
-            <h3>Guidance &amp; Junior Year Blueprint</h3>
-            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">
-              Comprehensive academic planning, AP exam registration, senior scholarships, Naviance college search, and mental health counseling resources.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Rhinebeck Reality &amp; Publications</h3>
-            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">
-              Student journalism and literary arts recognized with NCTE REALM awards, giving Hawks an authentic voice across campus and town.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Community Service &amp; NHS</h3>
-            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">
-              Students contribute locally through service opportunities, National Honor Society drives, and Rhinebeck Day of Service partnerships.
-            </p>
-          </article>
         </div>
 
-        <div class="section-header">
-          <div>
-            <span class="kicker">RHS &amp; District Dates</span>
-            <h2 id="rhs-events-heading">Upcoming RHS Events</h2>
+        <!-- Tab 2: Guidance, Academics, Athletics & Student Life -->
+        <div id="rhs-guidance" class="tab-panel" role="tabpanel" hidden>
+          <div class="grid-2" style="margin-bottom:24px;">
+            <article class="card">
+              <h3>Guidance Office &amp; College Planning</h3>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:10px;">
+                Academic planning, The Junior Year Blueprint, college search via Naviance, AP exam schedules, senior scholarships, school profiles, and mental health support.
+              </p>
+              <div class="link-pills">
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/UserFiles/Servers/Server_59269/File/24-25%20POS%20DRAFT.pdf" target="_blank" rel="noopener noreferrer">Program of Studies (PDF) ↗</a>
+                <a class="link-pill" href="https://student.naviance.com/rhineshs" target="_blank" rel="noopener noreferrer">Naviance RHS ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/guidance_office/the_junior_year_blueprint" target="_blank" rel="noopener noreferrer">Junior Year Blueprint ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/guidance_office/senior_scholarships" target="_blank" rel="noopener noreferrer">Senior Scholarships ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/guidance_office/ap_exam_schedule" target="_blank" rel="noopener noreferrer">AP Exam Info ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/guidance_office/mental_health_support" target="_blank" rel="noopener noreferrer">Mental Health Support ↗</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>Student Publications, Service &amp; Clubs</h3>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:10px;">
+                Explore <em>Rhinebeck Reality</em>, community service requirements and opportunities, student awards, library research databases, or propose a new student club.
+              </p>
+              <div class="link-pills">
+                <a class="link-pill" href="https://rhinebeckreality.org/" target="_blank" rel="noopener noreferrer">Rhinebeck Reality Online ↗</a>
+                <a class="link-pill" href="https://www.galepages.com/nysl_se_rhbjrsr" target="_blank" rel="noopener noreferrer">Gale Library Databases ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/community_service/service_opportunities" target="_blank" rel="noopener noreferrer">Service Opportunities ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/in_our_school/propose_a_new_club" target="_blank" rel="noopener noreferrer">Propose a New Club ↗</a>
+                <a class="link-pill" href="https://rhs.rhinebeckcsd.org/r_h_s_families/student_awards" target="_blank" rel="noopener noreferrer">Student Awards ↗</a>
+              </div>
+            </article>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="school-download-ics">Download RHS Calendar (.ics)</button>
-        </div>
-        <div class="event-list" id="school-events-list" style="margin-bottom:52px;"></div>
 
-        <span class="kicker">RHS &amp; District Stories</span>
-        <h2 style="margin-bottom:22px;">Recent News</h2>
-        <div class="grid-3" id="school-news-grid"></div>
+          <!-- Hawks Athletics & SAAC Spotlight -->
+          <div class="card" style="background:var(--purple-deep);color:var(--white);border-color:var(--gold-hawk);">
+            <div class="grid-2" style="align-items:center;">
+              <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <img src="../assets/img/hawk-standalone.svg" alt="Rhinebeck Hawks Athletics Emblem" width="48" height="48" />
+                  <span class="kicker kicker-gold" style="margin:0;">Hawks Athletics &amp; SAAC</span>
+                </div>
+                <h3 style="color:var(--white);font-size:1.35rem;">Student-Athlete Advisory Committee</h3>
+                <p style="color:rgba(255,255,255,0.9);font-size:0.92rem;">
+                  Twelve RHS student-athletes launched SAAC with adviser Coach Nicole Reuter to champion school spirit, organize home basketball theme nights, and partner with National Honor Society on community drives.
+                </p>
+                <a class="btn btn-gold btn-sm" href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">Schedules &amp; Scores at rhinebeckathletics.com ↗</a>
+              </div>
+              <figure class="photo-figure" style="border-color:rgba(243,208,62,0.45);">
+                <img src="../assets/img/photos/news-saac.jpg" alt="Rhinebeck High School Student-Athlete Advisory Committee members" loading="lazy" />
+                <figcaption style="background:#1E1033;color:rgba(255,255,255,0.88);border-top-color:rgba(255,255,255,0.12);">RHS Student-Athlete Advisory Committee (SAAC).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Calendar & News -->
+        <div id="rhs-calendar" class="tab-panel" role="tabpanel" hidden>
+          <div class="section-header" style="margin-bottom:18px;">
+            <div>
+              <h2>Upcoming RHS &amp; District Dates</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="school-download-ics">Download (.ics)</button>
+              <a class="btn btn-outline btn-sm" href="https://docs.google.com/spreadsheets/d/1jPP3czDpJaBddKjkqoVVkZ50LY4HftnzLhJdisAi3gk/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Letter Day Calendar ↗</a>
+            </div>
+          </div>
+          <div class="event-list" id="school-events-list" style="margin-bottom:40px;"></div>
+
+          <h2 style="margin-bottom:18px;">Recent RHS &amp; District News</h2>
+          <div class="grid-3" id="school-news-grid"></div>
+        </div>
       </div>
     </section>
   </main>

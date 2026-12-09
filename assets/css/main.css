@@ -1248,6 +1248,34 @@ textarea.input { min-height: 100px; resize: vertical; }
   .main-nav { display: none; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .tool-link { display: none; }
+  .page-head { padding: 28px 0 22px; }
+  .page-head.no-subnav { padding-bottom: 26px; }
+  .page-lead { margin-bottom: 18px; }
+  .subnav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+  }
+  .subnav a {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--purple-deep);
+  }
+  .subnav a:hover {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+  .subnav a[aria-current="page"] {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: var(--white);
+  }
 }
 @media (max-width: 560px) {
   .container { padding: 0 16px; }

@@ -73,7 +73,23 @@
           </details>
         </div>
 
-        <!-- 2. RESTYLED LIVE INTERACTIVE GOOGLE CALENDAR -->
+        <!-- 2. UPCOMING DISTRICT HIGHLIGHTS (CMS-managed events.json) -->
+        <div class="section-bar">
+          <h2>Upcoming District Highlights</h2>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label for="cal-filter" class="sr-only">Filter highlights by school</label>
+            <select id="cal-filter" class="input" style="width:auto;min-width:210px;">
+              <option value="ALL">All Schools &amp; District</option>
+              <option value="CLS">CLS (Pre-K – 5)</option>
+              <option value="BMS">BMS (Grades 6 – 8)</option>
+              <option value="RHS">RHS (Grades 9 – 12)</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="cal-download">Download Highlights (.ics)</button>
+          </div>
+        </div>
+        <div class="event-list" id="cal-events" style="margin-bottom:52px;"></div>
+
+        <!-- 3. RESTYLED LIVE INTERACTIVE GOOGLE CALENDAR -->
         <div class="section-bar" id="live-calendar">
           <h2>Live School Calendar</h2>
           <span class="small">Switch buildings or toggle between Month and Agenda views.</span>
@@ -111,13 +127,13 @@
           </div>
         </div>
 
-        <!-- 3. SUBSCRIBE IN APPLE CALENDAR, GOOGLE CALENDAR, OUTLOOK & iCal -->
+        <!-- 4. SUBSCRIBE IN APPLE CALENDAR, GOOGLE CALENDAR, OUTLOOK & iCal -->
         <div class="section-bar" id="subscribe">
           <h2>Subscribe in Your Calendar App</h2>
           <span class="small">Auto-updating live feeds for Apple, Google, Outlook, and iCal.</span>
         </div>
 
-        <div class="cal-sub-list" style="margin-bottom:48px;">
+        <div class="cal-sub-list">
           <div class="cal-sub-row">
             <div class="cal-sub-school"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5</span></div>
             <div class="btn-row">
@@ -148,22 +164,6 @@
             </div>
           </div>
         </div>
-
-        <!-- 4. UPCOMING DISTRICT HIGHLIGHTS (CMS-managed events.json) -->
-        <div class="section-bar">
-          <h2>Upcoming District Highlights</h2>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <label for="cal-filter" class="sr-only">Filter highlights by school</label>
-            <select id="cal-filter" class="input" style="width:auto;min-width:210px;">
-              <option value="ALL">All Schools &amp; District</option>
-              <option value="CLS">CLS (Pre-K – 5)</option>
-              <option value="BMS">BMS (Grades 6 – 8)</option>
-              <option value="RHS">RHS (Grades 9 – 12)</option>
-            </select>
-            <button type="button" class="btn btn-outline btn-sm" id="cal-download">Download Highlights (.ics)</button>
-          </div>
-        </div>
-        <div class="event-list" id="cal-events"></div>
 
       </div>
     </section>

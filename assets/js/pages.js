@@ -56,7 +56,7 @@
     }
 
     R.renderNews(document.getElementById('home-news'), news.items || [], 3);
-    R.renderEvents(document.getElementById('home-events'), (events.items || []).slice(0, 4));
+    R.renderEvents(document.getElementById('home-events'), (events.items || []).slice(0, 4), { showIcs: false });
   }
 
   async function initFamiliesHome(R) {
@@ -68,9 +68,8 @@
           (p) => `
           <a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer">
             <span class="meta-line">${R.esc(p.tag)}</span>
-            <h3>${R.esc(p.name)}</h3>
+            <h3>${R.esc(p.name)} <span class="link-arrow" aria-hidden="true">↗</span></h3>
             <p>${R.esc(p.description)}</p>
-            <span class="go">Open ↗</span>
           </a>`
         )
         .join('');
@@ -124,7 +123,7 @@
           (g) => `
           <a class="link-row" href="${R.esc(g.url)}" target="_blank" rel="noopener noreferrer">
             <div><strong>${R.esc(g.title)}</strong><br /><span>${R.esc(g.desc)}</span></div>
-            <strong style="white-space:nowrap;">Open ↗</strong>
+            <span class="link-arrow" aria-hidden="true">↗</span>
           </a>`
         )
         .join('');
@@ -197,7 +196,7 @@
     const nm = document.getElementById('newsletters-list');
     if (nm && res.newsletters) {
       nm.innerHTML = res.newsletters
-        .map((n) => `<a class="link-row" href="${R.esc(n.url)}" target="_blank" rel="noopener noreferrer"><div><strong>${R.esc(n.label)}</strong> <span>(${R.esc(n.year)})</span></div><strong>PDF ↗</strong></a>`)
+        .map((n) => `<a class="link-row" href="${R.esc(n.url)}" target="_blank" rel="noopener noreferrer"><div><strong>${R.esc(n.label)}</strong> <span>(${R.esc(n.year)})</span></div><span class="link-arrow" aria-hidden="true">↗</span></a>`)
         .join('');
     }
   }
@@ -217,10 +216,10 @@
       tbody.innerHTML = rows.length
         ? rows
             .map(
-              (p) => `<tr><td><span class="small" style="font-weight:700;">${R.esc(p.category)}</span></td><td><strong>${R.esc(p.title)}</strong><br /><span class="small">${R.esc(p.summary)}</span></td><td><a class="btn btn-outline btn-sm" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>`
+              (p) => `<tr><td><span class="small" style="font-weight:700;">${R.esc(p.category)}</span></td><td><a href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer"><strong>${R.esc(p.title)} ↗</strong></a><br /><span class="small">${R.esc(p.summary)}</span></td></tr>`
             )
             .join('')
-        : `<tr><td colspan="3" class="small">No matching documents.</td></tr>`;
+        : `<tr><td colspan="2" class="small">No matching documents.</td></tr>`;
     }
     draw();
     if (sel) sel.addEventListener('change', draw);
@@ -261,7 +260,7 @@
     const m = document.getElementById('partners-grid');
     if (m && res.communityPartners) {
       m.innerHTML = res.communityPartners
-        .map((p) => `<a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer"><h3>${R.esc(p.name)}</h3><p>${R.esc(p.desc)}</p><span class="go">Visit ↗</span></a>`)
+        .map((p) => `<a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer"><h3>${R.esc(p.name)} <span class="link-arrow" aria-hidden="true">↗</span></h3><p>${R.esc(p.desc)}</p></a>`)
         .join('');
     }
   }
@@ -335,9 +334,8 @@
           (p) => `
           <a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer">
             <span class="meta-line">${R.esc(p.tag)}</span>
-            <h3>${R.esc(p.name)}</h3>
+            <h3>${R.esc(p.name)} <span class="link-arrow" aria-hidden="true">↗</span></h3>
             <p>${R.esc(p.description)}</p>
-            <span class="go">Sign In ↗</span>
           </a>`
         )
         .join('');

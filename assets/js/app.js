@@ -9,7 +9,10 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v2';
+  const VER = '20261209v3';
+
+  const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
 
   const base = document.body.dataset.base || '.';
   const section = document.body.dataset.section || 'home';
@@ -131,25 +134,36 @@
             </a>
 
             <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
-              <div class="nav-dropdown" id="schools-dd">
+              <div class="nav-dropdown" data-dropdown="schools">
                 <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="schools-menu" ${section === 'schools' ? 'aria-current="page"' : ''}>
-                  Schools <span aria-hidden="true">▾</span>
+                  Schools ${CHEVRON_SVG}
                 </button>
                 <div class="nav-menu" id="schools-menu">
-                  <a href="${url('schools/cls.html')}"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5 · 48 Knollwood Rd</span></a>
-                  <a href="${url('schools/bms.html')}"><strong>Bulkeley Middle School</strong><span>Grades 6 – 8 · 45 N. Park Rd</span></a>
-                  <a href="${url('schools/rhs.html')}"><strong>Rhinebeck High School</strong><span>Grades 9 – 12 · 45 N. Park Rd</span></a>
+                  <a href="${url('schools/cls.html')}"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5</span></a>
+                  <a href="${url('schools/bms.html')}"><strong>Bulkeley Middle School</strong><span>Grades 6 – 8</span></a>
+                  <a href="${url('schools/rhs.html')}"><strong>Rhinebeck High School</strong><span>Grades 9 – 12</span></a>
                 </div>
               </div>
               <a class="nav-link" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
-              <a class="nav-link" href="${url('district/index.html')}" ${section === 'district' ? 'aria-current="page"' : ''}>District</a>
-              <a class="nav-link" href="${url('board/index.html')}" ${section === 'board' ? 'aria-current="page"' : ''}>Board</a>
+              <a class="nav-link" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
+              <div class="nav-dropdown" data-dropdown="district">
+                <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="district-menu" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>
+                  District ${CHEVRON_SVG}
+                </button>
+                <div class="nav-menu" id="district-menu">
+                  <a href="${url('district/index.html')}"><strong>Mission &amp; Vision</strong><span>Create. Connect. Contribute.</span></a>
+                  <a href="${url('board/index.html')}"><strong>Board of Education</strong><span>Meetings, Capital Project &amp; Budget</span></a>
+                  <a href="${url('district/departments.html')}"><strong>Departments</strong><span>District Offices &amp; Services</span></a>
+                  <a href="${url('district/directory.html')}"><strong>Directory</strong><span>Leadership &amp; Building Contacts</span></a>
+                  <a href="${url('district/committees.html')}"><strong>Committees &amp; Newsletters</strong><span>CDEP, Wellness &amp; Publications</span></a>
+                  <a href="${url('district/policies.html')}"><strong>Policies &amp; Privacy</strong><span>Safety, Ed Law § 2-d &amp; ADA</span></a>
+                </div>
+              </div>
               <a class="nav-link" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
             </nav>
 
             <div class="header-tools">
-              <a class="tool-link" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
-              <button type="button" class="icon-btn" id="open-search" aria-label="Search site">⌕ Search</button>
+              <button type="button" class="icon-btn" id="open-search" aria-label="Search site">${SEARCH_SVG}<span>Search</span></button>
               <div class="a11y-wrap" id="a11y-wrap">
                 <button type="button" class="icon-btn" id="a11y-toggle" aria-expanded="false" aria-label="Display and accessibility options">Aa</button>
                 <div class="a11y-popover" role="dialog" aria-label="Accessibility display settings">
@@ -178,13 +192,13 @@
             <div class="footer-grid">
               <div>
                 <div class="footer-brand">
-                  <img src="${url('assets/img/hawk-seal.svg')}?v=${VER}" alt="Rhinebeck CSD Hawk Emblem" width="44" height="44" />
                   <strong>Rhinebeck Central School District</strong>
                 </div>
                 <p style="font-size:0.88rem;margin:0 0 8px;">45 N. Park Rd · P.O. Box 351 · Rhinebeck, NY 12572</p>
-                <p style="font-size:0.88rem;margin:0;">
-                  District: <a href="tel:+18458715520" style="color:var(--gold);font-weight:700;">(845) 871-5520</a><br />
-                  CLS: <a href="tel:+18458715570" style="color:#fff;">(845) 871-5570</a> · BMS/RHS: <a href="tel:+18458715500" style="color:#fff;">(845) 871-5500</a>
+                <p style="font-size:0.88rem;margin:0;line-height:1.7;">
+                  District: <a href="tel:+18458715520" style="color:rgba(255,255,255,0.86);">(845) 871-5520</a><br />
+                  CLS: <a href="tel:+18458715570" style="color:rgba(255,255,255,0.86);">(845) 871-5570</a><br />
+                  BMS / RHS: <a href="tel:+18458715500" style="color:rgba(255,255,255,0.86);">(845) 871-5500</a>
                 </p>
               </div>
               <div>
@@ -281,15 +295,24 @@
       })
     );
 
-    const dd = document.getElementById('schools-dd');
+    const dropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
     const a11y = document.getElementById('a11y-wrap');
-    if (dd) {
+    dropdowns.forEach((dd) => {
       const btn = dd.querySelector('button');
+      if (!btn) return;
       btn.addEventListener('click', () => {
-        const o = dd.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(o));
+        const willOpen = !dd.classList.contains('open');
+        dropdowns.forEach((other) => {
+          other.classList.remove('open');
+          const ob = other.querySelector('button');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          dd.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
       });
-    }
+    });
     if (a11y) {
       const btn = document.getElementById('a11y-toggle');
       btn.addEventListener('click', () => {
@@ -298,8 +321,17 @@
       });
     }
     document.addEventListener('click', (e) => {
-      if (dd && !dd.contains(e.target)) { dd.classList.remove('open'); dd.querySelector('button').setAttribute('aria-expanded', 'false'); }
-      if (a11y && !a11y.contains(e.target)) { a11y.classList.remove('open'); document.getElementById('a11y-toggle').setAttribute('aria-expanded', 'false'); }
+      dropdowns.forEach((dd) => {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove('open');
+          const b = dd.querySelector('button');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (a11y && !a11y.contains(e.target)) {
+        a11y.classList.remove('open');
+        document.getElementById('a11y-toggle').setAttribute('aria-expanded', 'false');
+      }
     });
 
     const mob = document.getElementById('mobile-toggle');
@@ -433,31 +465,34 @@
   }
 
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function renderEvents(container, events) {
+  function renderEvents(container, events, opts) {
     if (!container) return;
     if (!events || !events.length) {
       container.innerHTML = `<p class="small">No upcoming events match this filter.</p>`;
       return;
     }
+    const showIcs = !opts || opts.showIcs !== false;
     container.innerHTML = events
       .map((ev, i) => {
         const parts = (ev.date || '2026-12-08').split('-');
         const m = MONTHS[Math.max(0, parseInt(parts[1], 10) - 1)] || 'Dec';
         const d = parts[2] || '08';
         return `
-          <article class="event-row">
+          <article class="event-row${showIcs ? '' : ' no-ics'}">
             <div class="event-date"><span class="m">${m}</span><span class="d">${d}</span></div>
             <div class="event-info">
               <h4>${esc(ev.title)}</h4>
               <p>${esc(ev.school)} · ${esc(ev.displayTime)} · ${esc(ev.location)}</p>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-ics="${i}" aria-label="Download .ics for ${esc(ev.title)}">+ .ics</button>
+            ${showIcs ? `<button type="button" class="btn btn-outline btn-sm" data-ics="${i}" aria-label="Download .ics for ${esc(ev.title)}">+ .ics</button>` : ''}
           </article>`;
       })
       .join('');
-    container.querySelectorAll('[data-ics]').forEach((b) =>
-      b.addEventListener('click', () => downloadICS(events[parseInt(b.dataset.ics, 10)]))
-    );
+    if (showIcs) {
+      container.querySelectorAll('[data-ics]').forEach((b) =>
+        b.addEventListener('click', () => downloadICS(events[parseInt(b.dataset.ics, 10)]))
+      );
+    }
   }
 
   function renderNews(container, items, limit) {

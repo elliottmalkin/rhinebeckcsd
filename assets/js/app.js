@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v11';
+  const VER = '20261209v12';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
@@ -177,10 +177,79 @@
                   <button type="button" class="a11y-chip" style="width:100%;" data-a11y-contrast="toggle">High Contrast Mode</button>
                 </div>
               </div>
-              <button type="button" class="icon-btn mobile-btn" id="mobile-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+              <button type="button" class="icon-btn mobile-btn" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
             </div>
           </div>
+
+          <nav class="mobile-ribbon" id="mobile-ribbon" aria-label="Mobile section navigation">
+            <button type="button" class="ribbon-item" data-ribbon-tray="schools" aria-expanded="false" ${section === 'schools' ? 'aria-current="page"' : ''}>Schools</button>
+            <a class="ribbon-item" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
+            <a class="ribbon-item" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
+            <button type="button" class="ribbon-item" data-ribbon-tray="district" aria-expanded="false" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>District</button>
+            <a class="ribbon-item" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
+          </nav>
+          <div class="mobile-ribbon-tray" id="mobile-ribbon-tray" hidden></div>
         </header>
+
+        <div class="drawer-backdrop" id="mobile-drawer-bg" aria-hidden="true"></div>
+        <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+          <div class="drawer-head">
+            <a class="drawer-brand" href="${url('index.html')}">
+              <img src="${url('assets/img/hawk-seal.svg')}?v=${VER}" alt="" aria-hidden="true" width="32" height="32" />
+              <span>Rhinebeck CSD</span>
+            </a>
+            <button type="button" class="drawer-close" id="mobile-drawer-close" aria-label="Close menu">Close ✕</button>
+          </div>
+
+          <div class="drawer-body">
+            <div class="drawer-group">
+              <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="schools" aria-expanded="${section === 'schools' ? 'true' : 'false'}">
+                <span>Schools</span>
+                ${CHEVRON_SVG}
+              </button>
+              <div class="drawer-sub" id="drawer-acc-schools" ${section === 'schools' ? '' : 'hidden'}>
+                <a href="${url('schools/cls.html')}"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5</span></a>
+                <a href="${url('schools/bms.html')}"><strong>Bulkeley Middle School</strong><span>Grades 6 – 8</span></a>
+                <a href="${url('schools/rhs.html')}"><strong>Rhinebeck High School</strong><span>Grades 9 – 12</span></a>
+              </div>
+            </div>
+
+            <a class="drawer-row" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>
+              <span>Families</span><span class="drawer-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a class="drawer-row" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>
+              <span>Staff</span><span class="drawer-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <div class="drawer-group">
+              <button type="button" class="drawer-row drawer-acc-btn" data-drawer-acc="district" aria-expanded="${section === 'district' || section === 'board' ? 'true' : 'false'}">
+                <span>District</span>
+                ${CHEVRON_SVG}
+              </button>
+              <div class="drawer-sub" id="drawer-acc-district" ${section === 'district' || section === 'board' ? '' : 'hidden'}>
+                <a href="${url('district/index.html')}"><strong>Mission &amp; Vision</strong><span>Create. Connect. Contribute.</span></a>
+                <a href="${url('board/index.html')}"><strong>Board of Education</strong><span>Meetings, Capital Project &amp; Budget</span></a>
+                <a href="${url('district/departments.html')}"><strong>Departments</strong><span>District Offices &amp; Services</span></a>
+                <a href="${url('district/directory.html')}"><strong>Directory</strong><span>Leadership &amp; Building Contacts</span></a>
+                <a href="${url('district/committees.html')}"><strong>Committees &amp; Newsletters</strong><span>CDEP, Wellness &amp; Publications</span></a>
+                <a href="${url('district/policies.html')}"><strong>Policies &amp; Privacy</strong><span>Safety, Ed Law § 2-d &amp; ADA</span></a>
+              </div>
+            </div>
+
+            <a class="drawer-row" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>
+              <span>Community</span><span class="drawer-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="drawer-foot">
+            <div class="drawer-foot-actions">
+              <a class="btn btn-gold btn-sm" href="${url('families/calendar.html')}">School Calendar</a>
+              <a class="btn btn-ghost-light btn-sm" href="${url('families/contact.html')}">Who to Contact</a>
+            </div>
+            <div class="drawer-foot-tel">District Office: <a href="tel:+18458715520">(845) 871-5520</a></div>
+          </div>
+        </aside>
       `;
     }
 
@@ -336,15 +405,111 @@
       }
     });
 
-    const mob = document.getElementById('mobile-toggle');
-    const nav = document.getElementById('primary-nav');
-    if (mob && nav) {
-      mob.addEventListener('click', () => {
-        const o = nav.classList.toggle('open');
-        mob.setAttribute('aria-expanded', String(o));
-        mob.textContent = o ? 'Close' : 'Menu';
+    // Mobile Sticky Ribbon Sub-Trays (Option 1A)
+    const ribbon = document.getElementById('mobile-ribbon');
+    const ribbonTray = document.getElementById('mobile-ribbon-tray');
+    const ribbonTrays = {
+      schools: `
+        <a href="${url('schools/cls.html')}">CLS (Pre-K–5)</a>
+        <a href="${url('schools/bms.html')}">BMS (6–8)</a>
+        <a href="${url('schools/rhs.html')}">RHS (9–12)</a>
+      `,
+      district: `
+        <a href="${url('district/index.html')}">Mission</a>
+        <a href="${url('board/index.html')}">Board of Ed</a>
+        <a href="${url('district/departments.html')}">Departments</a>
+        <a href="${url('district/directory.html')}">Directory</a>
+        <a href="${url('district/committees.html')}">Committees</a>
+        <a href="${url('district/policies.html')}">Policies</a>
+      `
+    };
+    let activeRibbonKey = null;
+    function closeRibbonTray() {
+      if (!ribbonTray) return;
+      ribbonTray.hidden = true;
+      ribbonTray.innerHTML = '';
+      activeRibbonKey = null;
+      document.querySelectorAll('[data-ribbon-tray]').forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        b.classList.remove('tray-open');
       });
     }
+    document.querySelectorAll('[data-ribbon-tray]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.ribbonTray;
+        if (activeRibbonKey === key) {
+          closeRibbonTray();
+          return;
+        }
+        closeRibbonTray();
+        if (ribbonTray && ribbonTrays[key]) {
+          ribbonTray.innerHTML = ribbonTrays[key];
+          ribbonTray.hidden = false;
+          activeRibbonKey = key;
+          btn.setAttribute('aria-expanded', 'true');
+          btn.classList.add('tray-open');
+        }
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (ribbon && ribbonTray && !ribbon.contains(e.target) && !ribbonTray.contains(e.target)) {
+        closeRibbonTray();
+      }
+    });
+
+    // Hybrid 2A x 2B Deep Eggplant Slide-Over Accordion Drawer
+    const mob = document.getElementById('mobile-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const drawerBg = document.getElementById('mobile-drawer-bg');
+    const drawerClose = document.getElementById('mobile-drawer-close');
+
+    function openDrawer() {
+      if (!drawer || !drawerBg) return;
+      closeRibbonTray();
+      drawer.classList.add('open');
+      drawerBg.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      if (mob) mob.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      if (drawerClose) drawerClose.focus();
+    }
+    function closeDrawer() {
+      if (!drawer || !drawerBg) return;
+      drawer.classList.remove('open');
+      drawerBg.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if (mob) {
+        mob.setAttribute('aria-expanded', 'false');
+        mob.focus();
+      }
+      document.body.style.overflow = '';
+    }
+    if (mob) mob.addEventListener('click', openDrawer);
+    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    if (drawerBg) drawerBg.addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('[data-drawer-acc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.drawerAcc;
+        const target = document.getElementById('drawer-acc-' + key);
+        if (!target) return;
+        const willOpen = target.hidden;
+        document.querySelectorAll('[data-drawer-acc]').forEach((other) => {
+          const panel = document.getElementById('drawer-acc-' + other.dataset.drawerAcc);
+          if (panel) panel.hidden = true;
+          other.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          target.hidden = false;
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) closeDrawer();
+    });
 
     // Global Search (Public hierarchy only — zero CMS entries)
     const modal = document.getElementById('search-modal');

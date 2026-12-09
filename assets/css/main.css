@@ -184,7 +184,7 @@ a:hover { color: var(--purple-deep); }
 .brand img { width: 42px; height: 42px; }
 .brand-title {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1.275rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -1234,8 +1234,11 @@ textarea.input { min-height: 100px; resize: vertical; }
 }
 @media (max-width: 560px) {
   .container { padding: 0 16px; }
-  .header-inner { gap: 10px; height: 64px; }
-  .brand-title { font-size: 1.02rem; }
+  .header-inner { gap: 8px; height: 64px; }
+  .brand { gap: 9px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand-title { font-size: 1.145rem; }
+  .header-tools { gap: 6px; }
   .portal-strip-grid { grid-template-columns: 1fr; }
   .grid-4, .footer-grid { grid-template-columns: 1fr; }
   .event-row { grid-template-columns: 58px 1fr; }

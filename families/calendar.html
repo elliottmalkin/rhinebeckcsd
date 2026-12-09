@@ -93,51 +93,13 @@
         </div>
         <div class="event-list" id="cal-events" style="margin-bottom:52px;"></div>
 
-        <!-- 3. RESTYLED LIVE INTERACTIVE GOOGLE CALENDAR -->
-        <div class="section-bar" id="live-calendar">
-          <h2>Live School Calendar</h2>
-          <span class="small">Switch buildings or toggle between Month and Agenda views.</span>
-        </div>
-
-        <div class="cal-embed-card" style="margin-bottom:52px;">
-          <div class="cal-toolbar">
-            <div class="cal-seg" role="group" aria-label="Select school calendar">
-              <button type="button" data-cal-scope="ALL" aria-pressed="true">All Schools</button>
-              <button type="button" data-cal-scope="CLS" aria-pressed="false">CLS (Pre-K–5)</button>
-              <button type="button" data-cal-scope="BMS" aria-pressed="false">BMS (6–8)</button>
-              <button type="button" data-cal-scope="RHS" aria-pressed="false">RHS (9–12)</button>
-            </div>
-            <div class="cal-seg" role="group" aria-label="Select calendar view">
-              <button type="button" data-cal-mode="MONTH" aria-pressed="true">Month</button>
-              <button type="button" data-cal-mode="AGENDA" aria-pressed="false">Agenda</button>
-            </div>
-          </div>
-
-          <div class="cal-legend" id="cal-legend">
-            <span><i class="cal-dot" style="background:#4C2A79;"></i>Chancellor Livingston (CLS)</span>
-            <span><i class="cal-dot" style="background:#1F4E79;"></i>Bulkeley Middle (BMS)</span>
-            <span><i class="cal-dot" style="background:#B38600;"></i>Rhinebeck High (RHS)</span>
-          </div>
-
-          <div class="cal-iframe-wrap">
-            <iframe
-              id="cal-embed-iframe"
-              class="cal-iframe"
-              title="Rhinebeck Central School District Live Google Calendar"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&wkst=1&bgcolor=%23FFFFFF&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&src=c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com&color=%234C2A79&src=c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com&color=%231F4E79&src=c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com&color=%23B38600"
-            ></iframe>
-          </div>
-        </div>
-
-        <!-- 4. SUBSCRIBE IN APPLE CALENDAR, GOOGLE CALENDAR, OUTLOOK & iCal -->
+        <!-- 3. SUBSCRIBE IN APPLE CALENDAR, GOOGLE CALENDAR, OUTLOOK & iCal -->
         <div class="section-bar" id="subscribe">
           <h2>Subscribe in Your Calendar App</h2>
           <span class="small">Auto-updating live feeds for Apple, Google, Outlook, and iCal.</span>
         </div>
 
-        <div class="cal-sub-list">
+        <div class="cal-sub-list" style="margin-bottom:52px;">
           <div class="cal-sub-row">
             <div class="cal-sub-school"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5</span></div>
             <div class="btn-row">
@@ -166,6 +128,44 @@
               <a class="btn btn-outline btn-sm" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2Fc_ttqs6rvb4rhm6sqa6df7kpo8qc%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&name=Rhinebeck%20RHS%20Calendar" target="_blank" rel="noopener noreferrer">Outlook ↗</a>
               <button type="button" class="btn btn-outline btn-sm" data-copy-ical="https://calendar.google.com/calendar/ical/c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com/public/basic.ics">Copy iCal</button>
             </div>
+          </div>
+        </div>
+
+        <!-- 4. RESTYLED LIVE INTERACTIVE GOOGLE CALENDAR -->
+        <div class="section-bar" id="live-calendar">
+          <h2>Live School Calendar</h2>
+          <span class="small">Switch buildings or toggle between Month and Agenda views.</span>
+        </div>
+
+        <div class="cal-embed-card">
+          <div class="cal-toolbar">
+            <div class="cal-seg" role="group" aria-label="Select school calendar">
+              <button type="button" data-cal-scope="ALL" aria-pressed="true">All Schools</button>
+              <button type="button" data-cal-scope="CLS" aria-pressed="false">CLS (Pre-K–5)</button>
+              <button type="button" data-cal-scope="BMS" aria-pressed="false">BMS (6–8)</button>
+              <button type="button" data-cal-scope="RHS" aria-pressed="false">RHS (9–12)</button>
+            </div>
+            <div class="cal-seg" role="group" aria-label="Select calendar view">
+              <button type="button" data-cal-mode="MONTH" aria-pressed="true">Month</button>
+              <button type="button" data-cal-mode="AGENDA" aria-pressed="false">Agenda</button>
+            </div>
+          </div>
+
+          <div class="cal-legend" id="cal-legend">
+            <span><i class="cal-dot" style="background:#4C2A79;"></i>Chancellor Livingston (CLS)</span>
+            <span><i class="cal-dot" style="background:#1F4E79;"></i>Bulkeley Middle (BMS)</span>
+            <span><i class="cal-dot" style="background:#B38600;"></i>Rhinebeck High (RHS)</span>
+          </div>
+
+          <div class="cal-iframe-wrap">
+            <iframe
+              id="cal-embed-iframe"
+              class="cal-iframe"
+              title="Rhinebeck Central School District Live Google Calendar"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&wkst=1&bgcolor=%23FFFFFF&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&src=c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com&color=%234C2A79&src=c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com&color=%231F4E79&src=c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com&color=%23B38600"
+            ></iframe>
           </div>
         </div>
 

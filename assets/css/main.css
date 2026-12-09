@@ -21,6 +21,8 @@
   --ink-3: #646864;
   --white: #FFFFFF;
   --paper: #F9F8F5;
+  --nav-surface: #F2EFF7;
+  --nav-tray: #EAE4F4;
   --line: #E6E3EC;
   --line-strong: #C9C3D4;
 
@@ -39,6 +41,8 @@ html[data-font-size="xlarge"] { font-size: 20px; }
 html[data-contrast="high"] {
   --paper: #FFFFFF;
   --purple-soft: #FFFFFF;
+  --nav-surface: #F2EFF7;
+  --nav-tray: #E6DEF3;
   --ink: #000000;
   --ink-2: #000000;
   --ink-3: #1A1B1A;
@@ -212,7 +216,7 @@ a:hover { color: var(--purple-deep); }
 .tool-link:hover { color: var(--purple); background: var(--purple-soft); }
 
 .icon-btn {
-  background: var(--paper);
+  background: var(--nav-surface);
   color: var(--purple-deep);
   border: 1px solid var(--line-strong);
   border-radius: 5px;
@@ -228,7 +232,7 @@ a:hover { color: var(--purple-deep); }
   justify-content: center;
   gap: 6px;
 }
-.icon-btn:hover { border-color: var(--purple); background: var(--purple-soft); }
+.icon-btn:hover { border-color: var(--purple); background: var(--nav-tray); }
 .search-icon {
   width: 14px;
   height: 14px;
@@ -937,7 +941,7 @@ textarea.input { min-height: 100px; resize: vertical; }
    -------------------------------------------------------------------------- */
 .mobile-ribbon {
   display: block;
-  background: var(--paper);
+  background: var(--nav-surface);
   border-top: 1px solid var(--line);
 }
 .ribbon-inner {
@@ -984,7 +988,7 @@ textarea.input { min-height: 100px; resize: vertical; }
 }
 
 .mobile-ribbon-tray {
-  background: var(--purple-soft);
+  background: var(--nav-tray);
   border-top: 1px solid var(--purple-line);
 }
 .mobile-ribbon-tray[hidden] { display: none; }

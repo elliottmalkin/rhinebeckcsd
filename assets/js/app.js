@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v15';
+  const VER = '20261209v17';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;

@@ -195,32 +195,36 @@ a:hover { color: var(--purple-deep); }
   gap: 6px;
 }
 .nav-link {
-  padding: 8px 12px;
+  padding: 8px 12px 6px;
   font-size: 0.93rem;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: 5px 5px 0 0;
+  border-bottom: 2.5px solid transparent;
   white-space: nowrap;
 }
 .nav-link:hover {
   background: var(--purple-soft);
   color: var(--purple);
 }
-.nav-link[aria-current="page"] {
-  color: var(--purple);
-  background: var(--purple-soft);
-}
 
 .nav-dropdown { position: relative; }
 .nav-dropdown-btn {
   background: none;
   border: none;
+  border-bottom: 2.5px solid transparent;
   font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+.nav-link[aria-current="page"],
+.nav-dropdown-btn[aria-current="page"] {
+  color: var(--purple);
+  border-bottom-color: var(--purple);
+  background: transparent;
 }
 .nav-chevron {
   width: 14px;

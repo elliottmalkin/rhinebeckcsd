@@ -1,28 +1,28 @@
 /* ==========================================================================
-   Rhinebeck Central School District — Public Application Shell
-   Zero-PII Static Architecture | Relative Paths for GitHub Pages (/rhinebeckcsd/)
-   NOTE: Strictly ZERO public links to private CMS/admin backdoor routes.
+   Rhinebeck Central School District — Clean Shared Shell (From Scratch)
+   Single-bar navigation | Zero utility-bar clutter | Zero public CMS links
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
-  const A11Y_FONT_KEY = 'rcsd_a11y_font';
-  const A11Y_CONTRAST_KEY = 'rcsd_a11y_contrast';
+  const FONT_KEY = 'rcsd_a11y_font';
+  const CONTRAST_KEY = 'rcsd_a11y_contrast';
+  const VER = '20261209v2';
 
   const base = document.body.dataset.base || '.';
-  const pageId = document.body.dataset.page || 'home';
+  const section = document.body.dataset.section || 'home';
 
-  function url(relPath) {
-    if (!relPath) return '#';
-    if (/^(https?:|mailto:|tel:|#)/i.test(relPath)) return relPath;
-    const clean = relPath.replace(/^\.?\//, '');
+  function url(rel) {
+    if (!rel) return '#';
+    if (/^(https?:|mailto:|tel:|#)/i.test(rel)) return rel;
+    const clean = rel.replace(/^\.?\//, '');
     return base === '.' ? clean : `${base}/${clean}`;
   }
 
-  function escapeHtml(str) {
-    return String(str == null ? '' : str)
+  function esc(s) {
+    return String(s == null ? '' : s)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -30,101 +30,50 @@
       .replace(/'/g, '&#39;');
   }
 
-  function hasPreviewOverrides() {
+  function hasPreview() {
     return ['alert', 'news', 'events', 'directory'].some(
       (k) => localStorage.getItem(PREVIEW_PREFIX + k) !== null
     );
   }
 
-  function clearPreviewOverrides() {
+  function clearPreview() {
     ['alert', 'news', 'events', 'directory'].forEach((k) =>
       localStorage.removeItem(PREVIEW_PREFIX + k)
     );
   }
 
   async function loadCollection(name) {
-    const override = localStorage.getItem(PREVIEW_PREFIX + name);
-    if (override) {
+    const raw = localStorage.getItem(PREVIEW_PREFIX + name);
+    if (raw) {
       try {
-        return JSON.parse(override);
-      } catch (e) {
-        console.warn('Invalid CMS preview override for', name, e);
-      }
+        return JSON.parse(raw);
+      } catch (e) {}
     }
     const res = await fetch(url(`content/${name}.json`), { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`Failed to load content/${name}.json (${res.status})`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} for content/${name}.json`);
     return res.json();
   }
 
-  /* ------------------------------------------------------------------------
-     Accessibility Preferences (Text Size & High Contrast — localStorage only)
-     ------------------------------------------------------------------------ */
-  function applyA11yPrefs() {
-    const font = localStorage.getItem(A11Y_FONT_KEY) || 'normal';
-    const contrast = localStorage.getItem(A11Y_CONTRAST_KEY) || 'standard';
-    document.documentElement.setAttribute('data-font-size', font);
-    document.documentElement.setAttribute('data-contrast', contrast);
-
-    document.querySelectorAll('[data-a11y-font]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.a11yFont === font));
-    });
-    document.querySelectorAll('[data-a11y-contrast]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(contrast === 'high'));
-    });
+  function applyA11y() {
+    const f = localStorage.getItem(FONT_KEY) || 'normal';
+    const c = localStorage.getItem(CONTRAST_KEY) || 'standard';
+    document.documentElement.setAttribute('data-font-size', f);
+    document.documentElement.setAttribute('data-contrast', c);
+    document.querySelectorAll('[data-a11y-font]').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.a11yFont === f))
+    );
+    document.querySelectorAll('[data-a11y-contrast]').forEach((b) =>
+      b.setAttribute('aria-pressed', String(c === 'high'))
+    );
   }
 
-  function setFontSize(size) {
-    localStorage.setItem(A11Y_FONT_KEY, size);
-    applyA11yPrefs();
+  /* RFC 5545 .ics export */
+  function toICSDate(d, t) {
+    return `${(d || '2026-12-08').replace(/-/g, '')}T${(t || '09:00').replace(/:/g, '').padEnd(4, '0')}00`;
   }
-
-  function toggleHighContrast() {
-    const cur = localStorage.getItem(A11Y_CONTRAST_KEY) || 'standard';
-    localStorage.setItem(A11Y_CONTRAST_KEY, cur === 'high' ? 'standard' : 'high');
-    applyA11yPrefs();
+  function escICS(s) {
+    return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   }
-
-  /* ------------------------------------------------------------------------
-     RFC 5545 .ics Calendar Export
-     ------------------------------------------------------------------------ */
-  function toICSDate(dateStr, timeStr) {
-    const d = (dateStr || '2026-12-08').replace(/-/g, '');
-    const t = (timeStr || '09:00').replace(/:/g, '').padEnd(4, '0') + '00';
-    return `${d}T${t}`;
-  }
-
-  function escapeICS(str) {
-    return String(str || '')
-      .replace(/\\/g, '\\\\')
-      .replace(/;/g, '\\;')
-      .replace(/,/g, '\\,')
-      .replace(/\n/g, '\\n');
-  }
-
-  function buildICS(events) {
-    const lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Rhinebeck Central School District//District Calendar//EN',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
-      'X-WR-CALNAME:Rhinebeck CSD Calendar',
-      'X-WR-TIMEZONE:America/New_York'
-    ];
-    events.forEach((ev) => {
-      lines.push('BEGIN:VEVENT');
-      lines.push(`UID:${escapeICS(ev.id || 'rcsd-' + ev.date)}@rhinebeckcsd.org`);
-      lines.push(`DTSTART;TZID=America/New_York:${toICSDate(ev.date, ev.startTime)}`);
-      lines.push(`DTEND;TZID=America/New_York:${toICSDate(ev.date, ev.endTime)}`);
-      lines.push(`SUMMARY:${escapeICS(ev.title)}`);
-      if (ev.location) lines.push(`LOCATION:${escapeICS(ev.location)}`);
-      if (ev.notes) lines.push(`DESCRIPTION:${escapeICS(ev.notes + ' (' + (ev.school || 'District') + ')')}`);
-      lines.push('END:VEVENT');
-    });
-    lines.push('END:VCALENDAR');
-    return lines.join('\r\n');
-  }
-
   function triggerDownload(filename, content, mime) {
     const blob = new Blob([content], { type: mime });
     const a = document.createElement('a');
@@ -137,128 +86,84 @@
       a.remove();
     }, 100);
   }
-
-  function downloadICS(ev) {
-    const safeName = (ev.id || 'rcsd-event').replace(/[^a-z0-9-_]/gi, '_') + '.ics';
-    triggerDownload(safeName, buildICS([ev]), 'text/calendar;charset=utf-8');
+  function buildICS(events) {
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Rhinebeck Central School District//Calendar//EN',
+      'X-WR-TIMEZONE:America/New_York'
+    ];
+    events.forEach((ev) => {
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:${escICS(ev.id || ev.date)}@rhinebeckcsd.org`,
+        `DTSTART;TZID=America/New_York:${toICSDate(ev.date, ev.startTime)}`,
+        `DTEND;TZID=America/New_York:${toICSDate(ev.date, ev.endTime)}`,
+        `SUMMARY:${escICS(ev.title)}`
+      );
+      if (ev.location) lines.push(`LOCATION:${escICS(ev.location)}`);
+      if (ev.notes) lines.push(`DESCRIPTION:${escICS(ev.notes)}`);
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.join('\r\n');
   }
-
+  function downloadICS(ev) {
+    triggerDownload(`${(ev.id || 'event').replace(/[^a-z0-9-_]/gi, '_')}.ics`, buildICS([ev]), 'text/calendar;charset=utf-8');
+  }
   function downloadAllICS(events, filename) {
     triggerDownload(filename || 'rhinebeck-csd-calendar.ics', buildICS(events), 'text/calendar;charset=utf-8');
   }
 
-  /* ------------------------------------------------------------------------
-     Accessible Progressive-Disclosure Tabs Helper
-     ------------------------------------------------------------------------ */
-  function wireTabs(root) {
-    const scope = root || document;
-    scope.querySelectorAll('[data-tab-group]').forEach((group) => {
-      const buttons = Array.from(group.querySelectorAll('[role="tab"]'));
-      const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
-
-      function activate(targetId) {
-        buttons.forEach((b) => {
-          const active = b.dataset.tabTarget === targetId;
-          b.setAttribute('aria-selected', String(active));
-        });
-        panels.forEach((p) => {
-          p.hidden = p.id !== targetId;
-        });
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => activate(btn.dataset.tabTarget));
-      });
-
-      // Allow URL hash to activate a matching tab (e.g. #prek, #bell-schedule)
-      const hash = window.location.hash.replace('#', '');
-      if (hash && panels.some((p) => p.id === hash)) {
-        activate(hash);
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Render Public Header, Utility Bar, Alert Banner & Footer (ZERO CMS LINKS)
-     ------------------------------------------------------------------------ */
   function renderShell() {
-    const isSchoolPage = pageId.startsWith('school-');
-
     const headerMount = document.getElementById('site-header-mount');
     if (headerMount) {
       headerMount.innerHTML = `
         <a class="skip-link" href="#main-content">Skip to main content</a>
-
-        <div id="preview-bar-mount"></div>
-        <div id="alert-banner-mount" role="region" aria-label="District announcements"></div>
-
-        <div class="utility-bar">
-          <div class="container utility-inner">
-            <div class="utility-schools" aria-label="District quick contact and shortcuts">
-              <a href="tel:+18458715520">(845) 871-5520</a>
-              <span aria-hidden="true" style="opacity:0.4;">·</span>
-              <a href="${url('families.html#calendar')}">Calendar</a>
-              <span aria-hidden="true" style="opacity:0.4;">·</span>
-              <a href="${url('staff.html#directory')}">Directory</a>
-              <span aria-hidden="true" style="opacity:0.4;">·</span>
-              <a href="${url('families.html#contact-router')}">Who Do I Contact?</a>
-            </div>
-            <div class="utility-controls" role="group" aria-label="Accessibility display controls">
-              <span class="sr-only">Text Size</span>
-              <button type="button" class="a11y-btn" data-a11y-font="normal" aria-label="Standard text size">A</button>
-              <button type="button" class="a11y-btn" data-a11y-font="large" aria-label="Large text size">A+</button>
-              <button type="button" class="a11y-btn" data-a11y-font="xlarge" aria-label="Extra large text size">A++</button>
-              <button type="button" class="a11y-btn" data-a11y-contrast="toggle" aria-pressed="false">High Contrast</button>
-            </div>
-          </div>
-        </div>
+        <div id="preview-mount"></div>
+        <div id="alert-mount" role="region" aria-label="District announcements"></div>
 
         <header class="site-header">
           <div class="container header-inner">
-            <a class="brand-link" href="${url('index.html')}" aria-label="Rhinebeck Central School District Home">
-              <img class="brand-seal" src="${url('assets/img/hawk-seal.svg')}?v=20261209" alt="Rhinebeck Central School District Hawk Emblem" width="52" height="52" />
-              <span class="brand-text">
-                <span class="brand-name">Rhinebeck Central School District</span>
-                <span class="brand-sub">Rhinebeck, New York</span>
-              </span>
+            <a class="brand" href="${url('index.html')}" aria-label="Rhinebeck Central School District Home">
+              <img src="${url('assets/img/hawk-seal.svg')}?v=${VER}" alt="Rhinebeck CSD Hawk Emblem" width="42" height="42" />
+              <span class="brand-title">Rhinebeck CSD</span>
             </a>
 
             <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
-              <a class="nav-link" href="${url('district.html')}" ${pageId === 'district' ? 'aria-current="page"' : ''}>District</a>
-
-              <div class="nav-dropdown" id="schools-dropdown">
-                <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="schools-menu" ${isSchoolPage ? 'aria-current="page"' : ''}>
+              <div class="nav-dropdown" id="schools-dd">
+                <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="schools-menu" ${section === 'schools' ? 'aria-current="page"' : ''}>
                   Schools <span aria-hidden="true">▾</span>
                 </button>
-                <div class="nav-dropdown-menu" id="schools-menu">
-                  <a href="${url('schools/cls.html')}">
-                    <strong>Chancellor Livingston Elementary</strong>
-                    <span>Pre-K – Grade 5 · 48 Knollwood Rd</span>
-                  </a>
-                  <a href="${url('schools/bms.html')}">
-                    <strong>Bulkeley Middle School</strong>
-                    <span>Grades 6 – 8 · 45 N. Park Rd</span>
-                  </a>
-                  <a href="${url('schools/rhs.html')}">
-                    <strong>Rhinebeck High School</strong>
-                    <span>Grades 9 – 12 · 45 N. Park Rd</span>
-                  </a>
+                <div class="nav-menu" id="schools-menu">
+                  <a href="${url('schools/cls.html')}"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5 · 48 Knollwood Rd</span></a>
+                  <a href="${url('schools/bms.html')}"><strong>Bulkeley Middle School</strong><span>Grades 6 – 8 · 45 N. Park Rd</span></a>
+                  <a href="${url('schools/rhs.html')}"><strong>Rhinebeck High School</strong><span>Grades 9 – 12 · 45 N. Park Rd</span></a>
                 </div>
               </div>
-
-              <a class="nav-link" href="${url('families.html')}" ${pageId === 'families' ? 'aria-current="page"' : ''}>Families</a>
-              <a class="nav-link" href="${url('board.html')}" ${pageId === 'board' ? 'aria-current="page"' : ''}>Board</a>
-              <a class="nav-link" href="${url('community.html')}" ${pageId === 'community' ? 'aria-current="page"' : ''}>Community</a>
-              <a class="nav-link" href="${url('staff.html')}" ${pageId === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
+              <a class="nav-link" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
+              <a class="nav-link" href="${url('district/index.html')}" ${section === 'district' ? 'aria-current="page"' : ''}>District</a>
+              <a class="nav-link" href="${url('board/index.html')}" ${section === 'board' ? 'aria-current="page"' : ''}>Board</a>
+              <a class="nav-link" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
             </nav>
 
-            <div class="header-actions">
-              <button type="button" class="search-trigger" id="open-search-btn" aria-label="Open site search">
-                <span aria-hidden="true">⌕</span> Search
-              </button>
-              <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav">
-                Menu
-              </button>
+            <div class="header-tools">
+              <a class="tool-link" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
+              <button type="button" class="icon-btn" id="open-search" aria-label="Search site">⌕ Search</button>
+              <div class="a11y-wrap" id="a11y-wrap">
+                <button type="button" class="icon-btn" id="a11y-toggle" aria-expanded="false" aria-label="Display and accessibility options">Aa</button>
+                <div class="a11y-popover" role="dialog" aria-label="Accessibility display settings">
+                  <p class="a11y-popover-title">Text Size</p>
+                  <div class="a11y-btn-row">
+                    <button type="button" class="a11y-chip" data-a11y-font="normal">A</button>
+                    <button type="button" class="a11y-chip" data-a11y-font="large">A+</button>
+                    <button type="button" class="a11y-chip" data-a11y-font="xlarge">A++</button>
+                  </div>
+                  <p class="a11y-popover-title">Contrast</p>
+                  <button type="button" class="a11y-chip" style="width:100%;" data-a11y-contrast="toggle">High Contrast Mode</button>
+                </div>
+              </div>
+              <button type="button" class="icon-btn mobile-btn" id="mobile-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
             </div>
           </div>
         </header>
@@ -273,234 +178,205 @@
             <div class="footer-grid">
               <div>
                 <div class="footer-brand">
-                  <img src="${url('assets/img/hawk-seal.svg')}?v=20261209" alt="Rhinebeck Central School District Hawk Emblem" width="52" height="52" />
-                  <div class="footer-brand-title">Rhinebeck Central School District</div>
+                  <img src="${url('assets/img/hawk-seal.svg')}?v=${VER}" alt="Rhinebeck CSD Hawk Emblem" width="44" height="44" />
+                  <strong>Rhinebeck Central School District</strong>
                 </div>
-                <p style="font-size:0.9rem;margin:0 0 10px;">
-                  45 N. Park Rd · P.O. Box 351<br />
-                  Rhinebeck, NY 12572
-                </p>
-                <p style="font-size:0.9rem;margin:0;">
-                  District: <a href="tel:+18458715520" style="color:var(--gold-hawk);font-weight:700;">(845) 871-5520</a><br />
+                <p style="font-size:0.88rem;margin:0 0 8px;">45 N. Park Rd · P.O. Box 351 · Rhinebeck, NY 12572</p>
+                <p style="font-size:0.88rem;margin:0;">
+                  District: <a href="tel:+18458715520" style="color:var(--gold);font-weight:700;">(845) 871-5520</a><br />
                   CLS: <a href="tel:+18458715570" style="color:#fff;">(845) 871-5570</a> · BMS/RHS: <a href="tel:+18458715500" style="color:#fff;">(845) 871-5500</a>
                 </p>
               </div>
-
               <div>
                 <h3>Schools</h3>
                 <ul class="footer-links">
                   <li><a href="${url('schools/cls.html')}">Chancellor Livingston (Pre-K–5)</a></li>
+                  <li><a href="${url('schools/cls-prek.html')}">Universal Pre-K Program</a></li>
                   <li><a href="${url('schools/bms.html')}">Bulkeley Middle (6–8)</a></li>
                   <li><a href="${url('schools/rhs.html')}">Rhinebeck High (9–12)</a></li>
                   <li><a href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">Hawks Athletics ↗</a></li>
                 </ul>
               </div>
-
               <div>
-                <h3>District &amp; Board</h3>
+                <h3>Families &amp; Staff</h3>
                 <ul class="footer-links">
-                  <li><a href="${url('district.html')}">Departments &amp; Registration</a></li>
-                  <li><a href="${url('district.html#newsletters')}">Quarterly Newsletters</a></li>
-                  <li><a href="${url('board.html')}">Board of Education</a></li>
-                  <li><a href="${url('board.html#capital-project')}">2026 Capital Project &amp; Budget</a></li>
+                  <li><a href="${url('families/index.html')}">Parent &amp; Student Portals</a></li>
+                  <li><a href="${url('families/calendar.html')}">District Calendar (.ics)</a></li>
+                  <li><a href="${url('families/registration.html')}">Registration, Buses &amp; Meals</a></li>
+                  <li><a href="${url('families/contact.html')}">Who Do I Contact?</a></li>
+                  <li><a href="${url('staff/index.html')}">Staff Portals</a></li>
                 </ul>
               </div>
-
               <div>
-                <h3>Families &amp; Public</h3>
+                <h3>District &amp; Public</h3>
                 <ul class="footer-links">
-                  <li><a href="${url('families.html')}">Portals &amp; Calendar</a></li>
-                  <li><a href="${url('community.html#foil-builder')}">NY FOIL Requests</a></li>
-                  <li><a href="${url('community.html#civic-services')}">School Taxes &amp; Water Testing</a></li>
-                  <li><a href="${url('compliance.html')}">Policies, Ed Law § 2-d &amp; ADA</a></li>
+                  <li><a href="${url('district/departments.html')}">Departments &amp; Directory</a></li>
+                  <li><a href="${url('board/index.html')}">Board, Capital Project &amp; Budget</a></li>
+                  <li><a href="${url('community/taxes-water.html')}">School Taxes &amp; Water Testing</a></li>
+                  <li><a href="${url('community/foil.html')}">NY FOIL Requests</a></li>
+                  <li><a href="${url('district/policies.html')}">Policies, Ed Law § 2-d &amp; ADA</a></li>
                 </ul>
               </div>
             </div>
-
             <div class="footer-bottom">
-              <div>© 2026 Rhinebeck Central School District · NY Education Law § 2-d &amp; WCAG 2.2 AA Compliant</div>
-              <div>
-                <a href="${url('families.html#contact-router')}">Who Do I Contact?</a> ·
-                <a href="${url('staff.html')}">Staff Directory</a>
-              </div>
+              <span>© 2026 Rhinebeck Central School District · NY Education Law § 2-d &amp; WCAG 2.2 AA</span>
+              <span><a href="${url('district/directory.html')}">Directory</a> · <a href="${url('district/policies.html')}">Accessibility &amp; Privacy</a></span>
             </div>
           </div>
         </footer>
 
-        <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
-          <div class="modal-dialog">
-            <div class="modal-header">
-              <h2 id="search-modal-title">Search Rhinebeck CSD</h2>
-              <button type="button" class="modal-close" id="close-search-btn" aria-label="Close search">Close (Esc)</button>
+        <div class="modal-bg" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title">
+          <div class="modal-card">
+            <div class="modal-head">
+              <h2 id="search-title">Search Rhinebeck CSD</h2>
+              <button type="button" class="modal-close" id="close-search">Close (Esc)</button>
             </div>
             <div class="modal-body">
-              <label for="global-search-input" class="sr-only">Search pages, departments, policies, schools, news, events, and directory</label>
-              <input type="search" id="global-search-input" class="form-control" placeholder="Try: Pre-K, Transportation, Bell Schedule, FOIL, Water Test, Safety Plan, Greg Arent..." autocomplete="off" />
-              <div id="global-search-status" style="font-size:0.82rem;color:var(--ink-muted);margin-top:8px;">Search across every district department, policy, school resource, calendar event, portal, and directory contact.</div>
-              <ul class="search-result-list" id="global-search-results"></ul>
+              <label for="search-input" class="sr-only">Search site</label>
+              <input type="search" id="search-input" class="input" placeholder="Search schools, Pre-K, bell schedules, policies, FOIL, taxes, staff..." autocomplete="off" />
+              <div id="search-status" class="small" style="margin-top:8px;">Search every subpage, department, policy, portal, event, and directory contact.</div>
+              <ul class="search-list" id="search-results"></ul>
             </div>
           </div>
         </div>
       `;
     }
 
-    wireHeaderControls();
-    wireTabs(document);
-    renderPreviewBar();
-    renderAlertBanner();
-    applyA11yPrefs();
+    wireUI();
+    renderPreview();
+    renderAlert();
+    applyA11y();
   }
 
-  // Only appears if an authorized editor explicitly activated a local browser preview in the private admin console
-  function renderPreviewBar() {
-    const mount = document.getElementById('preview-bar-mount');
-    if (!mount) return;
-    if (!hasPreviewOverrides()) {
-      mount.innerHTML = '';
-      return;
-    }
-    mount.innerHTML = `
-      <div class="preview-mode-bar" role="status">
-        <div class="container">
-          <span>Local Draft Preview Active — showing unsaved browser edits.</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="reset-preview-global">Exit Preview</button>
-          </div>
-        </div>
-      </div>
-    `;
-    const resetBtn = document.getElementById('reset-preview-global');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        clearPreviewOverrides();
-        window.location.reload();
-      });
-    }
+  function renderPreview() {
+    const m = document.getElementById('preview-mount');
+    if (!m || !hasPreview()) return;
+    m.innerHTML = `<div class="preview-strip"><div class="container"><span>Local Draft Preview Active</span><button type="button" id="exit-preview">Exit Preview</button></div></div>`;
+    document.getElementById('exit-preview').addEventListener('click', () => {
+      clearPreview();
+      window.location.reload();
+    });
   }
 
-  async function renderAlertBanner() {
-    const mount = document.getElementById('alert-banner-mount');
-    if (!mount) return;
+  async function renderAlert() {
+    const m = document.getElementById('alert-mount');
+    if (!m) return;
     try {
-      const alertData = await loadCollection('alert');
-      if (!alertData || !alertData.active) {
-        mount.innerHTML = '';
-        return;
-      }
-      const sev = alertData.severity || 'info';
-      const badgeLabel =
-        sev === 'emergency' ? 'District Alert' : sev === 'delay' ? 'Schedule Update' : 'Notice';
-      const linkHtml =
-        alertData.linkText && alertData.linkUrl
-          ? `<a href="${url(alertData.linkUrl)}">${escapeHtml(alertData.linkText)}</a>`
-          : '';
-      mount.innerHTML = `
-        <div class="district-alert" data-severity="${escapeHtml(sev)}" role="alert">
-          <div class="container district-alert-inner">
-            <div class="district-alert-body">
-              <span class="district-alert-tag">${badgeLabel}</span>
-              <strong>${escapeHtml(alertData.title)}:</strong>
-              <span>${escapeHtml(alertData.message)}</span>
-            </div>
-            ${linkHtml}
-          </div>
-        </div>
-      `;
-    } catch (e) {
-      console.warn('Alert banner skipped:', e);
-    }
+      const a = await loadCollection('alert');
+      if (!a || !a.active) { m.innerHTML = ''; return; }
+      const link = a.linkText && a.linkUrl ? `<a href="${url(a.linkUrl)}">${esc(a.linkText)} →</a>` : '';
+      m.innerHTML = `<div class="alert-bar" data-severity="${esc(a.severity || 'info')}" role="alert"><div class="container"><div><strong>${esc(a.title)}:</strong> ${esc(a.message)}</div>${link}</div></div>`;
+    } catch (e) {}
   }
 
-  function wireHeaderControls() {
-    document.querySelectorAll('[data-a11y-font]').forEach((btn) => {
-      btn.addEventListener('click', () => setFontSize(btn.dataset.a11yFont));
-    });
-    document.querySelectorAll('[data-a11y-contrast]').forEach((btn) => {
-      btn.addEventListener('click', toggleHighContrast);
-    });
+  function wireUI() {
+    document.querySelectorAll('[data-a11y-font]').forEach((b) =>
+      b.addEventListener('click', () => { localStorage.setItem(FONT_KEY, b.dataset.a11yFont); applyA11y(); })
+    );
+    document.querySelectorAll('[data-a11y-contrast]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const cur = localStorage.getItem(CONTRAST_KEY) || 'standard';
+        localStorage.setItem(CONTRAST_KEY, cur === 'high' ? 'standard' : 'high');
+        applyA11y();
+      })
+    );
 
-    const dd = document.getElementById('schools-dropdown');
+    const dd = document.getElementById('schools-dd');
+    const a11y = document.getElementById('a11y-wrap');
     if (dd) {
-      const btn = dd.querySelector('.nav-dropdown-btn');
+      const btn = dd.querySelector('button');
       btn.addEventListener('click', () => {
-        const open = dd.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(open));
-      });
-      document.addEventListener('click', (e) => {
-        if (!dd.contains(e.target)) {
-          dd.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-        }
+        const o = dd.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(o));
       });
     }
+    if (a11y) {
+      const btn = document.getElementById('a11y-toggle');
+      btn.addEventListener('click', () => {
+        const o = a11y.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(o));
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (dd && !dd.contains(e.target)) { dd.classList.remove('open'); dd.querySelector('button').setAttribute('aria-expanded', 'false'); }
+      if (a11y && !a11y.contains(e.target)) { a11y.classList.remove('open'); document.getElementById('a11y-toggle').setAttribute('aria-expanded', 'false'); }
+    });
 
-    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mob = document.getElementById('mobile-toggle');
     const nav = document.getElementById('primary-nav');
-    if (mobileBtn && nav) {
-      mobileBtn.addEventListener('click', () => {
-        const open = nav.classList.toggle('open');
-        mobileBtn.setAttribute('aria-expanded', String(open));
-        mobileBtn.textContent = open ? 'Close' : 'Menu';
+    if (mob && nav) {
+      mob.addEventListener('click', () => {
+        const o = nav.classList.toggle('open');
+        mob.setAttribute('aria-expanded', String(o));
+        mob.textContent = o ? 'Close' : 'Menu';
       });
     }
 
-    // Global Search Modal (Public content only — ZERO CMS/admin entries)
+    // Global Search (Public hierarchy only — zero CMS entries)
     const modal = document.getElementById('search-modal');
-    const openBtn = document.getElementById('open-search-btn');
-    const closeBtn = document.getElementById('close-search-btn');
-    const input = document.getElementById('global-search-input');
+    const openBtn = document.getElementById('open-search');
+    const closeBtn = document.getElementById('close-search');
+    const input = document.getElementById('search-input');
 
-    let searchIndexPromise = null;
-    function buildSearchIndex() {
-      if (searchIndexPromise) return searchIndexPromise;
-      searchIndexPromise = (async () => {
-        const staticPages = [
-          { title: 'District Home', type: 'Page', desc: 'Schools, What’s New, Upcoming Calendar, 2026–27 Goals', href: url('index.html') },
-          { title: 'District & Departments', type: 'Page', desc: 'Mission, Vision, Registration, Transportation, Food Services, Technology, Special Ed, ENL, HR, CDEP, Quarterly Newsletters', href: url('district.html') },
-          { title: 'Chancellor Livingston Elementary School (Pre-K – 5)', type: 'School', desc: '48 Knollwood Rd, Principal Brett King, Universal Pre-K Lottery, Health Office, Library, Curriculum Guides', href: url('schools/cls.html') },
-          { title: 'Bulkeley Middle School (Grades 6 – 8)', type: 'School', desc: '45 N. Park Rd, Principal John Kemnitzer, Bridges Newsletter, Supply Lists, Clubs, Attendance Note', href: url('schools/bms.html') },
-          { title: 'Rhinebeck High School (Grades 9 – 12)', type: 'School', desc: '45 N. Park Rd, Principal Dr. Edwin Davenport, Bell Schedules, Course Catalog, Guidance, Athletics, SAAC, Rhinebeck Reality', href: url('schools/rhs.html') },
-          { title: 'Families Hub & Who Do I Contact? Router', type: 'Page', desc: 'SchoolTool, Canvas, MySchoolBucks, Calendar .ics, Summer Mailing, Lunch Menus, SchoolMessenger App, Contact Router', href: url('families.html') },
-          { title: 'Board of Education, 2026 Capital Project & Budget', type: 'Page', desc: 'BOE Members, 2nd & 4th Tuesday meetings, Oct 2026 Capital Project results, May 2026 Budget, Committees, Prospective Members', href: url('board.html') },
-          { title: 'Community Hub & NY FOIL Request Builder', type: 'Page', desc: 'Welcome to Rhinebeck, FOIL Officer Whitney Druker, Info-Tax Online School Taxes, Water Test Results, PTSO, RSF, Alumni', href: url('community.html') },
-          { title: 'Staff & Faculty Hub', type: 'Page', desc: 'ClassLink, SchoolTool, Microsoft 365 Email, NWEA, MyLearningPlan, Frontline AESOP, MySchoolBuilding, Administration Directory', href: url('staff.html') },
-          { title: 'Policies, Ed Law § 2-d & ADA Compliance', type: 'Page', desc: 'Code of Conduct, Safety Plan, Electronic Device Policy, Parents Bill of Rights, FERPA, DASA, Title IX, ESSA, Annual Notifications', href: url('compliance.html') }
+    let idxPromise = null;
+    function getIndex() {
+      if (idxPromise) return idxPromise;
+      idxPromise = (async () => {
+        const pages = [
+          { title: 'Chancellor Livingston Elementary (Pre-K – 5)', type: 'School', desc: '48 Knollwood Rd, Principal Brett King, contacts, calendar', href: url('schools/cls.html') },
+          { title: 'Universal Pre-K Program & May Lottery', type: 'CLS', desc: 'Full-day 180-day Pre-K at CLS, max 18 students, lottery details', href: url('schools/cls-prek.html') },
+          { title: 'CLS Health Office, Forms & K–5 Curriculum', type: 'CLS', desc: 'Nurses Colleen Bouyea-Essency & Sue Hart, NYS physicals, immunizations, CLS Library', href: url('schools/cls-health.html') },
+          { title: 'Bulkeley Middle School (Grades 6 – 8)', type: 'School', desc: '45 N. Park Rd, Principal John Kemnitzer, Attendance Note, calendar', href: url('schools/bms.html') },
+          { title: 'BMS Bridges Newsletter, Supply Lists & Clubs', type: 'BMS', desc: '2026–27 Grade 6–8 supplies, summer reading, Drama, Environmental & Activity Catalog', href: url('schools/bms-student-life.html') },
+          { title: 'Rhinebeck High School & Bell Schedules', type: 'School', desc: '45 N. Park Rd, Principal Dr. Edwin Davenport, Regular & 2-Hour Delay blocks, Attendance Note', href: url('schools/rhs.html') },
+          { title: 'RHS Guidance, Course Catalog, Rhinebeck Reality & SAAC', type: 'RHS', desc: 'Program of Studies, Naviance, Junior Year Blueprint, Scholarships, AP, Hawks Athletics', href: url('schools/rhs-guidance.html') },
+          { title: 'Families: Parent & Student Portals', type: 'Families', desc: 'SchoolTool, Canvas, ClassLink, MySchoolBucks, Naviance, Athletics, Peachjar', href: url('families/index.html') },
+          { title: 'District & School Calendar (.ics)', type: 'Families', desc: 'Filterable calendar with .ics export + District, CLS, BMS, RHS Google Calendars', href: url('families/calendar.html') },
+          { title: 'Who Do I Contact? Communication Router', type: 'Families', desc: 'Step-by-step escalation guide and main school & bus phone numbers', href: url('families/contact.html') },
+          { title: 'Registration, Transportation & Meals', type: 'Families', desc: 'Online Pre-Registration, Coverage Map, First Student buses, Lunch Menus', href: url('families/registration.html') },
+          { title: 'Parent Guides, Summer Mailing & Forms', type: 'Families', desc: '2026–27 Summer Mailing, SchoolMessenger App, Canvas Guide, District Forms', href: url('families/guides.html') },
+          { title: 'District Mission & Vision', type: 'District', desc: 'Create. Connect. Contribute. verbatim mission & vision statements', href: url('district/index.html') },
+          { title: 'District Departments', type: 'District', desc: 'Curriculum, Special Ed, ENL, Technology, Facilities, HR, Speech, Performing Arts', href: url('district/departments.html') },
+          { title: 'Administration & Staff Directory', type: 'District', desc: 'Searchable central & building leadership + CLS/BMS/RHS teacher directories', href: url('district/directory.html') },
+          { title: 'Committees & Quarterly Newsletters', type: 'District', desc: 'CDEP (3 teams), Wellness, Arts in Education, Strategic Plan, Newsletter PDFs', href: url('district/committees.html') },
+          { title: 'Policies, NY Ed Law § 2-d & ADA Compliance', type: 'District', desc: 'Safety Plan, Code of Conduct, Electronic Devices, Parents Bill of Rights, FERPA, DASA, Title IX', href: url('district/policies.html') },
+          { title: 'Board of Education & Meeting Schedule', type: 'Board', desc: '2026–27 Trustees, 2nd & 4th Tuesdays 7 PM, BoardDocs, Livestream', href: url('board/index.html') },
+          { title: '2026–2027 District Goals & Board Committees', type: 'Board', desc: 'Attendance, Responsible Tech/AI, Sustainable Excellence, Prospective Board Members', href: url('board/goals.html') },
+          { title: '2026 Capital Project Official Results', type: 'Board', desc: 'Oct. 20 vote tallies (Prop 1: 82.34%, Prop 2: 76.19%), scope, FAQs, Tax Calculator', href: url('board/capital-project.html') },
+          { title: '2026–2027 School Budget & Archive', type: 'Board', desc: 'May 2026 budget vote (379–85, 81.68%), trustee election, BudgetInfo@', href: url('board/budget.html') },
+          { title: 'Community & District Partners', type: 'Community', desc: 'Welcome to Rhinebeck, PTSO, Rhinebeck Science Foundation, Alumni, BOCES, Peachjar', href: url('community/index.html') },
+          { title: 'School Taxes (Info-Tax Online) & Water Testing', type: 'Community', desc: 'Pay school taxes online, legal notice, 2024 RHS/BMS & CLS water test PDFs', href: url('community/taxes-water.html') },
+          { title: 'NY FOIL Request & Appeal Letter Builder', type: 'Community', desc: 'Records Access Officer Whitney Druker; Appeals Officer Albert Cousins IV', href: url('community/foil.html') },
+          { title: 'Staff & Faculty Portals', type: 'Staff', desc: 'ClassLink, SchoolTool, Canvas, Microsoft 365 Email, NWEA, MyLearningPlan, Frontline AESOP', href: url('staff/index.html') }
         ];
 
-        const [news, events, dir, portals, board, res] = await Promise.all([
+        const [news, events, dir, board, res] = await Promise.all([
           loadCollection('news').catch(() => ({ items: [] })),
           loadCollection('events').catch(() => ({ items: [] })),
           loadCollection('directory').catch(() => ({ administration: [] })),
-          loadCollection('portals').catch(() => ({ families: [], staff: [] })),
           loadCollection('board').catch(() => ({ members: [] })),
-          loadCollection('resources').catch(() => ({ departments: [], policies: [], newsletters: [], familyGuides: [] }))
+          loadCollection('resources').catch(() => ({ departments: [], policies: [] }))
         ]);
 
         return [
-          ...staticPages,
-          ...(res.departments || []).map((dept) => ({
-            title: dept.name,
-            type: `Department`,
-            desc: `${dept.lead} — ${dept.summary}`,
-            href: url('district.html#departments')
-          })),
-          ...(res.policies || []).map((pol) => ({
-            title: pol.title,
-            type: `Policy · ${pol.category}`,
-            desc: pol.summary,
-            href: url('compliance.html#policy-library')
-          })),
+          ...pages,
           ...(dir.administration || []).map((d) => ({
             title: `${d.name} — ${d.role}`,
             type: 'Directory',
             desc: `${d.department} · ${d.email} · ${d.phone}`,
-            href: url('staff.html#directory')
+            href: url('district/directory.html')
+          })),
+          ...(res.policies || []).map((p) => ({
+            title: p.title,
+            type: `Policy`,
+            desc: p.summary,
+            href: url('district/policies.html')
           })),
           ...(board.members || []).map((m) => ({
             title: `${m.name} (${m.title})`,
-            type: 'Board of Education',
-            desc: `${m.email ? m.email + ' · ' : ''}Term ends ${m.termEnds}`,
-            href: url('board.html#members')
+            type: 'Board',
+            desc: `Term ends ${m.termEnds}`,
+            href: url('board/index.html#members')
           })),
           ...(news.items || []).map((n) => ({
             title: n.title,
@@ -512,178 +388,94 @@
             title: `${e.title} (${e.date})`,
             type: `Event · ${e.school}`,
             desc: `${e.displayTime} — ${e.location}`,
-            href: url('families.html#calendar')
-          })),
-          ...(portals.families || []).map((p) => ({
-            title: p.name,
-            type: 'Family Portal',
-            desc: p.description,
-            href: p.url,
-            external: true
-          })),
-          ...(portals.staff || []).map((p) => ({
-            title: p.name,
-            type: 'Staff Portal',
-            desc: p.description,
-            href: p.url,
-            external: true
+            href: url('families/calendar.html')
           }))
         ];
       })();
-      return searchIndexPromise;
+      return idxPromise;
+    }
+
+    async function runSearch(q) {
+      const list = document.getElementById('search-results');
+      const st = document.getElementById('search-status');
+      if (!list || !st) return;
+      const items = await getIndex();
+      const term = q.trim().toLowerCase();
+      const hits = term
+        ? items.filter((x) => (x.title + ' ' + x.type + ' ' + x.desc).toLowerCase().includes(term))
+        : items.slice(0, 8);
+      st.textContent = term ? `${hits.length} result${hits.length === 1 ? '' : 's'} for “${q.trim()}”` : 'Key destinations:';
+      list.innerHTML = hits.length
+        ? hits.slice(0, 12).map((h) => `<li><a href="${esc(h.href)}"><strong>${esc(h.title)}</strong><span>${esc(h.type)} · ${esc(h.desc)}</span></a></li>`).join('')
+        : `<li class="small" style="padding:10px;">No matching pages or records found.</li>`;
     }
 
     function openSearch() {
       if (!modal) return;
       modal.classList.add('open');
-      if (input) {
-        input.value = '';
-        input.focus();
-      }
-      renderSearchResults('');
+      if (input) { input.value = ''; input.focus(); }
+      runSearch('');
     }
-
     function closeSearch() {
       if (!modal) return;
       modal.classList.remove('open');
       if (openBtn) openBtn.focus();
     }
 
-    async function renderSearchResults(query) {
-      const list = document.getElementById('global-search-results');
-      const status = document.getElementById('global-search-status');
-      if (!list || !status) return;
-      const idx = await buildSearchIndex();
-      const q = query.trim().toLowerCase();
-      const matches = q
-        ? idx.filter((item) =>
-            (item.title + ' ' + item.type + ' ' + item.desc).toLowerCase().includes(q)
-          )
-        : idx.slice(0, 7);
-
-      status.textContent = q
-        ? `${matches.length} result${matches.length === 1 ? '' : 's'} for “${query.trim()}”`
-        : 'Popular district destinations:';
-
-      if (!matches.length) {
-        list.innerHTML = `<li style="padding:14px;color:var(--ink-muted);">No matching district records found. Try “Pre-K”, “Transportation”, “FOIL”, “Water Test”, “Bell Schedule”, or “Safety Plan”.</li>`;
-        return;
-      }
-
-      list.innerHTML = matches
-        .slice(0, 12)
-        .map(
-          (m) => `
-          <li class="search-result-item">
-            <a href="${escapeHtml(m.href)}" ${m.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-              <strong>${escapeHtml(m.title)} ${m.external ? '↗' : ''}</strong>
-              <span>[${escapeHtml(m.type)}] ${escapeHtml(m.desc)}</span>
-            </a>
-          </li>`
-        )
-        .join('');
-    }
-
     if (openBtn) openBtn.addEventListener('click', openSearch);
     if (closeBtn) closeBtn.addEventListener('click', closeSearch);
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeSearch();
-      });
-    }
-    if (input) {
-      input.addEventListener('input', (e) => renderSearchResults(e.target.value));
-    }
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+    if (input) input.addEventListener('input', (e) => runSearch(e.target.value));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
-        closeSearch();
-      }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openSearch();
-      }
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeSearch();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Shared Event Row & News Card Renderers
-     ------------------------------------------------------------------------ */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-  function renderEventsList(container, events) {
+  function renderEvents(container, events) {
     if (!container) return;
     if (!events || !events.length) {
-      container.innerHTML = `<div class="card card-muted"><p style="margin:0;">No upcoming events match this filter.</p></div>`;
+      container.innerHTML = `<p class="small">No upcoming events match this filter.</p>`;
       return;
     }
     container.innerHTML = events
-      .map((ev, idx) => {
+      .map((ev, i) => {
         const parts = (ev.date || '2026-12-08').split('-');
-        const month = MONTHS[Math.max(0, parseInt(parts[1], 10) - 1)] || 'Dec';
-        const day = parts[2] || '08';
+        const m = MONTHS[Math.max(0, parseInt(parts[1], 10) - 1)] || 'Dec';
+        const d = parts[2] || '08';
         return `
           <article class="event-row">
-            <div class="event-date-box" aria-label="${month} ${day}">
-              <span class="event-date-month">${month}</span>
-              <span class="event-date-day">${day}</span>
-            </div>
+            <div class="event-date"><span class="m">${m}</span><span class="d">${d}</span></div>
             <div class="event-info">
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
-                <span class="tag">${escapeHtml(ev.school || 'District')}</span>
-                <span style="font-size:0.82rem;font-weight:700;color:var(--purple-royal);">${escapeHtml(ev.displayTime || '')}</span>
-              </div>
-              <h4>${escapeHtml(ev.title)}</h4>
-              <p>${escapeHtml(ev.location || '')}${ev.notes ? ' · ' + escapeHtml(ev.notes) : ''}</p>
+              <h4>${esc(ev.title)}</h4>
+              <p>${esc(ev.school)} · ${esc(ev.displayTime)} · ${esc(ev.location)}</p>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-ics-idx="${idx}" aria-label="Download calendar file for ${escapeHtml(ev.title)}">
-              + .ics
-            </button>
-          </article>
-        `;
+            <button type="button" class="btn btn-outline btn-sm" data-ics="${i}" aria-label="Download .ics for ${esc(ev.title)}">+ .ics</button>
+          </article>`;
       })
       .join('');
-
-    container.querySelectorAll('[data-ics-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const ev = events[parseInt(btn.dataset.icsIdx, 10)];
-        if (ev) downloadICS(ev);
-      });
-    });
+    container.querySelectorAll('[data-ics]').forEach((b) =>
+      b.addEventListener('click', () => downloadICS(events[parseInt(b.dataset.ics, 10)]))
+    );
   }
 
-  function renderNewsCards(container, items, limit) {
+  function renderNews(container, items, limit) {
     if (!container) return;
-    const slice = limit ? items.slice(0, limit) : items;
-    if (!slice.length) {
-      container.innerHTML = `<div class="card card-muted"><p style="margin:0;">No articles available for this school filter yet.</p></div>`;
-      return;
-    }
-    container.innerHTML = slice
+    const list = limit ? items.slice(0, limit) : items;
+    container.innerHTML = list
       .map(
         (n) => `
         <article class="news-card">
-          <div class="news-card-media">
-            <img src="${url(n.image)}" alt="${escapeHtml(n.imageAlt || n.title)}" loading="lazy" />
-          </div>
+          <img src="${url(n.image)}" alt="${esc(n.imageAlt || n.title)}" loading="lazy" />
           <div class="news-card-body">
-            <div class="news-meta">
-              <span class="tag">${escapeHtml(n.school)}</span>
-              <span>${escapeHtml(n.displayDate || n.date)}</span>
-              <span>· ${escapeHtml(n.category || 'District News')}</span>
-            </div>
-            <h3>${escapeHtml(n.title)}</h3>
-            <p>${escapeHtml(n.summary)}</p>
-            <div class="news-card-actions">
-              <details style="width:100%;">
-                <summary style="cursor:pointer;font-weight:700;color:var(--purple-royal);font-size:0.88rem;">Read full update</summary>
-                <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:0.9rem;">${escapeHtml(n.body || n.summary)}</p>
-                ${
-                  n.sourceUrl
-                    ? `<a href="${escapeHtml(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;font-weight:700;">View original posting on rhinebeckcsd.org ↗</a>`
-                    : ''
-                }
-              </details>
-            </div>
+            <span class="small" style="margin-bottom:4px;">${esc(n.school)} · ${esc(n.displayDate || n.date)}</span>
+            <h3>${esc(n.title)}</h3>
+            <p>${esc(n.summary)}</p>
+            <details>
+              <summary>Read more</summary>
+              <p style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:0.88rem;">${esc(n.body || n.summary)}</p>
+            </details>
           </div>
         </article>`
       )
@@ -691,23 +483,7 @@
   }
 
   window.RCSD = {
-    url,
-    escapeHtml,
-    loadCollection,
-    hasPreviewOverrides,
-    clearPreviewOverrides,
-    PREVIEW_PREFIX,
-    setFontSize,
-    toggleHighContrast,
-    applyA11yPrefs,
-    downloadICS,
-    downloadAllICS,
-    triggerDownload,
-    wireTabs,
-    renderEventsList,
-    renderNewsCards,
-    renderAlertBanner,
-    renderPreviewBar
+    url, esc, loadCollection, triggerDownload, downloadICS, downloadAllICS, renderEvents, renderNews
   };
 
   document.addEventListener('DOMContentLoaded', renderShell);

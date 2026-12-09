@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar | Families | Rhinebeck CSD</title>
+  <meta name="description" content="Rhinebeck CSD district and school calendars with .ics downloads and live Google Calendar links." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/hawk-seal.svg?v=20261209v2" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261209v2" />
+</head>
+<body data-base=".." data-section="families" data-page="families-calendar">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <div class="page-head">
+      <div class="container">
+        <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Families</a> / Calendar</div>
+        <h1>District &amp; School Calendar</h1>
+        <p class="page-lead">Filter by campus, export standard <code>.ics</code> files, or open full school calendars.</p>
+        <nav class="subnav" aria-label="Families sections">
+          <a href="index.html">Portals</a>
+          <a href="calendar.html" aria-current="page">Calendar</a>
+          <a href="registration.html">Registration, Buses &amp; Meals</a>
+          <a href="contact.html">Who Do I Contact?</a>
+          <a href="guides.html">Guides &amp; Forms</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-bar">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label for="cal-filter" class="sr-only">Filter by school</label>
+            <select id="cal-filter" class="input" style="width:auto;min-width:210px;">
+              <option value="ALL">All Schools &amp; District</option>
+              <option value="CLS">CLS (Pre-K – 5)</option>
+              <option value="BMS">BMS (Grades 6 – 8)</option>
+              <option value="RHS">RHS (Grades 9 – 12)</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="cal-download">Download Filtered (.ics)</button>
+          </div>
+        </div>
+
+        <div class="event-list" id="cal-events" style="margin-bottom:44px;"></div>
+
+        <h2>Full Live School Calendars</h2>
+        <div class="link-list">
+          <a class="link-row" href="https://www.rhinebeckcsd.org/district/district_calendar" target="_blank" rel="noopener noreferrer">
+            <div><strong>District Color-Coded Calendar</strong><br /><span>All RCSD buildings and district-wide dates</span></div>
+            <strong>Open ↗</strong>
+          </a>
+          <a class="link-row" href="https://calendar.google.com/calendar/embed?src=c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com&ctz=America%2FNew_York" target="_blank" rel="noopener noreferrer">
+            <div><strong>Chancellor Livingston Elementary Calendar</strong><br /><span>Google Calendar (Pre-K – Grade 5)</span></div>
+            <strong>Open ↗</strong>
+          </a>
+          <a class="link-row" href="https://calendar.google.com/calendar/embed?src=c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com&ctz=America%2FNew_York" target="_blank" rel="noopener noreferrer">
+            <div><strong>Bulkeley Middle School Calendar</strong><br /><span>Google Calendar (Grades 6 – 8)</span></div>
+            <strong>Open ↗</strong>
+          </a>
+          <a class="link-row" href="https://docs.google.com/spreadsheets/d/1jPP3czDpJaBddKjkqoVVkZ50LY4HftnzLhJdisAi3gk/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
+            <div><strong>Rhinebeck High School Letter Day Calendar</strong><br /><span>School year rotating letter-day schedule</span></div>
+            <strong>Open ↗</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="../assets/js/app.js?v=20261209v2"></script>
+  <script src="../assets/js/pages.js?v=20261209v2"></script>
+</body>
+</html>

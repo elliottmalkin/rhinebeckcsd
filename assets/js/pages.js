@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rhinebeck Central School District — Page Hydrators & Civic Tools
+   Rhinebeck CSD — Focused Single-Purpose Subpage Hydrators
    ========================================================================== */
 
 (function () {
@@ -11,105 +11,147 @@
     const page = document.body.dataset.page || '';
 
     try {
-      if (page === 'home') await hydrateHome(R);
-      if (page === 'district') await hydrateDistrict(R);
-      if (page === 'families') await hydrateFamilies(R);
-      if (page === 'staff') await hydrateStaff(R);
-      if (page === 'board') await hydrateBoard(R);
-      if (page === 'community') await hydrateCommunity(R);
-      if (page === 'compliance') await hydrateCompliance(R);
-      if (page.startsWith('school-')) await hydrateSchool(R, page.replace('school-', '').toUpperCase());
-    } catch (err) {
-      console.error('Page hydration error:', err);
+      if (page === 'home') await initHome(R);
+      if (page === 'families-home') await initFamiliesHome(R);
+      if (page === 'families-calendar') await initCalendar(R);
+      if (page === 'families-contact') await initContactRouter(R);
+      if (page === 'families-guides') await initFamilyGuides(R);
+      if (page === 'district-departments') await initDepartments(R);
+      if (page === 'district-directory') await initDirectory(R);
+      if (page === 'district-committees') await initCommittees(R);
+      if (page === 'district-policies') await initPolicies(R);
+      if (page === 'board-home') await initBoardHome(R);
+      if (page === 'board-goals') await initBoardGoals(R);
+      if (page === 'community-home') await initCommunityHome(R);
+      if (page === 'community-foil') initFoilBuilder(R);
+      if (page === 'staff-home') await initStaffHome(R);
+      if (page.startsWith('school-')) await initSchool(R, page.replace('school-', '').toUpperCase());
+    } catch (e) {
+      console.error('Hydration error:', e);
     }
   });
 
-  async function hydrateHome(R) {
-    const [schoolsData, newsData, eventsData, boardData] = await Promise.all([
+  async function initHome(R) {
+    const [schools, news, events] = await Promise.all([
       R.loadCollection('schools'),
       R.loadCollection('news'),
-      R.loadCollection('events'),
-      R.loadCollection('board')
+      R.loadCollection('events')
     ]);
 
-    const schoolsMount = document.getElementById('home-schools-grid');
-    if (schoolsMount && schoolsData.schools) {
-      schoolsMount.innerHTML = schoolsData.schools
+    const sm = document.getElementById('home-schools');
+    if (sm && schools.schools) {
+      sm.innerHTML = schools.schools
         .map(
           (s) => `
-          <article class="school-card">
-            <div class="school-card-media">
-              <img src="${R.url(s.photo)}" alt="${R.escapeHtml(s.photoAlt)}" loading="lazy" />
-              <span class="school-grade-badge">${R.escapeHtml(s.grades)}</span>
-            </div>
+          <a class="school-card" href="${R.url(s.pageUrl)}">
+            <img src="${R.url(s.photo)}" alt="${R.esc(s.photoAlt)}" loading="lazy" />
             <div class="school-card-body">
-              <h3>${R.escapeHtml(s.name)}</h3>
-              <p class="school-meta">${R.escapeHtml(s.address)} · ${R.escapeHtml(s.phone)}</p>
-              <div class="school-card-footer">
-                <span style="font-size:0.83rem;color:var(--ink-muted);">Principal: <strong>${R.escapeHtml(s.principal)}</strong></span>
-                <a class="btn btn-primary btn-sm" href="${R.url(s.pageUrl)}">Explore ${R.escapeHtml(s.code)}</a>
-              </div>
+              <span class="meta-line">${R.esc(s.grades)}</span>
+              <h3>${R.esc(s.name)}</h3>
+              <p>${R.esc(s.address)} · ${R.esc(s.phone)}</p>
             </div>
-          </article>`
+          </a>`
         )
         .join('');
     }
 
-    const newsMount = document.getElementById('home-news-grid');
-    if (newsMount && newsData.items) {
-      R.renderNewsCards(newsMount, newsData.items, 3);
-    }
+    R.renderNews(document.getElementById('home-news'), news.items || [], 3);
+    R.renderEvents(document.getElementById('home-events'), (events.items || []).slice(0, 4));
+  }
 
-    const eventsMount = document.getElementById('home-events-list');
-    if (eventsMount && eventsData.items) {
-      R.renderEventsList(eventsMount, eventsData.items.slice(0, 4));
-      const allBtn = document.getElementById('home-download-all-ics');
-      if (allBtn) {
-        allBtn.addEventListener('click', () =>
-          R.downloadAllICS(eventsData.items, 'rhinebeck-csd-upcoming-events.ics')
-        );
-      }
-    }
-
-    const goalsMount = document.getElementById('home-goals-list');
-    if (goalsMount && boardData.districtGoals2026) {
-      goalsMount.innerHTML = boardData.districtGoals2026
+  async function initFamiliesHome(R) {
+    const portals = await R.loadCollection('portals');
+    const m = document.getElementById('family-portals');
+    if (m && portals.families) {
+      m.innerHTML = portals.families
         .map(
-          (g) => `
-          <li style="margin-bottom:8px;">
-            <strong style="color:var(--purple-deep);">${R.escapeHtml(g.title)}</strong>
-          </li>`
+          (p) => `
+          <a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="meta-line">${R.esc(p.tag)}</span>
+            <h3>${R.esc(p.name)}</h3>
+            <p>${R.esc(p.description)}</p>
+            <span class="go">Open ↗</span>
+          </a>`
         )
         .join('');
     }
   }
 
-  async function hydrateDistrict(R) {
+  async function initCalendar(R) {
+    const data = await R.loadCollection('events');
+    const all = data.items || [];
+    const mount = document.getElementById('cal-events');
+    const sel = document.getElementById('cal-filter');
+    const dl = document.getElementById('cal-download');
+
+    function draw() {
+      const v = sel ? sel.value : 'ALL';
+      const list = v === 'ALL' ? all : all.filter((e) => e.school === v || e.school === 'District');
+      R.renderEvents(mount, list);
+    }
+    draw();
+    if (sel) sel.addEventListener('change', draw);
+    if (dl) {
+      dl.addEventListener('click', () => {
+        const v = sel ? sel.value : 'ALL';
+        const list = v === 'ALL' ? all : all.filter((e) => e.school === v || e.school === 'District');
+        R.downloadAllICS(list, `rhinebeck-csd-${v.toLowerCase()}.ics`);
+      });
+    }
+  }
+
+  async function initContactRouter(R) {
+    const dir = await R.loadCollection('directory');
+    const routes = dir.contactRouter || [];
+    const sel = document.getElementById('router-select');
+    const out = document.getElementById('router-out');
+    if (!sel || !out || !routes.length) return;
+    sel.innerHTML = routes.map((r) => `<option value="${R.esc(r.topic)}">${R.esc(r.label)}</option>`).join('');
+    function show() {
+      const r = routes.find((x) => x.topic === sel.value) || routes[0];
+      out.innerHTML = `<h3 style="margin-bottom:6px;">${R.esc(r.label)}</h3><ol>${r.steps.map((s) => `<li>${R.esc(s)}</li>`).join('')}</ol>`;
+    }
+    sel.addEventListener('change', show);
+    show();
+  }
+
+  async function initFamilyGuides(R) {
     const res = await R.loadCollection('resources');
+    const m = document.getElementById('family-guides');
+    if (m && res.familyGuides) {
+      m.innerHTML = res.familyGuides
+        .map(
+          (g) => `
+          <a class="link-row" href="${R.esc(g.url)}" target="_blank" rel="noopener noreferrer">
+            <div><strong>${R.esc(g.title)}</strong><br /><span>${R.esc(g.desc)}</span></div>
+            <strong style="white-space:nowrap;">Open ↗</strong>
+          </a>`
+        )
+        .join('');
+    }
+  }
 
-    const deptMount = document.getElementById('district-departments-list');
-    const deptFilter = document.getElementById('dept-group-filter');
+  async function initDepartments(R) {
+    const res = await R.loadCollection('resources');
     const depts = res.departments || [];
-
-    function renderDepts() {
-      if (!deptMount) return;
-      const g = deptFilter ? deptFilter.value : 'ALL';
-      const filtered = g === 'ALL' ? depts : depts.filter((d) => d.group === g);
-      deptMount.innerHTML = filtered
+    const m = document.getElementById('dept-grid');
+    const sel = document.getElementById('dept-filter');
+    function draw() {
+      if (!m) return;
+      const g = sel ? sel.value : 'ALL';
+      const rows = g === 'ALL' ? depts : depts.filter((d) => d.group === g);
+      m.innerHTML = rows
         .map(
           (d) => `
           <article class="card">
-            <span class="tag" style="margin-bottom:8px;">${R.escapeHtml(d.group)}</span>
-            <h3>${R.escapeHtml(d.name)}</h3>
-            <p style="font-size:0.85rem;color:var(--purple-royal);font-weight:600;margin:0 0 8px;">${R.escapeHtml(d.lead)} · ${R.escapeHtml(d.contact)}</p>
-            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">${R.escapeHtml(d.summary)}</p>
+            <span class="meta-line">${R.esc(d.group)}</span>
+            <h3>${R.esc(d.name)}</h3>
+            <p class="small" style="margin-bottom:8px;">${R.esc(d.lead)} · ${R.esc(d.contact)}</p>
+            <p class="muted" style="font-size:0.9rem;margin-bottom:${d.links && d.links.length ? '12px' : '0'};">${R.esc(d.summary)}</p>
             ${
               d.links && d.links.length
-                ? `<div class="link-pills">${d.links
-                    .map(
-                      (l) =>
-                        `<a class="link-pill" href="${R.escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${R.escapeHtml(l.label)} ↗</a>`
-                    )
+                ? `<div class="btn-row">${d.links
+                    .map((l) => `<a class="btn btn-outline btn-sm" href="${R.esc(l.url)}" target="_blank" rel="noopener noreferrer">${R.esc(l.label)} ↗</a>`)
                     .join('')}</div>`
                 : ''
             }
@@ -117,466 +159,208 @@
         )
         .join('');
     }
-    renderDepts();
-    if (deptFilter) deptFilter.addEventListener('change', renderDepts);
-
-    const commMount = document.getElementById('district-committees-grid');
-    if (commMount && res.committees) {
-      commMount.innerHTML = res.committees
-        .map(
-          (c) => `
-          <article class="card">
-            <span class="tag" style="margin-bottom:8px;">${R.escapeHtml(c.scope)}</span>
-            <h3>${R.escapeHtml(c.name)}</h3>
-            <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">${R.escapeHtml(c.summary)}</p>
-          </article>`
-        )
-        .join('');
-    }
-
-    const nlMount = document.getElementById('district-newsletters-list');
-    if (nlMount && res.newsletters) {
-      nlMount.innerHTML = res.newsletters
-        .map(
-          (n) => `
-          <a class="link-pill" href="${R.escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">
-            ${R.escapeHtml(n.label)} (${R.escapeHtml(n.year)}) ↗
-          </a>`
-        )
-        .join('');
-    }
+    draw();
+    if (sel) sel.addEventListener('change', draw);
   }
 
-  async function hydrateFamilies(R) {
-    const [portalsData, eventsData, dirData, resData] = await Promise.all([
-      R.loadCollection('portals'),
-      R.loadCollection('events'),
-      R.loadCollection('directory'),
-      R.loadCollection('resources')
-    ]);
-
-    const portalMount = document.getElementById('family-portals-grid');
-    if (portalMount && portalsData.families) {
-      portalMount.innerHTML = portalsData.families
-        .map(
-          (p) => `
-          <a class="portal-tile" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-            <span class="tag" style="align-self:flex-start;">${R.escapeHtml(p.tag)}</span>
-            <h3>${R.escapeHtml(p.name)}</h3>
-            <p>${R.escapeHtml(p.description)}</p>
-            <span class="portal-link-cue">Open Portal ↗</span>
-          </a>`
-        )
-        .join('');
-    }
-
-    const guidesMount = document.getElementById('family-guides-grid');
-    if (guidesMount && resData.familyGuides) {
-      guidesMount.innerHTML = resData.familyGuides
-        .map(
-          (g) => `
-          <a class="portal-tile" href="${R.escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer">
-            <h3>${R.escapeHtml(g.title)}</h3>
-            <p>${R.escapeHtml(g.desc)}</p>
-            <span class="portal-link-cue">Open Resource ↗</span>
-          </a>`
-        )
-        .join('');
-    }
-
-    const eventsMount = document.getElementById('families-events-list');
-    const filterSel = document.getElementById('events-school-filter');
-    const dlAllBtn = document.getElementById('families-download-all-ics');
-    const allEvents = eventsData.items || [];
-
-    function renderFiltered() {
-      const val = filterSel ? filterSel.value : 'ALL';
-      const filtered = val === 'ALL' ? allEvents : allEvents.filter((e) => e.school === val || e.school === 'District');
-      R.renderEventsList(eventsMount, filtered);
-    }
-    if (eventsMount) {
-      renderFiltered();
-      if (filterSel) filterSel.addEventListener('change', renderFiltered);
-      if (dlAllBtn) {
-        dlAllBtn.addEventListener('click', () => {
-          const val = filterSel ? filterSel.value : 'ALL';
-          const filtered = val === 'ALL' ? allEvents : allEvents.filter((e) => e.school === val || e.school === 'District');
-          R.downloadAllICS(filtered, `rhinebeck-csd-${val.toLowerCase()}-calendar.ics`);
-        });
-      }
-    }
-
-    const topicSelect = document.getElementById('contact-topic-select');
-    const routerOutput = document.getElementById('contact-router-output');
-    const routes = dirData.contactRouter || [];
-    if (topicSelect && routerOutput && routes.length) {
-      topicSelect.innerHTML = routes
-        .map((r) => `<option value="${R.escapeHtml(r.topic)}">${R.escapeHtml(r.label)}</option>`)
-        .join('');
-
-      function showRoute() {
-        const chosen = routes.find((r) => r.topic === topicSelect.value) || routes[0];
-        routerOutput.innerHTML = `
-          <h3 style="margin-bottom:8px;">Recommended Contact Path: ${R.escapeHtml(chosen.label)}</h3>
-          <ol>
-            ${chosen.steps.map((s) => `<li>${R.escapeHtml(s)}</li>`).join('')}
-          </ol>
-        `;
-      }
-      topicSelect.addEventListener('change', showRoute);
-      showRoute();
-    }
-  }
-
-  async function hydrateStaff(R) {
-    const [portalsData, dirData] = await Promise.all([
-      R.loadCollection('portals'),
-      R.loadCollection('directory')
-    ]);
-
-    const portalMount = document.getElementById('staff-portals-grid');
-    if (portalMount && portalsData.staff) {
-      portalMount.innerHTML = portalsData.staff
-        .map(
-          (p) => `
-          <a class="portal-tile" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-            <span class="tag" style="align-self:flex-start;">${R.escapeHtml(p.tag)}</span>
-            <h3>${R.escapeHtml(p.name)}</h3>
-            <p>${R.escapeHtml(p.description)}</p>
-            <span class="portal-link-cue">Sign In ↗</span>
-          </a>`
-        )
-        .join('');
-    }
-
-    const tbody = document.getElementById('directory-table-body');
-    const searchInput = document.getElementById('directory-search');
-    const people = dirData.administration || [];
-
-    function renderDir(q) {
+  async function initDirectory(R) {
+    const dir = await R.loadCollection('directory');
+    const people = dir.administration || [];
+    const tbody = document.getElementById('dir-body');
+    const qInput = document.getElementById('dir-search');
+    function draw() {
       if (!tbody) return;
-      const term = (q || '').trim().toLowerCase();
-      const rows = term
-        ? people.filter((p) =>
-            (p.name + ' ' + p.role + ' ' + p.department + ' ' + p.email + ' ' + (p.support || ''))
-              .toLowerCase()
-              .includes(term)
-          )
+      const q = (qInput ? qInput.value : '').trim().toLowerCase();
+      const rows = q
+        ? people.filter((p) => (p.name + ' ' + p.role + ' ' + p.department + ' ' + p.email).toLowerCase().includes(q))
         : people;
       tbody.innerHTML = rows.length
         ? rows
             .map(
-              (p) => `
-              <tr>
-                <td><strong>${R.escapeHtml(p.name)}</strong><br /><span style="font-size:0.82rem;color:var(--ink-muted);">${R.escapeHtml(p.support || '')}</span></td>
-                <td>${R.escapeHtml(p.role)}</td>
-                <td><span class="tag">${R.escapeHtml(p.department)}</span></td>
-                <td><a href="mailto:${R.escapeHtml(p.email)}">${R.escapeHtml(p.email)}</a><br /><span style="font-size:0.86rem;">${R.escapeHtml(p.phone)}</span></td>
-              </tr>`
+              (p) => `<tr><td><strong>${R.esc(p.name)}</strong></td><td>${R.esc(p.role)}</td><td><a href="mailto:${R.esc(p.email)}">${R.esc(p.email)}</a><br /><span class="small">${R.esc(p.phone)}</span></td></tr>`
             )
             .join('')
-        : `<tr><td colspan="4" style="color:var(--ink-muted);">No matching staff found.</td></tr>`;
+        : `<tr><td colspan="3" class="small">No matching contacts.</td></tr>`;
     }
-    renderDir('');
-    if (searchInput) searchInput.addEventListener('input', (e) => renderDir(e.target.value));
+    draw();
+    if (qInput) qInput.addEventListener('input', draw);
   }
 
-  async function hydrateBoard(R) {
-    const [boardData, eventsData] = await Promise.all([
-      R.loadCollection('board'),
-      R.loadCollection('events')
-    ]);
-
-    const membersBody = document.getElementById('boe-members-body');
-    if (membersBody && boardData.members) {
-      membersBody.innerHTML = boardData.members
-        .map(
-          (m) => `
-          <tr>
-            <td><strong>${R.escapeHtml(m.name)}</strong></td>
-            <td><span class="tag ${m.title === 'President' ? 'tag-gold' : ''}">${R.escapeHtml(m.title)}</span></td>
-            <td>${m.email ? `<a href="mailto:${R.escapeHtml(m.email)}">${R.escapeHtml(m.email)}</a>` : '<span style="color:var(--ink-muted);">Via District Clerk</span>'}</td>
-            <td>${R.escapeHtml(m.termEnds)}</td>
-          </tr>`
-        )
+  async function initCommittees(R) {
+    const res = await R.loadCollection('resources');
+    const cm = document.getElementById('comm-grid');
+    if (cm && res.committees) {
+      cm.innerHTML = res.committees
+        .map((c) => `<article class="card"><span class="meta-line">${R.esc(c.scope)}</span><h3>${R.esc(c.name)}</h3><p class="muted" style="font-size:0.9rem;margin:0;">${R.esc(c.summary)}</p></article>`)
         .join('');
     }
-
-    const goalsMount = document.getElementById('board-goals-grid');
-    if (goalsMount && boardData.districtGoals2026) {
-      goalsMount.innerHTML = boardData.districtGoals2026
-        .map(
-          (g) => `
-          <article class="card">
-            <span class="tag tag-gold" style="margin-bottom:10px;">Goal ${R.escapeHtml(g.number)}</span>
-            <h3>${R.escapeHtml(g.title)}</h3>
-            <p style="margin:0;font-size:0.93rem;color:var(--ink-secondary);">${R.escapeHtml(g.summary)}</p>
-          </article>`
-        )
+    const nm = document.getElementById('newsletters-list');
+    if (nm && res.newsletters) {
+      nm.innerHTML = res.newsletters
+        .map((n) => `<a class="link-row" href="${R.esc(n.url)}" target="_blank" rel="noopener noreferrer"><div><strong>${R.esc(n.label)}</strong> <span>(${R.esc(n.year)})</span></div><strong>PDF ↗</strong></a>`)
         .join('');
-    }
-
-    const boeEventsMount = document.getElementById('boe-upcoming-meetings');
-    if (boeEventsMount && eventsData.items) {
-      const boeMeetings = eventsData.items.filter((e) => /board of education/i.test(e.title));
-      R.renderEventsList(boeEventsMount, boeMeetings);
     }
   }
 
-  async function hydrateCommunity(R) {
-    const resData = await R.loadCollection('resources').catch(() => ({ communityPartners: [] }));
-    const partnersMount = document.getElementById('community-partners-grid');
-    if (partnersMount && resData.communityPartners) {
-      partnersMount.innerHTML = resData.communityPartners
+  async function initPolicies(R) {
+    const res = await R.loadCollection('resources');
+    const pols = res.policies || [];
+    const tbody = document.getElementById('pol-body');
+    const sel = document.getElementById('pol-cat');
+    const inp = document.getElementById('pol-q');
+
+    function draw() {
+      if (!tbody) return;
+      const cat = sel ? sel.value : 'ALL';
+      const q = (inp ? inp.value : '').trim().toLowerCase();
+      const rows = pols.filter((p) => (cat === 'ALL' || p.category === cat) && (!q || (p.title + ' ' + p.summary).toLowerCase().includes(q)));
+      tbody.innerHTML = rows.length
+        ? rows
+            .map(
+              (p) => `<tr><td><span class="small" style="font-weight:700;">${R.esc(p.category)}</span></td><td><strong>${R.esc(p.title)}</strong><br /><span class="small">${R.esc(p.summary)}</span></td><td><a class="btn btn-outline btn-sm" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>`
+            )
+            .join('')
+        : `<tr><td colspan="3" class="small">No matching documents.</td></tr>`;
+    }
+    draw();
+    if (sel) sel.addEventListener('change', draw);
+    if (inp) inp.addEventListener('input', draw);
+
+    const audit = document.getElementById('pii-audit');
+    if (audit) {
+      const cookies = document.cookie ? document.cookie.split(';').filter(Boolean).length : 0;
+      audit.textContent = `Live browser check: ${cookies} tracking cookies · 0 third-party analytics scripts · 0 student PII stored on public web servers.`;
+    }
+  }
+
+  async function initBoardHome(R) {
+    const [board, events] = await Promise.all([R.loadCollection('board'), R.loadCollection('events')]);
+    const tb = document.getElementById('boe-members');
+    if (tb && board.members) {
+      tb.innerHTML = board.members
         .map(
-          (p) => `
-          <a class="portal-tile" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-            <h3>${R.escapeHtml(p.name)}</h3>
-            <p>${R.escapeHtml(p.desc)}</p>
-            <span class="portal-link-cue">Visit Partner ↗</span>
-          </a>`
+          (m) => `<tr><td><strong>${R.esc(m.name)}</strong></td><td>${R.esc(m.title)}</td><td>${m.email ? `<a href="mailto:${R.esc(m.email)}">${R.esc(m.email)}</a>` : '<span class="small">Via District Clerk</span>'}</td><td>${R.esc(m.termEnds)}</td></tr>`
         )
         .join('');
     }
+    R.renderEvents(document.getElementById('boe-meetings'), (events.items || []).filter((e) => /board of education/i.test(e.title)));
+  }
 
-    // NY FOIL Request Letter Builder
+  async function initBoardGoals(R) {
+    const board = await R.loadCollection('board');
+    const m = document.getElementById('goals-grid');
+    if (m && board.districtGoals2026) {
+      m.innerHTML = board.districtGoals2026
+        .map((g) => `<article class="card"><span class="meta-line">Goal ${R.esc(g.number)}</span><h3>${R.esc(g.title)}</h3><p class="muted" style="font-size:0.92rem;margin:0;">${R.esc(g.summary)}</p></article>`)
+        .join('');
+    }
+  }
+
+  async function initCommunityHome(R) {
+    const res = await R.loadCollection('resources');
+    const m = document.getElementById('partners-grid');
+    if (m && res.communityPartners) {
+      m.innerHTML = res.communityPartners
+        .map((p) => `<a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer"><h3>${R.esc(p.name)}</h3><p>${R.esc(p.desc)}</p><span class="go">Visit ↗</span></a>`)
+        .join('');
+    }
+  }
+
+  function initFoilBuilder(R) {
     const typeEl = document.getElementById('foil-type');
     const nameEl = document.getElementById('foil-name');
     const emailEl = document.getElementById('foil-email');
     const addrEl = document.getElementById('foil-address');
-    const recordsEl = document.getElementById('foil-records');
-    const formatEl = document.getElementById('foil-format');
-    const origDateEl = document.getElementById('foil-orig-date');
-    const origDateWrap = document.getElementById('foil-orig-date-wrap');
-    const outputEl = document.getElementById('foil-letter-output');
-    const copyBtn = document.getElementById('foil-copy-btn');
-    const mailtoBtn = document.getElementById('foil-mailto-btn');
-    const downloadBtn = document.getElementById('foil-download-btn');
-    const printBtn = document.getElementById('foil-print-btn');
+    const recEl = document.getElementById('foil-records');
+    const fmtEl = document.getElementById('foil-format');
+    const origEl = document.getElementById('foil-orig-date');
+    const origWrap = document.getElementById('foil-orig-wrap');
+    const outEl = document.getElementById('foil-output');
+    const mailBtn = document.getElementById('foil-mailto');
+    const copyBtn = document.getElementById('foil-copy');
+    const dlBtn = document.getElementById('foil-dl');
+    const printBtn = document.getElementById('foil-print');
+    if (!typeEl || !outEl) return;
 
-    if (!typeEl || !outputEl) return;
-
-    function generateLetter() {
+    function build() {
       const mode = typeEl.value;
-      const isAppeal = mode !== 'request';
-      if (origDateWrap) origDateWrap.style.display = isAppeal ? 'block' : 'none';
+      if (origWrap) origWrap.style.display = mode === 'request' ? 'none' : 'block';
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      const n = (nameEl.value || '[Your Full Name]').trim();
+      const em = (emailEl.value || '[Your Email]').trim();
+      const ad = (addrEl.value || '[Mailing Address / Phone]').trim();
+      const rec = (recEl.value || '[Describe the specific public records requested]').trim();
+      const orig = (origEl && origEl.value) ? origEl.value : '[Original Request Date]';
 
-      const today = new Date().toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-      const reqName = (nameEl.value || '[Your Full Name]').trim();
-      const reqEmail = (emailEl.value || '[Your Email Address]').trim();
-      const reqAddr = (addrEl.value || '[Your Mailing Address / Phone]').trim();
-      const records = (recordsEl.value || '[Describe the specific public records requested with dates or topics]').trim();
-      const format = formatEl.value;
-      const origDate = origDateEl && origDateEl.value ? origDateEl.value : '[Date of Original Request]';
+      let to = 'wdruker@rhinebeckcsd.org';
+      let subj = 'Freedom of Information Law (FOIL) Records Request';
+      let recip = 'Ms. Whitney Druker, Records Access Officer\nRhinebeck Central School District\nP.O. Box 351, Rhinebeck, NY 12572\nwdruker@rhinebeckcsd.org';
+      let body = `Dear Ms. Druker:\n\nUnder the New York Freedom of Information Law (Public Officers Law, Article 6), I request access to:\n\n${rec}\n\nPreferred delivery: ${fmtEl.value}.\n\nPlease notify me before fulfilling if copying fees exceed $25.00. I look forward to your response within five (5) business days. Appeals of any denial are directed to FOIL Appeals Officer Mr. Albert Cousins IV, Superintendent of Schools.`;
 
-      let recipientBlock = '';
-      let subject = '';
-      let body = '';
-      let targetEmail = 'wdruker@rhinebeckcsd.org';
-
-      if (mode === 'request') {
-        recipientBlock =
-`Ms. Whitney Druker, Records Access Officer
-Rhinebeck Central School District
-P.O. Box 351, 45 N. Park Rd
-Rhinebeck, NY 12572
-Email: wdruker@rhinebeckcsd.org`;
-        subject = 'Freedom of Information Law (FOIL) Records Request';
-        body =
-`Dear Ms. Druker:
-
-Under the provisions of the New York Freedom of Information Law (Public Officers Law, Article 6), I hereby request access to the following public records:
-
-${records}
-
-Preferred Delivery Format: ${format}.
-
-If there are any fees for copying these records, please inform me before filling the request if the cost will exceed $25.00. As required by law, I look forward to receiving a written response within five (5) business days of receipt of this request.
-
-If for any reason any portion of my request is denied, please inform me of the reasons for the denial in writing and provide the name and address of the person or body to whom an appeal should be directed (FOIL Appeals Officer: Mr. Albert Cousins IV, Superintendent of Schools).`;
-      } else if (mode === 'appeal-denial') {
-        targetEmail = 'acousins@rhinebeckcsd.org';
-        recipientBlock =
-`Mr. Albert Cousins IV, Superintendent of Schools & FOIL Appeals Officer
-Rhinebeck Central School District
-P.O. Box 351, 45 N. Park Rd
-Rhinebeck, NY 12572
-Email: acousins@rhinebeckcsd.org`;
-        subject = 'FOIL Appeal of Written Denial';
-        body =
-`Dear Mr. Cousins:
-
-I hereby appeal the denial of access regarding my Freedom of Information Law (FOIL) request submitted on ${origDate} to Records Access Officer Ms. Whitney Druker.
-
-The records that were denied include:
-${records}
-
-As required by the Freedom of Information Law (Public Officers Law § 89(4)(a)), the designated Appeals Officer is required to respond within ten (10) business days of receipt of an appeal. All appeals and determinations must be forwarded to the NYS Committee on Open Government, Department of State, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
-      } else {
-        targetEmail = 'acousins@rhinebeckcsd.org';
-        recipientBlock =
-`Mr. Albert Cousins IV, Superintendent of Schools & FOIL Appeals Officer
-Rhinebeck Central School District
-P.O. Box 351, 45 N. Park Rd
-Rhinebeck, NY 12572
-Email: acousins@rhinebeckcsd.org`;
-        subject = 'FOIL Appeal — Failure to Respond in a Timely Manner';
-        body =
-`Dear Mr. Cousins:
-
-On ${origDate}, I submitted a written Freedom of Information Law (FOIL) request to Records Access Officer Ms. Whitney Druker for the following records:
-
-${records}
-
-More than five (5) business days have passed since receipt without a response. Consequently, I consider the request constructively denied and am appealing on that basis. As required by FOIL, please respond within ten (10) business days. All appeals and determinations must be forwarded to the NYS Committee on Open Government, Department of State, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
-      }
-
-      const fullLetter = `${today}
-
-${recipientBlock}
-
-RE: ${subject}
-
-${body}
-
-Sincerely,
-
-${reqName}
-${reqEmail}
-${reqAddr}`;
-
-      outputEl.textContent = fullLetter;
-      if (mailtoBtn) {
-        mailtoBtn.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullLetter)}`;
-      }
-      return fullLetter;
-    }
-
-    [typeEl, nameEl, emailEl, addrEl, recordsEl, formatEl, origDateEl].forEach((el) => {
-      if (el) el.addEventListener('input', generateLetter);
-      if (el) el.addEventListener('change', generateLetter);
-    });
-    generateLetter();
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(outputEl.textContent);
-          copyBtn.textContent = 'Copied to Clipboard ✓';
-          setTimeout(() => (copyBtn.textContent = 'Copy Letter Text'), 2000);
-        } catch {
-          copyBtn.textContent = 'Select text below to copy';
+      if (mode !== 'request') {
+        to = 'acousins@rhinebeckcsd.org';
+        recip = 'Mr. Albert Cousins IV, Superintendent of Schools & FOIL Appeals Officer\nRhinebeck Central School District\nP.O. Box 351, Rhinebeck, NY 12572\nacousins@rhinebeckcsd.org';
+        if (mode === 'appeal-denial') {
+          subj = 'FOIL Appeal of Written Denial';
+          body = `Dear Mr. Cousins:\n\nI hereby appeal the written denial of my FOIL request submitted on ${orig} to Records Access Officer Ms. Whitney Druker regarding:\n\n${rec}\n\nUnder Public Officers Law § 89(4)(a), please respond within ten (10) business days and forward copies of this appeal and determination to the NYS Committee on Open Government, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
+        } else {
+          subj = 'FOIL Appeal — Failure to Respond in a Timely Manner';
+          body = `Dear Mr. Cousins:\n\nMore than five (5) business days have passed without a response to my FOIL request submitted on ${orig} to Ms. Whitney Druker regarding:\n\n${rec}\n\nI consider the request constructively denied and appeal under Public Officers Law Article 6. Please respond within ten (10) business days and forward copies to the NYS Committee on Open Government, One Commerce Plaza, 99 Washington Ave., Albany, NY 12231.`;
         }
-      });
+      }
+
+      const txt = `${today}\n\n${recip}\n\nRE: ${subj}\n\n${body}\n\nSincerely,\n${n}\n${em}\n${ad}`;
+      outEl.textContent = txt;
+      if (mailBtn) mailBtn.href = `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
     }
-    if (downloadBtn) {
-      downloadBtn.addEventListener('click', () => {
-        R.triggerDownload('rhinebeck-csd-foil-letter.txt', outputEl.textContent, 'text/plain;charset=utf-8');
-      });
-    }
-    if (printBtn) {
-      printBtn.addEventListener('click', () => window.print());
-    }
+
+    [typeEl, nameEl, emailEl, addrEl, recEl, fmtEl, origEl].forEach((el) => {
+      if (el) { el.addEventListener('input', build); el.addEventListener('change', build); }
+    });
+    build();
+
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(outEl.textContent); copyBtn.textContent = 'Copied ✓'; setTimeout(() => (copyBtn.textContent = 'Copy Text'), 1800); } catch {}
+    });
+    if (dlBtn) dlBtn.addEventListener('click', () => R.triggerDownload('rhinebeck-foil-letter.txt', outEl.textContent, 'text/plain;charset=utf-8'));
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
   }
 
-  async function hydrateCompliance(R) {
-    const auditMount = document.getElementById('zero-pii-audit');
-    if (auditMount) {
-      const cookies = document.cookie ? document.cookie.split(';').filter(Boolean).length : 0;
-      auditMount.innerHTML = `
-        <li><strong>Cookies stored by this site:</strong> ${cookies} (Zero tracking or analytics cookies)</li>
-        <li><strong>Third-party ad/analytics scripts:</strong> 0 (100% static first-party assets)</li>
-        <li><strong>Student PII on public web servers:</strong> None (All SIS/LMS logins stay in SchoolTool, Canvas, and ClassLink)</li>
-      `;
-    }
-
-    const resData = await R.loadCollection('resources').catch(() => ({ policies: [] }));
-    const policies = resData.policies || [];
-    const tableBody = document.getElementById('policy-library-body');
-    const catFilter = document.getElementById('policy-category-filter');
-    const searchInput = document.getElementById('policy-search-input');
-
-    function renderPolicies() {
-      if (!tableBody) return;
-      const cat = catFilter ? catFilter.value : 'ALL';
-      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-      const rows = policies.filter((p) => {
-        const matchCat = cat === 'ALL' || p.category === cat;
-        const matchQ = !q || (p.title + ' ' + p.summary + ' ' + p.category).toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-      tableBody.innerHTML = rows.length
-        ? rows
-            .map(
-              (p) => `
-              <tr>
-                <td><span class="tag">${R.escapeHtml(p.category)}</span></td>
-                <td><strong>${R.escapeHtml(p.title)}</strong><br /><span style="font-size:0.86rem;color:var(--ink-secondary);">${R.escapeHtml(p.summary)}</span></td>
-                <td style="white-space:nowrap;"><a class="btn btn-outline btn-sm" href="${R.escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-              </tr>`
-            )
-            .join('')
-        : `<tr><td colspan="3" style="color:var(--ink-muted);">No matching policy or statutory filing found.</td></tr>`;
-    }
-    renderPolicies();
-    if (catFilter) catFilter.addEventListener('change', renderPolicies);
-    if (searchInput) searchInput.addEventListener('input', renderPolicies);
-  }
-
-  async function hydrateSchool(R, code) {
-    const [schoolsData, newsData, eventsData] = await Promise.all([
-      R.loadCollection('schools'),
-      R.loadCollection('news'),
-      R.loadCollection('events')
-    ]);
-
-    const school = (schoolsData.schools || []).find((s) => s.code === code);
-    const highlightsMount = document.getElementById('school-highlights');
-    if (highlightsMount && school && school.highlights) {
-      highlightsMount.innerHTML = school.highlights
-        .map((h) => `<li style="margin-bottom:8px;">${R.escapeHtml(h)}</li>`)
-        .join('');
-    }
-
-    const linksMount = document.getElementById('school-quick-links');
-    if (linksMount && school && school.quickLinks) {
-      linksMount.innerHTML = school.quickLinks
+  async function initStaffHome(R) {
+    const portals = await R.loadCollection('portals');
+    const m = document.getElementById('staff-portals');
+    if (m && portals.staff) {
+      m.innerHTML = portals.staff
         .map(
-          (l) => `
-          <a class="link-pill" href="${l.external ? R.escapeHtml(l.url) : R.url(l.url)}" ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-            ${R.escapeHtml(l.label)}${l.external ? ' ↗' : ''}
+          (p) => `
+          <a class="portal-card" href="${R.esc(p.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="meta-line">${R.esc(p.tag)}</span>
+            <h3>${R.esc(p.name)}</h3>
+            <p>${R.esc(p.description)}</p>
+            <span class="go">Sign In ↗</span>
           </a>`
         )
         .join('');
     }
+  }
 
-    const clubsMount = document.getElementById('bms-clubs-list');
-    if (clubsMount && school && school.clubs) {
-      clubsMount.innerHTML = school.clubs
-        .map((c) => `<li style="margin-bottom:6px;">${R.escapeHtml(c)}</li>`)
+  async function initSchool(R, code) {
+    const [schools, news, events] = await Promise.all([
+      R.loadCollection('schools'),
+      R.loadCollection('news'),
+      R.loadCollection('events')
+    ]);
+    const s = (schools.schools || []).find((x) => x.code === code);
+    const ql = document.getElementById('school-links');
+    if (ql && s && s.quickLinks) {
+      ql.innerHTML = s.quickLinks
+        .map((l) => `<a class="btn btn-outline btn-sm" href="${R.esc(l.url)}" target="_blank" rel="noopener noreferrer">${R.esc(l.label)} ↗</a>`)
         .join('');
     }
-
-    const newsMount = document.getElementById('school-news-grid');
-    if (newsMount && newsData.items) {
-      const schoolNews = newsData.items.filter((n) => n.school === code || n.school === 'District').slice(0, 3);
-      R.renderNewsCards(newsMount, schoolNews, 3);
-    }
-
-    const eventsMount = document.getElementById('school-events-list');
-    if (eventsMount && eventsData.items) {
-      const schoolEvents = eventsData.items.filter((e) => e.school === code || e.school === 'District');
-      R.renderEventsList(eventsMount, schoolEvents);
-      const dlBtn = document.getElementById('school-download-ics');
-      if (dlBtn) {
-        dlBtn.addEventListener('click', () =>
-          R.downloadAllICS(schoolEvents, `rhinebeck-${code.toLowerCase()}-calendar.ics`)
-        );
-      }
-    }
+    const evs = (events.items || []).filter((e) => e.school === code || e.school === 'District');
+    R.renderEvents(document.getElementById('school-events'), evs.slice(0, 4));
+    const dl = document.getElementById('school-ics');
+    if (dl) dl.addEventListener('click', () => R.downloadAllICS(evs, `rhinebeck-${code.toLowerCase()}.ics`));
+    R.renderNews(document.getElementById('school-news'), (news.items || []).filter((n) => n.school === code || n.school === 'District'), 3);
   }
 })();

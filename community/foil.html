@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NY FOIL Requests | Community | Rhinebeck CSD</title>
+  <meta name="description" content="Interactive New York Freedom of Information Law (FOIL) request and appeal letter builder for Rhinebeck CSD." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/hawk-seal.svg?v=20261209v2" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261209v2" />
+</head>
+<body data-base=".." data-section="community" data-page="community-foil">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <div class="page-head">
+      <div class="container">
+        <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Community</a> / NY FOIL Requests</div>
+        <h1>Freedom of Information Law (FOIL)</h1>
+        <p class="page-lead">Generate a statutory NY Public Officers Law Article 6 request or appeal locally in your browser.</p>
+        <nav class="subnav" aria-label="Community sections">
+          <a href="index.html">Partners &amp; Welcome</a>
+          <a href="taxes-water.html">Taxes &amp; Water Testing</a>
+          <a href="foil.html" aria-current="page">NY FOIL Requests</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom:28px;">
+          <div class="card card-soft">
+            <h3>Records Access Officer</h3>
+            <p class="small" style="margin:0;"><strong>Ms. Whitney Druker</strong> · P.O. Box 351, Rhinebeck, NY 12572<br /><a href="mailto:wdruker@rhinebeckcsd.org">wdruker@rhinebeckcsd.org</a> · (845) 871-5520 ext. 5522 · <em>5 business days</em></p>
+          </div>
+          <div class="card card-soft">
+            <h3>FOIL Appeals Officer</h3>
+            <p class="small" style="margin:0;"><strong>Mr. Albert Cousins IV</strong>, Superintendent of Schools<br /><a href="mailto:acousins@rhinebeckcsd.org">acousins@rhinebeckcsd.org</a> · (845) 871-5520 ext. 5522 · <em>10 business days</em></p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card no-print">
+            <div class="field">
+              <label for="foil-type">Letter Type</label>
+              <select id="foil-type" class="input">
+                <option value="request">Request for Public Records (Ms. Whitney Druker)</option>
+                <option value="appeal-denial">Appeal of Written Denial (Mr. Albert Cousins IV)</option>
+                <option value="appeal-timeout">Appeal of Failure to Respond (Mr. Albert Cousins IV)</option>
+              </select>
+            </div>
+            <div class="field" id="foil-orig-wrap" style="display:none;">
+              <label for="foil-orig-date">Date of Original Request</label>
+              <input id="foil-orig-date" type="date" class="input" />
+            </div>
+            <div class="field"><label for="foil-name">Your Full Name</label><input id="foil-name" class="input" placeholder="Jane Resident" /></div>
+            <div class="field"><label for="foil-email">Your Email</label><input id="foil-email" type="email" class="input" placeholder="resident@example.com" /></div>
+            <div class="field"><label for="foil-address">Mailing Address or Phone (Optional)</label><input id="foil-address" class="input" placeholder="Rhinebeck, NY 12572" /></div>
+            <div class="field"><label for="foil-records">Specific Public Records Requested</label><textarea id="foil-records" class="input" placeholder="Describe the records with dates or subject matter..."></textarea></div>
+            <div class="field">
+              <label for="foil-format">Delivery Format</label>
+              <select id="foil-format" class="input">
+                <option value="Electronic copy via email (PDF/CSV)">Electronic copy via email</option>
+                <option value="In-person inspection at District Office">In-person inspection</option>
+                <option value="Paper copies mailed to address above">Paper copies via U.S. Mail</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="foil-letter" id="foil-output" aria-live="polite"></div>
+            <div class="btn-row no-print" style="margin-top:14px;">
+              <button type="button" class="btn btn-primary btn-sm" id="foil-copy">Copy Text</button>
+              <a class="btn btn-gold btn-sm" id="foil-mailto" href="mailto:wdruker@rhinebeckcsd.org">Open in Email ↗</a>
+              <button type="button" class="btn btn-outline btn-sm" id="foil-dl">Download .txt</button>
+              <button type="button" class="btn btn-outline btn-sm" id="foil-print">Print</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="../assets/js/app.js?v=20261209v2"></script>
+  <script src="../assets/js/pages.js?v=20261209v2"></script>
+</body>
+</html>

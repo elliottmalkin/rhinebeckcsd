@@ -28,8 +28,8 @@
       severity: 'emergency',
       title: 'Snow Day — All RCSD Schools Closed',
       message: 'Due to hazardous winter road conditions, all Rhinebeck Central School District schools (CLS, BMS, RHS, and Pre-K) are CLOSED today. All after-school and evening activities are canceled.',
-      linkText: 'View District Calendar',
-      linkUrl: 'families.html#calendar',
+      linkText: 'District Calendar',
+      linkUrl: 'families/calendar.html',
       updatedBy: 'Mr. Albert Cousins IV, Superintendent'
     },
     delay2hr: {
@@ -46,8 +46,8 @@
       severity: 'delay',
       title: 'Early Dismissal — No Afternoon Activities',
       message: 'Due to incoming winter weather, BMS/RHS will dismiss at 11:30 AM and CLS will dismiss at 12:30 PM. All after-school athletics, clubs, and late buses are canceled.',
-      linkText: 'Attendance & Dismissal Contacts',
-      linkUrl: 'families.html#contact-router',
+      linkText: 'School & Bus Contacts',
+      linkUrl: 'families/contact.html',
       updatedBy: 'Office of the Superintendent'
     },
     clear: {
@@ -55,8 +55,8 @@
       severity: 'info',
       title: 'District Schedule Normal',
       message: 'All Rhinebeck Central School District schools are operating on a normal schedule.',
-      linkText: 'View District Calendar',
-      linkUrl: 'families.html#calendar',
+      linkText: 'District Calendar',
+      linkUrl: 'families/calendar.html',
       updatedBy: 'Office of the Superintendent'
     }
   };

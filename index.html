@@ -3,111 +3,89 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rhinebeck Central School District | Create. Connect. Contribute.</title>
-  <meta name="description" content="Official website of the Rhinebeck Central School District (CLS, BMS, RHS) in Rhinebeck, NY — schools, portals, news, calendar, and Board of Education." />
-  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg?v=20261209" />
-  <link rel="stylesheet" href="assets/css/main.css?v=20261209" />
+  <title>Rhinebeck Central School District</title>
+  <meta name="description" content="Rhinebeck Central School District in Rhinebeck, NY — Chancellor Livingston Elementary, Bulkeley Middle School, and Rhinebeck High School." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/hawk-seal.svg?v=20261209v2" />
+  <link rel="stylesheet" href="assets/css/main.css?v=20261209v2" />
 </head>
-<body data-base="." data-page="home">
+<body data-base="." data-section="home" data-page="home">
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <!-- Hero: Single Iconic Motto H1 — Zero Pill/Title Redundancy -->
-    <section class="hero" aria-label="Welcome to Rhinebeck Central School District">
-      <img class="hero-photo" src="assets/img/photos/rhs.jpg" alt="Rhinebeck High School campus exterior in Rhinebeck, New York" />
+    <section class="hero" aria-label="Rhinebeck Central School District">
+      <img class="hero-photo" src="assets/img/photos/rhs.jpg" alt="Rhinebeck High School exterior on North Park Road in Rhinebeck, New York" />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-content">
+        <div class="hero-body">
           <h1>Create. Connect. Contribute.</h1>
-          <p class="hero-lead">
-            Preparing Pre-K through Grade 12 learners across Rhinebeck’s three public schools with curiosity, purpose, and generosity of spirit.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="families.html">Family Portals &amp; Calendar</a>
-            <a class="btn btn-outline-light" href="district.html">District &amp; Departments</a>
+          <p>Public education for Pre-K through Grade 12 learners across Rhinebeck’s three schools.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="families/index.html">Family Portals</a>
+            <a class="btn btn-ghost-light" href="families/calendar.html">School Calendar</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Essential 6-Item Quick Access Bar -->
-    <section class="quick-strip" aria-label="Quick portals and links">
+    <section class="portal-strip" aria-label="Quick portals">
       <div class="container">
-        <div class="quick-grid">
-          <a class="quick-item" href="https://st10.schooltool.com/rhinebeck/" target="_blank" rel="noopener noreferrer">
-            <strong>SchoolTool ↗</strong>
-            <span>Grades &amp; Attendance</span>
-          </a>
-          <a class="quick-item" href="https://rhinebeckcsd.instructure.com/login/ldap" target="_blank" rel="noopener noreferrer">
-            <strong>Canvas LMS ↗</strong>
-            <span>BMS &amp; RHS Courses</span>
-          </a>
-          <a class="quick-item" href="https://launchpad.classlink.com/rhinebeckcsd" target="_blank" rel="noopener noreferrer">
-            <strong>ClassLink ↗</strong>
-            <span>Student &amp; Staff SSO</span>
-          </a>
-          <a class="quick-item" href="https://www.myschoolbucks.com/" target="_blank" rel="noopener noreferrer">
-            <strong>Meals &amp; Menus ↗</strong>
-            <span>MySchoolBucks</span>
-          </a>
-          <a class="quick-item" href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer">
-            <strong>Hawks Athletics ↗</strong>
-            <span>Schedules &amp; Teams</span>
-          </a>
-          <a class="quick-item" href="https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open" target="_blank" rel="noopener noreferrer">
-            <strong>BoardDocs ↗</strong>
-            <span>Agendas &amp; Policies</span>
-          </a>
+        <div class="portal-strip-grid">
+          <a href="https://st10.schooltool.com/rhinebeck/" target="_blank" rel="noopener noreferrer"><strong>SchoolTool ↗</strong><span>Grades &amp; Attendance</span></a>
+          <a href="https://rhinebeckcsd.instructure.com/login/ldap" target="_blank" rel="noopener noreferrer"><strong>Canvas LMS ↗</strong><span>Coursework</span></a>
+          <a href="https://launchpad.classlink.com/rhinebeckcsd" target="_blank" rel="noopener noreferrer"><strong>ClassLink ↗</strong><span>Student SSO</span></a>
+          <a href="https://rhinebeckathletics.com/" target="_blank" rel="noopener noreferrer"><strong>Athletics ↗</strong><span>Hawks Schedules</span></a>
+          <a href="https://go.boarddocs.com/ny/rhinebeck/Board.nsf/vpublic?open" target="_blank" rel="noopener noreferrer"><strong>BoardDocs ↗</strong><span>Agendas &amp; Policies</span></a>
         </div>
       </div>
     </section>
 
-    <!-- Our Three Schools -->
-    <section class="section" aria-labelledby="schools-heading">
+    <section class="section" aria-labelledby="schools-h">
       <div class="container">
-        <div class="section-header">
-          <h2 id="schools-heading" style="margin:0;">Our Schools</h2>
-          <a class="btn btn-outline btn-sm" href="district.html#departments">Registration, Buses &amp; Departments →</a>
+        <div class="section-bar">
+          <h2 id="schools-h">Our Schools</h2>
+          <a class="more-link" href="families/registration.html">Registration, Buses &amp; Meals →</a>
         </div>
-        <div class="grid-3" id="home-schools-grid"></div>
+        <div class="grid-3" id="home-schools"></div>
       </div>
     </section>
 
-    <!-- What's New & Upcoming Dates -->
-    <section class="section section-paper" id="news" aria-labelledby="news-heading">
+    <section class="section section-paper" id="news" aria-labelledby="news-h">
       <div class="container">
-        <div class="section-header">
-          <h2 id="news-heading" style="margin:0;">What’s New</h2>
-          <a class="btn btn-outline btn-sm" href="https://rhinebeckcsd.org/news/what_s_new" target="_blank" rel="noopener noreferrer">All News ↗</a>
+        <div class="section-bar">
+          <h2 id="news-h">What’s New</h2>
+          <a class="more-link" href="https://rhinebeckcsd.org/news/what_s_new" target="_blank" rel="noopener noreferrer">News Archive ↗</a>
         </div>
-        <div class="grid-3" id="home-news-grid" style="margin-bottom:48px;"></div>
+        <div class="grid-3" id="home-news" style="margin-bottom:56px;"></div>
 
-        <div class="grid-split">
+        <div class="split">
           <div>
-            <div class="section-header" style="margin-bottom:18px;">
-              <h2 style="margin:0;">Upcoming Dates</h2>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" id="home-download-all-ics">Download (.ics)</button>
-                <a class="btn btn-outline btn-sm" href="families.html#calendar">Full Calendar →</a>
-              </div>
+            <div class="section-bar">
+              <h2>Upcoming Dates</h2>
+              <a class="more-link" href="families/calendar.html">Full Calendar →</a>
             </div>
-            <div class="event-list" id="home-events-list"></div>
+            <div class="event-list" id="home-events"></div>
           </div>
 
-          <aside class="card" aria-labelledby="snapshot-heading">
-            <h2 id="snapshot-heading" style="font-size:1.4rem;margin-bottom:12px;">2026–2027 Priorities &amp; Votes</h2>
-            <ul id="home-goals-list" style="padding-left:18px;font-size:0.92rem;margin:0 0 18px;"></ul>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-              <div style="background:var(--purple-tint);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--purple-border);">
-                <div style="font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--purple-royal);">82.3% / 76.2%</div>
-                <div style="font-size:0.78rem;font-weight:700;color:var(--purple-deep);">Oct. 2026 Capital Project</div>
-              </div>
-              <div style="background:var(--purple-tint);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--purple-border);">
-                <div style="font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--purple-royal);">81.7%</div>
-                <div style="font-size:0.78rem;font-weight:700;color:var(--purple-deep);">2026–27 School Budget</div>
-              </div>
+          <aside>
+            <h2 style="margin-bottom:16px;">Key District Links</h2>
+            <div class="link-list">
+              <a class="link-row" href="board/capital-project.html">
+                <div><strong>2026 Capital Project</strong><br /><span>Prop 1 (82.3%) &amp; Prop 2 (76.2%) passed Oct. 20</span></div>
+                <strong>→</strong>
+              </a>
+              <a class="link-row" href="board/budget.html">
+                <div><strong>2026–2027 School Budget</strong><br /><span>Passed 379–85 (81.7%)</span></div>
+                <strong>→</strong>
+              </a>
+              <a class="link-row" href="board/goals.html">
+                <div><strong>2026–2027 District Goals</strong><br /><span>Attendance, Responsible Tech/AI &amp; Sustainability</span></div>
+                <strong>→</strong>
+              </a>
+              <a class="link-row" href="families/contact.html">
+                <div><strong>Who Do I Contact?</strong><br /><span>Find the right teacher, office, or department</span></div>
+                <strong>→</strong>
+              </a>
             </div>
-            <a class="btn btn-primary btn-sm" href="board.html">Board, Goals &amp; Vote Results →</a>
           </aside>
         </div>
       </div>
@@ -115,7 +93,7 @@
   </main>
 
   <div id="site-footer-mount"></div>
-  <script src="assets/js/app.js?v=20261209"></script>
-  <script src="assets/js/pages.js?v=20261209"></script>
+  <script src="assets/js/app.js?v=20261209v2"></script>
+  <script src="assets/js/pages.js?v=20261209v2"></script>
 </body>
 </html>

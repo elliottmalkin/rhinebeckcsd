@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v17';
+  const VER = '20261209v18';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
@@ -182,10 +182,10 @@
           </div>
 
           <nav class="mobile-ribbon" id="mobile-ribbon" aria-label="Mobile section navigation">
-            <button type="button" class="ribbon-item" data-ribbon-tray="schools" aria-expanded="false" ${section === 'schools' ? 'aria-current="page"' : ''}>Schools</button>
+            <button type="button" class="ribbon-item" data-ribbon-tray="schools" aria-expanded="false" ${section === 'schools' ? 'aria-current="page"' : ''}>Schools ${CHEVRON_SVG}</button>
             <a class="ribbon-item" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
             <a class="ribbon-item" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
-            <button type="button" class="ribbon-item" data-ribbon-tray="district" aria-expanded="false" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>District</button>
+            <button type="button" class="ribbon-item" data-ribbon-tray="district" aria-expanded="false" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>District ${CHEVRON_SVG}</button>
             <a class="ribbon-item" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
           </nav>
           <div class="mobile-ribbon-tray" id="mobile-ribbon-tray" hidden></div>

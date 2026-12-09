@@ -512,28 +512,17 @@ p { margin-top: 0; }
 .btn-ghost-light:hover { background: var(--white); color: var(--purple-deep); }
 .btn-sm { padding: 6px 12px; font-size: 0.84rem; }
 
-/* Quick Portal Strip (Homepage) */
+/* Quick Portal Strip (Homepage — shares .portal-card styling with subpages) */
 .portal-strip {
   border-bottom: 1px solid var(--line);
-  background: var(--white);
-  padding: 18px 0;
+  background: var(--paper);
+  padding: 28px 0;
 }
 .portal-strip-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
 }
-.portal-strip a {
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
-  background: var(--paper);
-  display: block;
-}
-.portal-strip a:hover { border-color: var(--purple); background: var(--purple-soft); }
-.portal-strip strong { display: block; font-size: 0.92rem; color: var(--purple-deep); }
-.portal-strip span { font-size: 0.78rem; color: var(--ink-3); }
 
 /* --------------------------------------------------------------------------
    Grids, Cards, Lists & Tables (Airy, Low-Density)
@@ -561,11 +550,15 @@ p { margin-top: 0; }
   background: var(--white);
   text-decoration: none;
   color: var(--ink);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.portal-card:hover { border-color: var(--purple); background: var(--purple-soft); }
+.portal-card:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+  box-shadow: 0 2px 8px rgba(76, 42, 121, 0.08);
+}
 .portal-card h3 { color: var(--purple-deep); margin-bottom: 6px; font-size: 1.02rem; }
-.portal-card p { font-size: 0.88rem; color: var(--ink-2); margin: 0; }
+.portal-card p { font-size: 0.88rem; color: var(--ink-2); margin: 0; line-height: 1.45; }
 .portal-card .go { margin-top: 12px; font-size: 0.84rem; font-weight: 700; color: var(--purple); }
 
 /* School Cards (Homepage) */
@@ -796,8 +789,19 @@ textarea.input { min-height: 100px; resize: vertical; }
   color: var(--ink);
 }
 .search-list a:hover { background: var(--purple-soft); border-color: var(--purple); }
-.search-list strong { display: block; color: var(--purple-deep); font-size: 0.93rem; }
-.search-list span { font-size: 0.82rem; color: var(--ink-3); }
+.search-list strong {
+  display: block;
+  color: var(--purple-deep);
+  font-size: 0.93rem;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.search-list span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  line-height: 1.25;
+}
 
 /* --------------------------------------------------------------------------
    Clean Calm Footer
@@ -849,6 +853,9 @@ textarea.input { min-height: 100px; resize: vertical; }
 }
 @media (max-width: 800px) {
   .mobile-btn { display: inline-flex; }
+  #open-search .search-label { display: none; }
+  #open-search { padding: 7px 10px; }
+  #open-search .search-icon { width: 14px; height: 14px; }
   .main-nav {
     display: none;
     position: absolute;
@@ -868,7 +875,10 @@ textarea.input { min-height: 100px; resize: vertical; }
   .tool-link { display: none; }
 }
 @media (max-width: 560px) {
-  .portal-strip-grid { grid-template-columns: repeat(2, 1fr); }
+  .container { padding: 0 16px; }
+  .header-inner { gap: 10px; }
+  .brand-title { font-size: 1.02rem; }
+  .portal-strip-grid { grid-template-columns: 1fr; }
   .grid-4, .footer-grid { grid-template-columns: 1fr; }
   .event-row { grid-template-columns: 58px 1fr; }
   .event-row .btn { grid-column: 1 / -1; justify-self: start; }

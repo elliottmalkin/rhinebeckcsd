@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v3';
+  const VER = '20261209v4';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
@@ -163,7 +163,7 @@
             </nav>
 
             <div class="header-tools">
-              <button type="button" class="icon-btn" id="open-search" aria-label="Search site">${SEARCH_SVG}<span>Search</span></button>
+              <button type="button" class="icon-btn" id="open-search" aria-label="Search site">${SEARCH_SVG}<span class="search-label">Search</span></button>
               <div class="a11y-wrap" id="a11y-wrap">
                 <button type="button" class="icon-btn" id="a11y-toggle" aria-expanded="false" aria-label="Display and accessibility options">Aa</button>
                 <div class="a11y-popover" role="dialog" aria-label="Accessibility display settings">

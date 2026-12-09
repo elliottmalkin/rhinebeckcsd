@@ -991,25 +991,25 @@ textarea.input { min-height: 100px; resize: vertical; }
 .mobile-ribbon-tray {
   background: var(--nav-tray);
   border-top: 1px solid var(--purple-line);
+  padding: 10px 0;
 }
 .mobile-ribbon-tray[hidden] { display: none; }
 .ribbon-tray-inner {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 10px;
-  padding-bottom: 10px;
 }
 .mobile-ribbon-tray a {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
+  padding: 7px 12px;
   border-radius: 5px;
   background: var(--white);
   border: 1px solid var(--purple-line);
   color: var(--purple-deep);
   font-size: 0.84rem;
   font-weight: 700;
+  line-height: 1.25;
   text-decoration: none;
 }
 .mobile-ribbon-tray a:hover {
@@ -1264,7 +1264,7 @@ textarea.input { min-height: 100px; resize: vertical; }
   .brand-short { display: inline; }
 }
 @media (max-width: 560px) {
-  .container { padding: 0 16px; }
+  .container { padding-left: 16px; padding-right: 16px; }
   .header-inner { gap: 8px; height: 64px; }
   .brand { gap: 9px; }
   .brand img { width: 36px; height: 36px; }

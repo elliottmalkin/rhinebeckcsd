@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v19';
+  const VER = '20261209v20';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
@@ -133,35 +133,6 @@
               <span class="brand-title">Rhinebeck CSD</span>
             </a>
 
-            <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
-              <div class="nav-dropdown" data-dropdown="schools">
-                <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="schools-menu" ${section === 'schools' ? 'aria-current="page"' : ''}>
-                  Schools ${CHEVRON_SVG}
-                </button>
-                <div class="nav-menu" id="schools-menu">
-                  <a href="${url('schools/cls.html')}"><strong>Chancellor Livingston</strong><span>Pre-K – Grade 5</span></a>
-                  <a href="${url('schools/bms.html')}"><strong>Bulkeley Middle School</strong><span>Grades 6 – 8</span></a>
-                  <a href="${url('schools/rhs.html')}"><strong>Rhinebeck High School</strong><span>Grades 9 – 12</span></a>
-                </div>
-              </div>
-              <a class="nav-link" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
-              <a class="nav-link" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
-              <div class="nav-dropdown" data-dropdown="district">
-                <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="district-menu" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>
-                  District ${CHEVRON_SVG}
-                </button>
-                <div class="nav-menu" id="district-menu">
-                  <a href="${url('district/index.html')}"><strong>Mission &amp; Vision</strong><span>Create. Connect. Contribute.</span></a>
-                  <a href="${url('board/index.html')}"><strong>Board of Education</strong><span>Meetings, Capital Project &amp; Budget</span></a>
-                  <a href="${url('district/departments.html')}"><strong>Departments</strong><span>District Offices &amp; Services</span></a>
-                  <a href="${url('district/directory.html')}"><strong>Directory</strong><span>Leadership &amp; Building Contacts</span></a>
-                  <a href="${url('district/committees.html')}"><strong>Committees &amp; Newsletters</strong><span>CDEP, Wellness &amp; Publications</span></a>
-                  <a href="${url('district/policies.html')}"><strong>Policies &amp; Privacy</strong><span>Safety, Ed Law § 2-d &amp; ADA</span></a>
-                </div>
-              </div>
-              <a class="nav-link" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
-            </nav>
-
             <div class="header-tools">
               <button type="button" class="icon-btn" id="open-search" aria-label="Search site">${SEARCH_SVG}<span class="search-label">Search</span></button>
               <div class="a11y-wrap" id="a11y-wrap">
@@ -177,16 +148,18 @@
                   <button type="button" class="a11y-chip" style="width:100%;" data-a11y-contrast="toggle">High Contrast Mode</button>
                 </div>
               </div>
-              <button type="button" class="icon-btn mobile-btn" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+              <button type="button" class="icon-btn" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
             </div>
           </div>
 
-          <nav class="mobile-ribbon" id="mobile-ribbon" aria-label="Mobile section navigation">
-            <button type="button" class="ribbon-item" data-ribbon-tray="schools" aria-expanded="false" ${section === 'schools' ? 'aria-current="page"' : ''}>Schools ${CHEVRON_SVG}</button>
-            <a class="ribbon-item" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
-            <a class="ribbon-item" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
-            <button type="button" class="ribbon-item" data-ribbon-tray="district" aria-expanded="false" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>District ${CHEVRON_SVG}</button>
-            <a class="ribbon-item" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
+          <nav class="mobile-ribbon" id="mobile-ribbon" aria-label="Primary navigation">
+            <div class="container ribbon-inner">
+              <button type="button" class="ribbon-item" data-ribbon-tray="schools" aria-expanded="false" aria-controls="mobile-ribbon-tray" ${section === 'schools' ? 'aria-current="page"' : ''}>Schools ${CHEVRON_SVG}</button>
+              <a class="ribbon-item" href="${url('families/index.html')}" ${section === 'families' ? 'aria-current="page"' : ''}>Families</a>
+              <a class="ribbon-item" href="${url('staff/index.html')}" ${section === 'staff' ? 'aria-current="page"' : ''}>Staff</a>
+              <button type="button" class="ribbon-item" data-ribbon-tray="district" aria-expanded="false" aria-controls="mobile-ribbon-tray" ${section === 'district' || section === 'board' ? 'aria-current="page"' : ''}>District ${CHEVRON_SVG}</button>
+              <a class="ribbon-item" href="${url('community/index.html')}" ${section === 'community' ? 'aria-current="page"' : ''}>Community</a>
+            </div>
           </nav>
           <div class="mobile-ribbon-tray" id="mobile-ribbon-tray" hidden></div>
         </header>
@@ -366,24 +339,7 @@
       })
     );
 
-    const dropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
     const a11y = document.getElementById('a11y-wrap');
-    dropdowns.forEach((dd) => {
-      const btn = dd.querySelector('button');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        const willOpen = !dd.classList.contains('open');
-        dropdowns.forEach((other) => {
-          other.classList.remove('open');
-          const ob = other.querySelector('button');
-          if (ob) ob.setAttribute('aria-expanded', 'false');
-        });
-        if (willOpen) {
-          dd.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
     if (a11y) {
       const btn = document.getElementById('a11y-toggle');
       btn.addEventListener('click', () => {
@@ -392,20 +348,13 @@
       });
     }
     document.addEventListener('click', (e) => {
-      dropdowns.forEach((dd) => {
-        if (!dd.contains(e.target)) {
-          dd.classList.remove('open');
-          const b = dd.querySelector('button');
-          if (b) b.setAttribute('aria-expanded', 'false');
-        }
-      });
       if (a11y && !a11y.contains(e.target)) {
         a11y.classList.remove('open');
         document.getElementById('a11y-toggle').setAttribute('aria-expanded', 'false');
       }
     });
 
-    // Mobile Sticky Ribbon Sub-Trays (Option 1A)
+    // Unified Sticky Section Ribbon Sub-Trays (Desktop & Mobile)
     const ribbon = document.getElementById('mobile-ribbon');
     const ribbonTray = document.getElementById('mobile-ribbon-tray');
     const ribbonTrays = {
@@ -444,7 +393,7 @@
         }
         closeRibbonTray();
         if (ribbonTray && ribbonTrays[key]) {
-          ribbonTray.innerHTML = ribbonTrays[key];
+          ribbonTray.innerHTML = `<div class="container ribbon-tray-inner">${ribbonTrays[key]}</div>`;
           ribbonTray.hidden = false;
           activeRibbonKey = key;
           btn.setAttribute('aria-expanded', 'true');
@@ -458,7 +407,7 @@
       }
     });
 
-    // Hybrid 2A x 2B Deep Eggplant Slide-Over Accordion Drawer
+    // Hybrid 2A x 2B Deep Eggplant Slide-Over Accordion Drawer (Desktop & Mobile)
     const mob = document.getElementById('mobile-toggle');
     const drawer = document.getElementById('mobile-drawer');
     const drawerBg = document.getElementById('mobile-drawer-bg');
@@ -508,7 +457,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) closeDrawer();
+      if (e.key !== 'Escape') return;
+      if (drawer && drawer.classList.contains('open')) closeDrawer();
+      if (activeRibbonKey) closeRibbonTray();
+      if (a11y && a11y.classList.contains('open')) {
+        a11y.classList.remove('open');
+        const btn = document.getElementById('a11y-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
     });
 
     // Global Search (Public hierarchy only — zero CMS entries)

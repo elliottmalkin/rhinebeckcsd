@@ -157,7 +157,7 @@ a:hover { color: var(--purple-deep); }
 .alert-bar a { color: inherit; font-weight: 700; }
 
 /* --------------------------------------------------------------------------
-   Single Clean Header (Zero Utility-Bar Clutter)
+   Unified Two-Bar Site Header (Brand + Tools Top Row, Section Ribbon Below)
    -------------------------------------------------------------------------- */
 .site-header {
   background: var(--white);
@@ -171,7 +171,7 @@ a:hover { color: var(--purple-deep); }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  height: 74px;
+  height: 68px;
 }
 .brand {
   display: inline-flex;
@@ -189,75 +189,12 @@ a:hover { color: var(--purple-deep); }
   letter-spacing: -0.01em;
 }
 
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.nav-link {
-  padding: 8px 12px 6px;
-  font-size: 0.93rem;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  border-radius: 5px 5px 0 0;
-  border-bottom: 2.5px solid transparent;
-  white-space: nowrap;
-}
-.nav-link:hover {
-  background: var(--purple-soft);
-  color: var(--purple);
-}
-
-.nav-dropdown { position: relative; }
-.nav-dropdown-btn {
-  background: none;
-  border: none;
-  border-bottom: 2.5px solid transparent;
-  font-family: inherit;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.nav-link[aria-current="page"],
-.nav-dropdown-btn[aria-current="page"] {
-  color: var(--purple);
-  border-bottom-color: var(--purple);
-  background: transparent;
-}
 .nav-chevron {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
   transition: transform 0.15s ease;
 }
-.nav-dropdown.open .nav-chevron { transform: rotate(180deg); }
-.nav-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 224px;
-  background: var(--white);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgba(39, 22, 64, 0.12);
-  padding: 5px;
-  display: none;
-  z-index: 500;
-}
-.nav-dropdown.open .nav-menu { display: block; }
-.nav-menu a {
-  display: block;
-  padding: 8px 10px;
-  border-radius: 4px;
-  text-decoration: none;
-  color: var(--ink);
-  line-height: 1.2;
-}
-.nav-menu a:hover { background: var(--purple-soft); }
-.nav-menu strong { display: block; font-size: 0.9rem; line-height: 1.2; color: var(--purple-deep); }
-.nav-menu span { display: block; font-size: 0.77rem; line-height: 1.2; color: var(--ink-3); margin-top: 1px; }
 
 .header-tools {
   display: flex;
@@ -341,8 +278,6 @@ a:hover { color: var(--purple-deep); }
   border-color: var(--purple);
 }
 
-.mobile-btn { display: none; }
-
 /* --------------------------------------------------------------------------
    Typography & Spacing
    -------------------------------------------------------------------------- */
@@ -411,7 +346,7 @@ p { margin-top: 0; }
 .page-head {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
-  padding: 36px 0 0;
+  padding: 34px 0 24px;
 }
 .page-head.no-subnav { padding-bottom: 32px; }
 .breadcrumb {
@@ -425,29 +360,37 @@ p { margin-top: 0; }
   font-size: 1.06rem;
   color: var(--ink-2);
   max-width: 62ch;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .page-head.no-subnav .page-lead { margin-bottom: 0; }
 
 .subnav {
   display: flex;
-  gap: 24px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 0;
 }
 .subnav a {
-  padding: 12px 2px;
-  font-size: 0.9rem;
+  padding: 7px 13px;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--ink-2);
+  line-height: 1.25;
+  color: var(--purple-deep);
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
   text-decoration: none;
-  border-bottom: 3px solid transparent;
   white-space: nowrap;
 }
-.subnav a:hover { color: var(--purple-deep); }
+.subnav a:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+  color: var(--purple);
+}
 .subnav a[aria-current="page"] {
-  color: var(--purple-deep);
-  border-bottom-color: var(--purple);
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
 }
 
 /* --------------------------------------------------------------------------
@@ -989,40 +932,43 @@ textarea.input { min-height: 100px; resize: vertical; }
 .footer-bottom a:hover { color: var(--white); text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
-   Mobile Sticky Section Ribbon (Option 1A) &
+   Unified Sticky Section Ribbon (Desktop & Mobile) &
    Deep Eggplant Slide-Over Accordion Drawer (Hybrid 2A x 2B)
    -------------------------------------------------------------------------- */
 .mobile-ribbon {
-  display: none;
+  display: block;
   background: var(--paper);
   border-top: 1px solid var(--line);
-  padding: 0 14px;
+}
+.ribbon-inner {
+  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  justify-content: flex-start;
+  gap: 30px;
   overflow-x: auto;
   scrollbar-width: none;
 }
-.mobile-ribbon::-webkit-scrollbar { display: none; }
+.ribbon-inner::-webkit-scrollbar { display: none; }
 .ribbon-item {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   background: none;
   border: none;
   border-bottom: 2.5px solid transparent;
-  padding: 10px 3px 8px;
+  padding: 11px 2px 9px;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 }
 .ribbon-item .nav-chevron {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   transition: transform 0.15s ease;
 }
 .ribbon-item.tray-open .nav-chevron {
@@ -1040,21 +986,24 @@ textarea.input { min-height: 100px; resize: vertical; }
 .mobile-ribbon-tray {
   background: var(--purple-soft);
   border-top: 1px solid var(--purple-line);
-  padding: 10px 14px;
+}
+.mobile-ribbon-tray[hidden] { display: none; }
+.ribbon-tray-inner {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
-.mobile-ribbon-tray[hidden] { display: none; }
 .mobile-ribbon-tray a {
   display: inline-flex;
   align-items: center;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 5px;
   background: var(--white);
   border: 1px solid var(--purple-line);
   color: var(--purple-deep);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -1083,7 +1032,7 @@ textarea.input { min-height: 100px; resize: vertical; }
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(88vw, 352px);
+  width: min(88vw, 360px);
   background: var(--purple-deep);
   color: var(--white);
   z-index: 950;
@@ -1241,41 +1190,18 @@ textarea.input { min-height: 100px; resize: vertical; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 800px) {
-  .mobile-btn { display: inline-flex; }
-  .mobile-ribbon { display: flex; }
   #open-search .search-label { display: none; }
   #open-search { width: 36px; padding: 0; }
-  .main-nav { display: none; }
+  .ribbon-inner { justify-content: space-between; gap: 4px; }
+  .ribbon-item { gap: 2px; padding: 10px 0 8px; font-size: 0.78rem; }
+  .ribbon-item .nav-chevron { width: 11px; height: 11px; }
+  .mobile-ribbon-tray a { padding: 6px 11px; font-size: 0.82rem; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .tool-link { display: none; }
   .page-head { padding: 28px 0 22px; }
   .page-head.no-subnav { padding-bottom: 26px; }
   .page-lead { margin-bottom: 18px; }
-  .subnav {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    gap: 8px;
-  }
-  .subnav a {
-    padding: 7px 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    line-height: 1.25;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    background: var(--white);
-    color: var(--purple-deep);
-  }
-  .subnav a:hover {
-    border-color: var(--purple);
-    background: var(--purple-soft);
-    color: var(--purple);
-  }
-  .subnav a[aria-current="page"] {
-    background: var(--purple);
-    border-color: var(--purple);
-    color: var(--white);
-  }
+  .subnav a { padding: 7px 12px; font-size: 0.82rem; }
 }
 @media (max-width: 560px) {
   .container { padding: 0 16px; }

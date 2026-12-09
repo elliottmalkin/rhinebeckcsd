@@ -9,7 +9,7 @@
   const PREVIEW_PREFIX = 'rcsd_cms_preview_';
   const FONT_KEY = 'rcsd_a11y_font';
   const CONTRAST_KEY = 'rcsd_a11y_contrast';
-  const VER = '20261209v8';
+  const VER = '20261209v9';
 
   const CHEVRON_SVG = `<svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SEARCH_SVG = `<svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2.1"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`;
@@ -216,7 +216,8 @@
                 <h3>Families &amp; Staff</h3>
                 <ul class="footer-links">
                   <li><a href="${url('families/index.html')}">Parent &amp; Student Portals</a></li>
-                  <li><a href="${url('families/calendar.html')}">District Calendar (.ics)</a></li>
+                  <li><a href="${url('assets/docs/rcsd-2026-27-one-page-calendar.pdf')}" target="_blank" rel="noopener noreferrer">Printable 2026–27 Calendar ↗</a></li>
+                  <li><a href="${url('families/calendar.html')}">Live Calendar &amp; Subscriptions</a></li>
                   <li><a href="${url('families/registration.html')}">Registration, Buses &amp; Meals</a></li>
                   <li><a href="${url('families/contact.html')}">Who Do I Contact?</a></li>
                   <li><a href="${url('staff/index.html')}">Staff Portals</a></li>
@@ -364,7 +365,8 @@
           { title: 'Rhinebeck High School & Bell Schedules', type: 'School', desc: '45 N. Park Rd, Principal Dr. Edwin Davenport, Regular & 2-Hour Delay blocks, Attendance Note', href: url('schools/rhs.html') },
           { title: 'RHS Guidance, Course Catalog, Rhinebeck Reality & SAAC', type: 'RHS', desc: 'Program of Studies, Naviance, Junior Year Blueprint, Scholarships, AP, Hawks Athletics', href: url('schools/rhs-guidance.html') },
           { title: 'Families: Parent & Student Portals', type: 'Families', desc: 'SchoolTool, Canvas, ClassLink, MySchoolBucks, Naviance, Athletics, Peachjar', href: url('families/index.html') },
-          { title: 'District & School Calendar (.ics)', type: 'Families', desc: 'Filterable calendar with .ics export + District, CLS, BMS, RHS Google Calendars', href: url('families/calendar.html') },
+          { title: '2026–2027 Printable Full-Year District Calendar (One-Page PDF)', type: 'Calendar', desc: 'BOE-approved holidays, recesses, 2-hour late arrivals, conference days, and Commencement', href: url('assets/docs/rcsd-2026-27-one-page-calendar.pdf') },
+          { title: 'Live District & School Calendar (Apple, Google, Outlook)', type: 'Families', desc: 'Printable full-year PDF, interactive CLS/BMS/RHS calendar, and Apple/Google/Outlook iCal feeds', href: url('families/calendar.html') },
           { title: 'Who Do I Contact? Communication Router', type: 'Families', desc: 'Step-by-step escalation guide and main school & bus phone numbers', href: url('families/contact.html') },
           { title: 'Registration, Transportation & Meals', type: 'Families', desc: 'Online Pre-Registration, Coverage Map, First Student buses, Lunch Menus', href: url('families/registration.html') },
           { title: 'Parent Guides, Summer Mailing & Forms', type: 'Families', desc: '2026–27 Summer Mailing, SchoolMessenger App, Canvas Guide, District Forms', href: url('families/guides.html') },

@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calendar | Families | Rhinebeck CSD</title>
-  <meta name="description" content="Rhinebeck CSD district and school calendars with .ics downloads and live Google Calendar links." />
-  <link rel="icon" type="image/svg+xml" href="../assets/img/hawk-seal.svg?v=20261209v8" />
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261209v8" />
+  <meta name="description" content="2026–2027 Rhinebeck CSD Full-Year Printable District Calendar (PDF), live color-coded school calendar, and Apple, Google, and Outlook subscriptions." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/hawk-seal.svg?v=20261209v9" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261209v9" />
 </head>
 <body data-base=".." data-section="families" data-page="families-calendar">
   <div id="site-header-mount"></div>
@@ -16,7 +16,7 @@
       <div class="container">
         <div class="breadcrumb"><a href="index.html">Families</a></div>
         <h1>District &amp; School Calendar</h1>
-        <p class="page-lead">Filter by campus, export standard <code>.ics</code> files, or open full school calendars.</p>
+        <p class="page-lead">Download the printable 2026–2027 full-year calendar, browse live building schedules, or subscribe in Apple, Google, or Outlook Calendar.</p>
         <nav class="subnav" aria-label="Families sections">
           <a href="index.html">Portals</a>
           <a href="calendar.html" aria-current="page">Calendar</a>
@@ -29,46 +29,184 @@
 
     <section class="section">
       <div class="container">
+
+        <!-- 1. PRIMARY: Full-Year Printable District Calendar -->
+        <div class="cal-printable" id="printable" style="margin-bottom:48px;">
+          <div class="cal-printable-top">
+            <div style="max-width:60ch;">
+              <span class="meta-line">2026–2027 School Year · BOE Approved</span>
+              <h2 style="margin-bottom:8px;">Full-Year Printable District Calendar</h2>
+              <p class="muted" style="font-size:0.94rem;margin:0;">
+                Single-page printable refrigerator calendar with all holidays, recesses, Superintendent Conference Days, 2-hour late arrivals, and emergency make-up dates (184 student days).
+              </p>
+            </div>
+            <div class="btn-row" style="align-self:center;">
+              <a class="btn btn-gold" href="../assets/docs/rcsd-2026-27-one-page-calendar.pdf" target="_blank" rel="noopener noreferrer">Printable One-Page Calendar ↗</a>
+              <a class="btn btn-outline" href="https://www.rhinebeckcsd.org/UserFiles/Servers/Server_58774/File/District/District%20Calendar/2026-27/Rhinebeck%202026-27%20Calendar%20vf.pdf" target="_blank" rel="noopener noreferrer">Full Wall Calendar Booklet ↗</a>
+              <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/1jPP3czDpJaBddKjkqoVVkZ50LY4HftnzLhJdisAi3gk/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">RHS Letter Days ↗</a>
+            </div>
+          </div>
+
+          <details>
+            <summary>View 2026–2027 Key Holidays, Recesses &amp; 2-Hour Late Arrivals</summary>
+            <div class="table-wrap" style="margin-top:14px;">
+              <table>
+                <thead><tr><th>Date</th><th>Schedule / Observance</th><th>Date</th><th>Schedule / Observance</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Sept. 3 &amp; 8</strong></td><td>Superintendent Conference Days (No Students)</td><td><strong>Jan. 18</strong></td><td>Martin Luther King Jr. Day (Closed)</td></tr>
+                  <tr><td><strong>Sept. 7</strong></td><td>Labor Day (Closed)</td><td><strong>Jan. 26–29</strong></td><td>Regents Exams</td></tr>
+                  <tr><td><strong>Sept. 9</strong></td><td>First Day of School</td><td><strong>Feb. 5</strong></td><td>2-Hour Late Arrival (Faculty PD)</td></tr>
+                  <tr><td><strong>Sept. 21</strong></td><td>Yom Kippur (Closed)</td><td><strong>Feb. 15</strong></td><td>Presidents’ Day (Closed)</td></tr>
+                  <tr><td><strong>Oct. 2</strong></td><td>2-Hour Late Arrival (Faculty PD)</td><td><strong>Mar. 22–26</strong></td><td>Spring Recess (Closed)</td></tr>
+                  <tr><td><strong>Oct. 12</strong></td><td>Columbus Day (Closed)</td><td><strong>Apr. 2</strong></td><td>2-Hour Late Arrival (Faculty PD)</td></tr>
+                  <tr><td><strong>Nov. 3</strong></td><td>Superintendent Conference Day (No Students)</td><td><strong>Apr. 16</strong></td><td>Superintendent Conference Day (No Students)</td></tr>
+                  <tr><td><strong>Nov. 11</strong></td><td>Veterans Day (Closed)</td><td><strong>May 31</strong></td><td>Memorial Day (Closed)</td></tr>
+                  <tr><td><strong>Nov. 25–27</strong></td><td>Thanksgiving Break (Closed)</td><td><strong>June 15–17, 21–25</strong></td><td>Regents Exams (June 25 Rating Day)</td></tr>
+                  <tr><td><strong>Dec. 11</strong></td><td>2-Hour Late Arrival (Faculty PD)</td><td><strong>June 18</strong></td><td>Juneteenth Observed (Closed)</td></tr>
+                  <tr><td><strong>Dec. 23–Jan. 1</strong></td><td>Winter Recess (Closed)</td><td><strong>June 25</strong></td><td>RHS Commencement</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small" style="margin:10px 0 0;">
+              <strong>Emergency Make-Up Formula</strong> (if additional snow days are needed): 1 day → 3/22 · 2 days → 3/22, 3/23 · 3 days → 3/22, 3/23, 3/24.
+            </p>
+          </details>
+        </div>
+
+        <!-- 2. RESTYLED LIVE INTERACTIVE GOOGLE CALENDAR -->
+        <div class="section-bar" id="live-calendar">
+          <h2>Live School Calendar</h2>
+          <span class="small">Switch buildings or toggle between Month and Agenda views.</span>
+        </div>
+
+        <div class="cal-embed-card" style="margin-bottom:52px;">
+          <div class="cal-toolbar">
+            <div class="cal-seg" role="group" aria-label="Select school calendar">
+              <button type="button" data-cal-scope="ALL" aria-pressed="true">All Schools</button>
+              <button type="button" data-cal-scope="CLS" aria-pressed="false">CLS (Pre-K–5)</button>
+              <button type="button" data-cal-scope="BMS" aria-pressed="false">BMS (6–8)</button>
+              <button type="button" data-cal-scope="RHS" aria-pressed="false">RHS (9–12)</button>
+            </div>
+            <div class="cal-seg" role="group" aria-label="Select calendar view">
+              <button type="button" data-cal-mode="MONTH" aria-pressed="true">Month</button>
+              <button type="button" data-cal-mode="AGENDA" aria-pressed="false">Agenda</button>
+            </div>
+          </div>
+
+          <div class="cal-legend" id="cal-legend">
+            <span><i class="cal-dot" style="background:#4C2A79;"></i>Chancellor Livingston (CLS)</span>
+            <span><i class="cal-dot" style="background:#1F4E79;"></i>Bulkeley Middle (BMS)</span>
+            <span><i class="cal-dot" style="background:#B38600;"></i>Rhinebeck High (RHS)</span>
+          </div>
+
+          <div class="cal-iframe-wrap">
+            <iframe
+              id="cal-embed-iframe"
+              class="cal-iframe"
+              title="Rhinebeck Central School District Live Google Calendar"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&wkst=1&bgcolor=%23FFFFFF&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&src=c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com&color=%234C2A79&src=c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com&color=%231F4E79&src=c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com&color=%23B38600"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- 3. SUBSCRIBE IN APPLE CALENDAR, GOOGLE CALENDAR, OUTLOOK & iCal -->
+        <div class="section-bar" id="subscribe">
+          <h2>Subscribe in Your Calendar App</h2>
+          <span class="small">Auto-updating live feeds for Apple Calendar, Google Calendar, Outlook, and any iCal app.</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:52px;">
+          <article class="card">
+            <span class="meta-line">Pre-K – Grade 5</span>
+            <h3>Chancellor Livingston (CLS)</h3>
+            <div class="link-list" style="margin-top:12px;">
+              <a class="link-row" href="webcal://calendar.google.com/calendar/ical/c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com/public/basic.ics">
+                <div><strong>Apple Calendar</strong><br /><span>Mac, iPhone &amp; iPad auto-sync</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://calendar.google.com/calendar/render?cid=c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com" target="_blank" rel="noopener noreferrer">
+                <div><strong>Google Calendar</strong><br /><span>Add directly to Google Calendar</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2Fc_mv2r55dt703pp40tt8t1utitvo%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&name=Rhinebeck%20CLS%20Calendar" target="_blank" rel="noopener noreferrer">
+                <div><strong>Microsoft Outlook</strong><br /><span>Subscribe via Outlook Web / 365</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-outline btn-sm" data-copy-ical="https://calendar.google.com/calendar/ical/c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com/public/basic.ics">Copy iCal Feed URL</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="meta-line">Grades 6 – 8</span>
+            <h3>Bulkeley Middle School (BMS)</h3>
+            <div class="link-list" style="margin-top:12px;">
+              <a class="link-row" href="webcal://calendar.google.com/calendar/ical/c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com/public/basic.ics">
+                <div><strong>Apple Calendar</strong><br /><span>Mac, iPhone &amp; iPad auto-sync</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://calendar.google.com/calendar/render?cid=c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com" target="_blank" rel="noopener noreferrer">
+                <div><strong>Google Calendar</strong><br /><span>Add directly to Google Calendar</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2Fc_7s3ifbdr9u4k838gtkk2a5pji4%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&name=Rhinebeck%20BMS%20Calendar" target="_blank" rel="noopener noreferrer">
+                <div><strong>Microsoft Outlook</strong><br /><span>Subscribe via Outlook Web / 365</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-outline btn-sm" data-copy-ical="https://calendar.google.com/calendar/ical/c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com/public/basic.ics">Copy iCal Feed URL</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="meta-line">Grades 9 – 12</span>
+            <h3>Rhinebeck High School (RHS)</h3>
+            <div class="link-list" style="margin-top:12px;">
+              <a class="link-row" href="webcal://calendar.google.com/calendar/ical/c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com/public/basic.ics">
+                <div><strong>Apple Calendar</strong><br /><span>Mac, iPhone &amp; iPad auto-sync</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://calendar.google.com/calendar/render?cid=c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com" target="_blank" rel="noopener noreferrer">
+                <div><strong>Google Calendar</strong><br /><span>Add directly to Google Calendar</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2Fc_ttqs6rvb4rhm6sqa6df7kpo8qc%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&name=Rhinebeck%20RHS%20Calendar" target="_blank" rel="noopener noreferrer">
+                <div><strong>Microsoft Outlook</strong><br /><span>Subscribe via Outlook Web / 365</span></div>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-outline btn-sm" data-copy-ical="https://calendar.google.com/calendar/ical/c_ttqs6rvb4rhm6sqa6df7kpo8qc%40group.calendar.google.com/public/basic.ics">Copy iCal Feed URL</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4. UPCOMING DISTRICT HIGHLIGHTS (CMS-managed events.json) -->
         <div class="section-bar">
+          <h2>Upcoming District Highlights</h2>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <label for="cal-filter" class="sr-only">Filter by school</label>
+            <label for="cal-filter" class="sr-only">Filter highlights by school</label>
             <select id="cal-filter" class="input" style="width:auto;min-width:210px;">
               <option value="ALL">All Schools &amp; District</option>
               <option value="CLS">CLS (Pre-K – 5)</option>
               <option value="BMS">BMS (Grades 6 – 8)</option>
               <option value="RHS">RHS (Grades 9 – 12)</option>
             </select>
-            <button type="button" class="btn btn-primary btn-sm" id="cal-download">Download Filtered (.ics)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="cal-download">Download Highlights (.ics)</button>
           </div>
         </div>
+        <div class="event-list" id="cal-events"></div>
 
-        <div class="event-list" id="cal-events" style="margin-bottom:44px;"></div>
-
-        <h2>Full Live School Calendars</h2>
-        <div class="link-list">
-          <a class="link-row" href="https://www.rhinebeckcsd.org/district/district_calendar" target="_blank" rel="noopener noreferrer">
-            <div><strong>District Color-Coded Calendar</strong><br /><span>All RCSD buildings and district-wide dates</span></div>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="link-row" href="https://calendar.google.com/calendar/embed?src=c_mv2r55dt703pp40tt8t1utitvo%40group.calendar.google.com&ctz=America%2FNew_York" target="_blank" rel="noopener noreferrer">
-            <div><strong>Chancellor Livingston Elementary Calendar</strong><br /><span>Google Calendar (Pre-K – Grade 5)</span></div>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="link-row" href="https://calendar.google.com/calendar/embed?src=c_7s3ifbdr9u4k838gtkk2a5pji4%40group.calendar.google.com&ctz=America%2FNew_York" target="_blank" rel="noopener noreferrer">
-            <div><strong>Bulkeley Middle School Calendar</strong><br /><span>Google Calendar (Grades 6 – 8)</span></div>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="link-row" href="https://docs.google.com/spreadsheets/d/1jPP3czDpJaBddKjkqoVVkZ50LY4HftnzLhJdisAi3gk/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
-            <div><strong>Rhinebeck High School Letter Day Calendar</strong><br /><span>School year rotating letter-day schedule</span></div>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
       </div>
     </section>
   </main>
 
   <div id="site-footer-mount"></div>
-  <script src="../assets/js/app.js?v=20261209v8"></script>
-  <script src="../assets/js/pages.js?v=20261209v8"></script>
+  <script src="../assets/js/app.js?v=20261209v9"></script>
+  <script src="../assets/js/pages.js?v=20261209v9"></script>
 </body>
 </html>

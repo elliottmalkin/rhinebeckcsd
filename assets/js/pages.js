@@ -77,6 +77,69 @@
   }
 
   async function initCalendar(R) {
+    // 1. Restyled Interactive Google Calendar Switcher
+    const iframe = document.getElementById('cal-embed-iframe');
+    const legend = document.getElementById('cal-legend');
+    const scopeBtns = Array.from(document.querySelectorAll('[data-cal-scope]'));
+    const modeBtns = Array.from(document.querySelectorAll('[data-cal-mode]'));
+    const CAL_IDS = {
+      CLS: { id: 'c_mv2r55dt703pp40tt8t1utitvo@group.calendar.google.com', color: '#4C2A79' },
+      BMS: { id: 'c_7s3ifbdr9u4k838gtkk2a5pji4@group.calendar.google.com', color: '#1F4E79' },
+      RHS: { id: 'c_ttqs6rvb4rhm6sqa6df7kpo8qc@group.calendar.google.com', color: '#B38600' }
+    };
+
+    let currentScope = 'ALL';
+    let currentMode = window.innerWidth < 640 ? 'AGENDA' : 'MONTH';
+
+    function updateEmbed() {
+      if (!iframe) return;
+      scopeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.calScope === currentScope)));
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.calMode === currentMode)));
+      if (legend) legend.style.display = currentScope === 'ALL' ? 'flex' : 'none';
+
+      const keys = currentScope === 'ALL' ? ['CLS', 'BMS', 'RHS'] : [currentScope];
+      const params = [
+        'ctz=America%2FNew_York',
+        'wkst=1',
+        'bgcolor=%23FFFFFF',
+        'showTitle=0',
+        'showNav=1',
+        'showDate=1',
+        'showPrint=0',
+        'showTabs=0',
+        'showCalendars=0',
+        'showTz=0',
+        `mode=${currentMode}`
+      ];
+      keys.forEach((k) => {
+        const c = CAL_IDS[k];
+        if (c) params.push(`src=${encodeURIComponent(c.id)}`, `color=${encodeURIComponent(c.color)}`);
+      });
+      iframe.src = `https://calendar.google.com/calendar/embed?${params.join('&')}`;
+    }
+
+    if (iframe) {
+      scopeBtns.forEach((b) => b.addEventListener('click', () => { currentScope = b.dataset.calScope; updateEmbed(); }));
+      modeBtns.forEach((b) => b.addEventListener('click', () => { currentMode = b.dataset.calMode; updateEmbed(); }));
+      if (currentMode === 'AGENDA') updateEmbed();
+    }
+
+    // 2. Copy iCal Feed URL buttons
+    document.querySelectorAll('[data-copy-ical]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const feed = btn.dataset.copyIcal;
+        try {
+          await navigator.clipboard.writeText(feed);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied iCal URL ✓';
+          setTimeout(() => (btn.textContent = prev), 2000);
+        } catch {
+          window.prompt('Copy this iCal subscription URL:', feed);
+        }
+      });
+    });
+
+    // 3. Curated District Highlights (.ics export)
     const data = await R.loadCollection('events');
     const all = data.items || [];
     const mount = document.getElementById('cal-events');

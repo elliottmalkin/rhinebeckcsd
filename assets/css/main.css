@@ -841,8 +841,8 @@ textarea.input { min-height: 100px; resize: vertical; }
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.72);
 }
-.footer-bottom a { color: var(--gold); text-decoration: none; }
-.footer-bottom a:hover { text-decoration: underline; }
+.footer-bottom a { color: rgba(255, 255, 255, 0.72); text-decoration: none; }
+.footer-bottom a:hover { color: var(--white); text-decoration: underline; }
 
 /* Responsive */
 @media (max-width: 960px) {

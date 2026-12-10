@@ -431,7 +431,7 @@ p { margin-top: 0; }
 }
 .hero h1 {
   color: var(--white);
-  font-size: clamp(1.54rem, 2.95vw, 2.24rem);
+  font-size: clamp(2.05rem, 3.92vw, 2.98rem);
   margin-bottom: 22px;
 }
 .hero p {
